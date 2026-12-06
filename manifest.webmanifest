@@ -1,0 +1,19 @@
+{
+  "name": "Español Invaders",
+  "short_name": "Español",
+  "description": "An arcade game that teaches Spanish, from beginner to advanced.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#05051a",
+  "theme_color": "#05051a",
+  "lang": "en",
+  "categories": ["education", "games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

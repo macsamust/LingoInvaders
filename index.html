@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05051a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Español">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Español Invaders</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{--cy:#35f3ff;--mg:#ff3fd0;--yl:#ffe84a;--gr:#4dff7a;--rd:#ff4a5e;--bg:#05051a}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#020210;color:#fff;font-family:"Press Start 2P",monospace;-webkit-user-select:none;user-select:none}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px;gap:10px}
+  #stage{position:relative;width:min(100%,980px,calc((100vh - 170px)*4/3));aspect-ratio:4/3;border:3px solid var(--mg);border-radius:10px;box-shadow:0 0 24px rgba(255,63,208,.5),inset 0 0 30px rgba(53,243,255,.15);overflow:hidden;background:var(--bg)}
+  canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pixelated}
+  #stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,0) 2px,rgba(0,0,0,.18) 3px)}
+  .overlay{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(6px,1.6vw,12px);padding:12px;text-align:center;background:rgba(5,5,26,.84);overflow:auto}
+  .overlay.show{display:flex}
+  #stage.menuMode{aspect-ratio:auto;width:min(100%,720px)}
+  #stage.menuMode canvas{display:none}
+  #stage.menuMode #menu,#stage.menuMode #progress,#stage.menuMode #story,#stage.menuMode #scene,#stage.menuMode #lists,#stage.menuMode #editor,#stage.menuMode #hof{position:relative;inset:auto;overflow:visible;padding:20px 14px;gap:12px;background:radial-gradient(circle at 20% 30%,rgba(53,243,255,.10),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,63,208,.10),transparent 40%),#05051a}
+  #stage.menuMode ~ #ctl,#stage.menuMode ~ .hint{display:none}
+  h1{margin:0;font-size:clamp(16px,4.6vw,32px);line-height:1.25;color:var(--yl);text-shadow:3px 3px 0 var(--mg),0 0 18px rgba(255,232,74,.6)}
+  h2{margin:0;font-size:clamp(14px,3.8vw,26px);color:var(--rd);text-shadow:3px 3px 0 #500}
+  p{margin:0;font-size:clamp(7px,1.7vw,10px);line-height:1.7;color:#cfe}
+  #stages{display:flex;flex-direction:column;gap:8px;width:min(100%,520px)}
+  .stg{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;line-height:1.5}
+  .stg small{display:block;font-size:.75em;opacity:.7;text-transform:none}
+  .stg .st{color:var(--yl);white-space:nowrap}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:disabled:hover{background:#0b0b3a;color:var(--cy)}
+  #scn-lines{display:flex;flex-direction:column;gap:10px;width:min(100%,520px);text-align:left;border:2px dashed var(--cy);padding:10px}
+  .ln .who{font-size:7px;color:var(--mg)}.ln .es{font-size:11px;line-height:1.6;color:#fff}.ln .en{font-size:8px;line-height:1.6;color:#8a8ab8}
+  .hc .ln .en{color:#fff}.hc button:disabled:hover{background:#000;color:#fff}
+  #ed-name,#ed-words{width:min(100%,520px);background:#0b0b3a;color:#fff;border:2px solid var(--cy);border-radius:4px;padding:8px;font-family:'Courier New',ui-monospace,monospace;font-size:13px;line-height:1.5;-webkit-user-select:text;user-select:text}
+  #ed-words{resize:vertical;min-height:140px}
+  #ed-name:focus,#ed-words:focus{outline:3px solid var(--yl);outline-offset:1px}
+  #ed-info{min-height:1.6em}
+  #listbox{display:flex;flex-direction:column;gap:8px;width:min(100%,520px)}
+  .lst{display:flex;gap:8px;align-items:stretch}.lst .stg{flex:1}
+  .hc #ed-name,.hc #ed-words{background:#000;border-color:#fff}
+  #ini{width:5.2em;background:#0b0b3a;color:var(--yl);border:2px solid var(--yl);border-radius:4px;padding:6px;font-family:inherit;font-size:20px;text-align:center;letter-spacing:.25em;text-transform:uppercase;-webkit-user-select:text;user-select:text}
+  #ini:focus{outline:3px solid #fff;outline-offset:1px}
+  #hiscore{display:none;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--yl);padding:10px 14px}
+  #hiscore.show{display:flex}
+  #hofbox{width:min(100%,520px);display:flex;flex-direction:column;gap:6px;text-align:left}
+  .hrow{display:flex;gap:12px;align-items:baseline;border:2px solid #2a2a5a;padding:6px 10px;font-size:10px}
+  .hrow.top{border-color:var(--yl)}
+  .hrow .rk{width:2.4em;color:var(--mg)}.hrow .in{width:3.6em;color:var(--yl);font-size:14px}.hrow .sc{width:6em}
+  .hrow .md{flex:1;font-size:8px;color:#8a8ab8;text-align:right}
+  .hc .hrow .md{color:#fff}.hc #ini{background:#000}
+  #sumrow{align-items:center;gap:10px}
+  #set-sum{font-size:clamp(6px,1.5vw,8px);color:#8a8ab8;letter-spacing:1px}
+  .hc #set-sum{color:#fff}
+  #settings{display:none;flex-direction:column;align-items:center;gap:8px;width:min(100%,560px);border:2px dashed var(--cy);padding:10px 12px}
+  #settings.open{display:flex}
+  .hc #settings{border-color:#fff}
+  #sharebox{display:none;white-space:pre-wrap;user-select:text;-webkit-user-select:text;border:2px dashed var(--yl);padding:8px;font-size:9px;line-height:1.6;text-align:left}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;width:100%}
+  .tb{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.tb.r{align-items:flex-end}
+  .row.sm{gap:4px;justify-content:flex-start}.tb.r .row.sm{justify-content:flex-end}
+  .row.sm button{font-size:clamp(6px,1.4vw,8px);padding:5px 7px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  button{font-family:inherit;font-size:clamp(7px,1.8vw,11px);color:var(--cy);background:#0b0b3a;border:2px solid var(--cy);padding:clamp(6px,1.4vw,10px) clamp(8px,1.8vw,14px);cursor:pointer;border-radius:4px;text-transform:uppercase}
+  button:hover,button:focus-visible{background:var(--cy);color:#001;outline:none}
+  button.on{background:var(--yl);border-color:var(--yl);color:#001}
+  button.cat{min-width:0;width:100%}
+  #daily{width:100%;border-width:3px;padding:clamp(12px,3vw,20px);box-shadow:0 0 14px rgba(92,255,122,.3)}
+  #daily .t{font-size:1.5em}#daily .s{font-size:.75em;opacity:.8;margin-top:6px;text-transform:none}
+  .tabs{display:flex;gap:8px;width:100%;border-bottom:2px solid #2a2a5a}
+  .tabs button{flex:1;border-bottom:none;border-radius:4px 4px 0 0;background:#0b0b3a;color:#9db0d6;border-color:#2a2a5a}
+  .tabs button.sel{background:var(--cy);border-color:var(--cy);color:#001}
+  .tabs button.sel.g{background:var(--gr);border-color:var(--gr)}
+  #tabnote{font-size:clamp(7px,1.6vw,9px);color:#9db0d6;width:100%;text-align:left}
+  #cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;width:100%}
+  .hid{display:none!important}
+  button.big{color:var(--gr);border-color:var(--gr)}
+  button.big:hover,button.big:focus-visible{background:var(--gr);color:#001}
+  .lbl{font-size:clamp(7px,1.6vw,9px);color:var(--mg)}
+  #review{max-height:34%;overflow:auto;width:min(100%,520px);text-align:left;border:2px dashed var(--cy);padding:8px;display:flex;flex-direction:column;gap:6px}
+  #review div{font-size:clamp(7px,1.6vw,9px);line-height:1.5}
+  #review b{color:var(--yl);font-weight:normal}
+  #ctl-v{display:flex;gap:6px;align-items:center;justify-content:center;order:5;flex-basis:100%}#ctl-v button{flex:0 0 auto;width:64px}#ctl-v .act{background:var(--yl);color:#000}
+  body.theater #stage{width:min(calc(100vw - 16px),calc((100vh - 215px)*4/3))}body.theater #ctl{width:min(100%,980px)}
+  #ctl{display:flex;flex-wrap:wrap;gap:10px;width:min(100%,720px);justify-content:center}
+  #ctl button{flex:1 1 30%;padding:16px 8px;font-size:12px;touch-action:none}
+  #ctl #bl{order:1;flex-basis:26%}#ctl #bf{order:2;flex-basis:36%}#ctl #br{order:3;flex-basis:26%}
+  #ctl #bh,#ctl #bs,#ctl #be{order:4;flex-basis:28%;padding:10px 8px;font-size:10px}
+  @media (pointer:coarse){#ctl button{padding:26px 8px;font-size:16px}#ctl #bh,#ctl #bs,#ctl #be{padding:14px 8px;font-size:11px}}
+  body.playing{overflow:hidden;overscroll-behavior:none}
+  #instrow{margin:8px 0;text-align:center}
+  #insthint{font-size:clamp(7px,1.6vw,9px);color:#9db0d6;margin-top:6px}
+  #rot{display:none;position:fixed;left:8px;right:8px;top:8px;z-index:50;background:#1a1a4a;border:2px solid var(--yl,#ffe84a);color:#fff;padding:10px;text-align:center;font-size:10px;line-height:1.5}
+  @media (orientation:portrait) and (max-width:700px){body.playing #rot.show{display:block}}
+  @media (max-height:520px) and (orientation:landscape){
+    #stage{width:min(100%,720px,calc((100vh - 80px)*4/3))}
+    #stage.menuMode{width:min(100%,720px)}
+    .hint{display:none}
+    #ctl{gap:6px}
+    #ctl button,#ctl #bh,#ctl #bs,#ctl #be{padding:8px 6px !important;font-size:11px !important}
+    body{padding:4px;gap:6px}
+  }
+  #ctl #bf{color:var(--rd);border-color:var(--rd)}
+  #ctl #bf:active{background:var(--rd);color:#001}
+  #ctl #bh{color:var(--yl);border-color:var(--yl)}
+  #ctl #bh:active{background:var(--yl);color:#001}
+  .pgbox{width:min(100%,520px);display:flex;flex-direction:column;gap:6px;text-align:left}
+  .bar{display:flex;align-items:center;gap:8px;font-size:8px}
+  .bar .nm{width:84px}.bar .ct{width:44px;text-align:right;color:#8a8ab8}
+  .track{flex:1;height:10px;border:1px solid var(--cy);background:#0b0b3a}
+  .fill{height:100%;background:var(--gr)}
+  #pghist{flex-direction:row;align-items:flex-end;gap:4px;height:64px}
+  .hb{flex:1;background:var(--cy);min-height:2px}
+  .hb.pr{background:#5a5a8a}
+  .tw{font-size:8px;line-height:1.5}.tw b{color:var(--yl);font-weight:normal}
+  #ctl #be{color:var(--rd);border-color:var(--rd)}
+  #ctl #bs{color:var(--yl);border-color:var(--yl)}
+  .hint{font-size:8px;color:#8a8ab8;text-align:center}
+  .hc{--bg:#000;--mg:#ff8af0}
+  .hc #stage{border-color:#fff;box-shadow:none}
+  .hc .overlay{background:#000}
+  .hc h1,.hc h2{text-shadow:2px 2px 0 #000}
+  .hc button{color:#fff;background:#000;border:3px solid #fff}
+  .hc button:hover,.hc button:focus-visible{background:#fff;color:#000}
+  .hc button.on{background:var(--yl);border-color:var(--yl);color:#000}
+  .hc button.big{color:var(--gr);border-color:var(--gr)}
+  .hc .hint,.hc .bar .ct,.hc p{color:#fff}
+  .hc .track{border-color:#fff;background:#000}
+</style>
+</head>
+<body>
+<div id="stage" class="menuMode">
+  <canvas id="cv" width="640" height="480"></canvas>
+
+  <div id="menu" class="overlay show">
+    <div class="topbar">
+      <div class="tb"><div class="lbl">SPANISH FROM</div><div class="row sm"><button id="rg-lat" class="on">Latin America</button><button id="rg-esp">Spain</button></div></div>
+      <div class="tb r"><div class="lbl">MODE</div><div class="row sm"><button id="m1" class="on">EN → ES</button><button id="m2">ES → EN</button></div></div>
+    </div>
+    <h1>ESPAÑOL<br>INVADERS</h1>
+    <p>A word drops in from the top. Shoot the alien carrying its match!</p>
+
+    <div class="row" id="sumrow"><button id="set-toggle" aria-expanded="false" aria-controls="settings">⚙ Settings</button><span id="set-sum"></span></div>
+    <div id="settings">
+      <div class="lbl">WORD LEVEL</div>
+      <div class="row">
+        <button id="lv-beg" class="on">Beginner</button><button id="lv-int">Intermediate</button><button id="lv-adv">Advanced</button><button id="lv-all">All levels</button>
+      </div>
+      <div class="lbl">VERB DRILL TENSE</div>
+      <div class="row">
+        <button id="tn-pres" class="on">Present</button><button id="tn-past">Past</button><button id="tn-fut">Future</button><button id="tn-imp">Imperfect</button><button id="tn-sub">Subjunctive</button><button id="tn-cond">Conditional</button><button id="tn-perf">Perfect</button><button id="tn-cmd">Commands</button><button id="tn-all">All</button>
+      </div>
+      <div class="lbl">ACCESSIBILITY</div>
+      <div class="row">
+        <button id="as">Speed: normal</button><button id="ah">Contrast: normal</button><button id="ac">Motion: full</button><button id="ag">Ghosts: on</button><button id="aa">Advanced mode: off</button><button id="tsz">Text size: large</button><button id="lz">Lens: off</button>
+      </div>
+      <div class="lbl">SOUND AND PLAY</div>
+      <div class="row">
+        <button id="tv" class="on">Voice: on</button>
+        <button id="ts" class="on">Sound: on</button>
+        <button id="tm" class="on">Music: on</button>
+        <button id="tp">Practice: off</button><button id="pl">Players: 1</button>
+      </div>
+      <div class="lbl">DATA</div>
+      <div class="row"><button id="reset">Reset progress</button></div>
+    </div>
+    <div class="lbl">PICK A MISSION</div>
+    <div class="row" id="dailyrow"></div>
+    <div class="tabs" role="tablist"><button id="tb-modes" role="tab">Modes</button><button id="tb-themes" role="tab">Themes</button></div>
+    <div id="tabnote"></div>
+    <div class="row" id="cats"></div>
+    <div class="row">
+      <button id="pg">Progress</button>
+      <button id="hf">Hall of fame</button>
+    </div>
+    <div id="instrow" style="display:none"><button id="inst">Install app</button><div id="insthint"></div></div>
+    <p>Grab falling power-ups. Every 3rd level, a BOSS asks you to fill in a sentence!</p>
+    <p>← → move &nbsp; SPACE fire &nbsp; P pause</p>
+    <p id="hi"></p>
+  </div>
+
+  <div id="progress" class="overlay">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">YOUR PROGRESS</h2>
+    <p id="pgsum"></p>
+    <div class="lbl">MASTERY BY THEME</div>
+    <div id="pgbars" class="pgbox"></div>
+    <div class="lbl">TRICKIEST WORDS</div>
+    <div id="pgtricky" class="pgbox"></div>
+    <div class="lbl">RECENT SESSIONS (ACCURACY)</div>
+    <div id="pghist" class="pgbox"></div>
+    <button id="pgback" class="big">Back</button>
+  </div>
+
+  <div id="hof" class="overlay">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">HALL OF FAME</h2>
+    <p id="hof-note">Your best 10 runs on this device. Practice runs don't count.</p>
+    <div id="hofbox"></div>
+    <button id="hofback" class="big">Back</button>
+  </div>
+  <div id="lists" class="overlay">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">MY WORDS</h2>
+    <p>Make your own lists for a class or a trip, then play them like any theme.</p>
+    <div id="listbox"></div>
+    <div class="row"><button id="newlist" class="big">+ New list</button><button id="lsback">Back</button></div>
+  </div>
+  <div id="editor" class="overlay">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">EDIT LIST</h2>
+    <label class="lbl" for="ed-name">LIST NAME</label>
+    <input id="ed-name" maxlength="30" placeholder="For example: Mexico trip" autocomplete="off">
+    <label class="lbl" for="ed-words">WORDS: ONE PER LINE, SPANISH = ENGLISH</label>
+    <textarea id="ed-words" rows="9" spellcheck="false" placeholder="el perro = dog&#10;la casa = house&#10;el libro = book"></textarea>
+    <p id="ed-info"></p>
+    <div class="row">
+      <button id="ed-save" class="big">Save list</button>
+      <button id="ed-copy">Copy list</button>
+      <button id="ed-csv">Export CSV</button>
+      <button id="ed-del">Delete</button>
+      <button id="ed-cancel">Cancel</button>
+    </div>
+  </div>
+  <div id="story" class="overlay">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">STORY MODE</h2>
+    <p>A trip through real situations. Clear a stage to unlock the next; earn up to 3 stars for accuracy.</p>
+    <div id="stages"></div>
+    <button id="stback" class="big">Back</button>
+  </div>
+  <div id="scene" class="overlay">
+    <div class="lbl" id="scn-tag"></div>
+    <h2 id="scn-name" style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)"></h2>
+    <p id="scn-goal"></p>
+    <div id="scn-lines"></div>
+    <div class="row">
+      <button id="scn-hear">Hear it</button>
+      <button id="scn-go" class="big">Start stage</button>
+      <button id="scn-back">Back</button>
+    </div>
+  </div>
+  <div id="over" class="overlay">
+    <h2>GAME OVER</h2>
+    <p id="stats"></p>
+    <div id="hiscore">
+      <div class="lbl" id="hs-msg"></div>
+      <label for="ini" class="lbl">ENTER YOUR INITIALS</label>
+      <input id="ini" maxlength="3" autocomplete="off" spellcheck="false">
+      <button id="ini-save">Save</button>
+    </div>
+    <div class="row" id="shareRow"><button id="ex-share" class="big">Share daily score</button></div>
+    <div id="sharebox"></div>
+    <div class="lbl">STUDY THESE</div>
+    <div id="review"></div>
+    <div class="row" id="exportRow">
+      <button id="ex-html">Save study sheet</button>
+      <button id="ex-csv">Save flashcards (CSV)</button>
+      <button id="ex-copy">Copy text</button>
+    </div>
+    <p id="exmsg"></p>
+    <div class="row">
+      <button id="nextstage" class="big" style="display:none">Next stage</button>
+      <button id="revbtn" class="big" style="display:none">Review misses</button>
+      <button id="again" class="big">Play again</button>
+      <button id="tomenu">Menu</button>
+    </div>
+  </div>
+</div>
+
+<div id="ctl">
+  <button id="bl">◀</button>
+  <button id="bf">FIRE</button>
+  <button id="bh" style="display:none">HEAR</button>
+  <button id="bs" style="display:none">SLOW</button>
+  <button id="be" style="display:none">END</button>
+  <button id="br">▶</button>
+  <span id="ctl-v"><button id="ctl-tm" title="Smaller text (-)" aria-label="Smaller text">A−</button><button id="ctl-tp" title="Bigger text (+)" aria-label="Bigger text">A+</button><button id="ctl-lz" title="Magnifier lens (L)" aria-label="Magnifier lens">🔍</button><button id="ctl-th" title="Fill the window (T)" aria-label="Fill the window">⤢</button></span>
+</div>
+<div class="hint">Tip: mouse or touch the screen to steer, click to fire.</div>
+
+<script>
+(function(){
+'use strict';
+const W=640,H=480,FONT='"Press Start 2P", monospace';
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),ctx=cv.getContext('2d');
+
+/* ---------- Vocabulary ---------- */
+const RAW=[
+ {key:'basics',name:'Basics',w:[['hola','hello'],['adiós','goodbye'],['gracias','thank you'],['por favor','please'],['sí','yes'],['buenos días','good morning'],['buenas noches','good night'],['de nada',"you're welcome"],['lo siento',"I'm sorry"],['perdón','excuse me'],['mucho gusto','nice to meet you'],['¿cómo estás?','how are you?']]},
+ {key:'food',name:'Food',w:[['el pan','bread'],['el agua','water'],['la leche','milk'],['la manzana','apple'],['el queso','cheese'],['el pollo','chicken'],['el arroz','rice'],['la sopa','soup'],['el huevo','egg'],['el pescado','fish'],['la naranja','orange'],['el café','coffee']]},
+ {key:'animals',name:'Animals',w:[['el perro','dog'],['el gato','cat'],['el caballo','horse'],['la vaca','cow'],['el pájaro','bird'],['el pato','duck'],['el conejo','rabbit'],['el oso','bear'],['el ratón','mouse'],['el cerdo','pig'],['la oveja','sheep'],['el león','lion']]},
+ {key:'colors',name:'Colors',w:[['rojo','red'],['azul','blue'],['verde','green'],['amarillo','yellow'],['negro','black'],['blanco','white'],['morado','purple'],['rosa','pink'],['gris','gray'],['marrón','brown'],['dorado','gold'],['celeste','sky blue']]},
+ {key:'numbers',name:'Numbers',w:[['uno','one'],['dos','two'],['tres','three'],['cuatro','four'],['cinco','five'],['seis','six'],['siete','seven'],['ocho','eight'],['nueve','nine'],['diez','ten'],['veinte','twenty'],['cien','one hundred']]},
+ {key:'verbs',name:'Verbs',w:[['comer','to eat'],['beber','to drink'],['hablar','to speak'],['correr','to run'],['dormir','to sleep'],['escribir','to write'],['leer','to read'],['vivir','to live'],['querer','to want'],['ir','to go'],['tener','to have'],['ser','to be']]},
+ {key:'family',name:'Family',w:[['la madre','mother'],['el padre','father'],['la hermana','sister'],['el hermano','brother'],['la abuela','grandmother'],['el abuelo','grandfather'],['el hijo','son'],['la hija','daughter'],['el tío','uncle'],['la tía','aunt'],['el primo','cousin'],['el amigo','friend']]},
+ {key:'travel',name:'Travel',w:[['el avión','airplane'],['el tren','train'],['el autobús','bus'],['el boleto','ticket'],['la maleta','suitcase'],['el aeropuerto','airport'],['la playa','beach'],['el mapa','map'],['la calle','street'],['la ciudad','city'],['el pasaporte','passport'],['la estación','station'],['el carro','car']]},
+ {key:'body',name:'Body',w:[['la cabeza','head'],['la mano','hand'],['el pie','foot'],['el ojo','eye'],['la nariz','nose'],['la boca','mouth'],['el brazo','arm'],['la pierna','leg'],['el corazón','heart'],['la oreja','ear'],['el dedo','finger'],['la espalda','back']]},
+ {key:'weather',name:'Weather',w:[['el sol','sun'],['la lluvia','rain'],['la nieve','snow'],['el viento','wind'],['la nube','cloud'],['el calor','heat'],['el frío','cold'],['la tormenta','storm'],['el cielo','sky'],['la luna','moon'],['la estrella','star'],['el mar','sea']]},
+ {key:'clothes',name:'Clothes',w:[['la camisa','shirt'],['los pantalones','pants'],['el zapato','shoe'],['el sombrero','hat'],['el vestido','dress'],['la falda','skirt'],['el abrigo','coat'],['los calcetines','socks'],['la chamarra','jacket'],['el cinturón','belt'],['la gorra','cap'],['los guantes','gloves']]},
+ {key:'time',name:'Time',w:[['el lunes','Monday'],['el martes','Tuesday'],['el miércoles','Wednesday'],['el jueves','Thursday'],['el viernes','Friday'],['el sábado','Saturday'],['el domingo','Sunday'],['hoy','today'],['mañana','tomorrow'],['ayer','yesterday'],['la semana','week'],['el año','year']]},
+ {key:'home',name:'Home',w:[['la casa','house'],['la cocina','kitchen'],['el baño','bathroom'],['la cama','bed'],['la mesa','table'],['la silla','chair'],['la puerta','door'],['la ventana','window'],['el jardín','garden'],['el cuarto','bedroom'],['la sala','living room'],['la llave','key']],
+  i:[['la escalera','stairs'],['el sofá','couch'],['la lámpara','lamp'],['el espejo','mirror'],['la alfombra','rug'],['el refrigerador','fridge'],['la ducha','shower'],['el piso','floor'],['la pared','wall'],['el techo','ceiling'],['el clóset','closet'],['el vecindario','neighborhood']]},
+ {key:'work',name:'Work',w:[['el trabajo','job'],['el jefe','boss'],['el empleado','employee'],['la oficina','office'],['la reunión','meeting'],['el dinero','money'],['la empresa','company'],['el correo','mail'],['el teléfono','phone'],['la computadora','computer'],['la tarea','task'],['el cliente','customer']],
+  i:[['el sueldo','salary'],['la entrevista','interview'],['el currículum','resume'],['el contrato','contract'],['la jubilación','retirement'],['el ascenso','promotion'],['la huelga','strike'],['el equipo','team'],['el gerente','manager'],['el proyecto','project'],['el plazo','deadline'],['la solicitud','application'],['el celular','cell phone']]},
+ {key:'health',name:'Health',w:[['el médico','doctor'],['el hospital','hospital'],['la medicina','medicine'],['la fiebre','fever'],['el dolor','pain'],['la tos','cough'],['la gripe','flu'],['la farmacia','pharmacy'],['la enfermera','nurse'],['el dentista','dentist'],['la cita','appointment'],['la receta','prescription']],
+  i:[['la herida','wound'],['la alergia','allergy'],['la vacuna','vaccine'],['el seguro','insurance'],['la cirugía','surgery'],['el mareo','dizziness'],['el síntoma','symptom'],['la pastilla','pill'],['sano','healthy'],['enfermo','sick'],['descansar','to rest'],['el ejercicio','exercise']]},
+ {key:'emotions',name:'Emotions',w:[['feliz','happy'],['triste','sad'],['enojado','angry'],['cansado','tired'],['nervioso','nervous'],['asustado','scared'],['aburrido','bored'],['sorprendido','surprised'],['orgulloso','proud'],['tranquilo','calm'],['emocionado','excited'],['preocupado','worried']],
+  i:[['la alegría','joy'],['la tristeza','sadness'],['el miedo','fear'],['la vergüenza','embarrassment'],['los celos','jealousy'],['la esperanza','hope'],['el orgullo','pride'],['el enojo','anger'],['la soledad','loneliness'],['la confianza','trust'],['avergonzado','ashamed'],['agradecido','grateful']]}
+];
+const INT={
+ basics:[['bienvenido','welcome'],['igualmente','likewise'],['salud','cheers'],['claro','of course'],['quizás','maybe'],['ojalá','hopefully'],['de acuerdo','agreed'],['por supuesto','certainly'],['a propósito','by the way'],['hasta pronto','see you soon'],['felicidades','congratulations'],['buen viaje','have a good trip']],
+ food:[['la verdura','vegetable'],['la fruta','fruit'],['el jugo','juice'],['la carne','meat'],['el azúcar','sugar'],['la sal','salt'],['el postre','dessert'],['la ensalada','salad'],['el desayuno','breakfast'],['la cena','dinner'],['el almuerzo','lunch'],['el helado','ice cream'],['la papa','potato'],['el durazno','peach'],['el frijol','bean']],
+ animals:[['la tortuga','turtle'],['el mono','monkey'],['la serpiente','snake'],['el lobo','wolf'],['el zorro','fox'],['el elefante','elephant'],['el tiburón','shark'],['la ballena','whale'],['la mariposa','butterfly'],['la hormiga','ant'],['el águila','eagle'],['el delfín','dolphin']],
+ colors:[['plateado','silver'],['turquesa','turquoise'],['violeta','violet'],['oscuro','dark'],['brillante','bright'],['pálido','pale'],['el arcoíris','rainbow'],['a rayas','striped'],['a cuadros','checkered'],['la pintura','paint'],['el tono','shade'],['la sombra','shadow']],
+ numbers:[['once','eleven'],['doce','twelve'],['quince','fifteen'],['treinta','thirty'],['cuarenta','forty'],['cincuenta','fifty'],['sesenta','sixty'],['setenta','seventy'],['ochenta','eighty'],['noventa','ninety'],['mil','one thousand'],['la mitad','half']],
+ verbs:[['pensar','to think'],['entender','to understand'],['aprender','to learn'],['trabajar','to work'],['caminar','to walk'],['cantar','to sing'],['bailar','to dance'],['abrir','to open'],['cerrar','to close'],['ayudar','to help'],['buscar','to look for'],['esperar','to wait'],['manejar','to drive']],
+ family:[['el sobrino','nephew'],['la sobrina','niece'],['el suegro','father-in-law'],['la suegra','mother-in-law'],['el esposo','husband'],['la esposa','wife'],['el nieto','grandson'],['la nieta','granddaughter'],['el vecino','neighbor'],['el padrino','godfather'],['los padres','parents'],['el bebé','baby']],
+ travel:[['el equipaje','luggage'],['la reserva','reservation'],['la frontera','border'],['el viaje','trip'],['el turista','tourist'],['la salida','exit'],['la llegada','arrival'],['el vuelo','flight'],['la habitación','room'],['el albergue','hostel'],['la aduana','customs'],['el horario','schedule']],
+ body:[['el hombro','shoulder'],['la rodilla','knee'],['el cuello','neck'],['la garganta','throat'],['el estómago','stomach'],['la piel','skin'],['el hueso','bone'],['la sangre','blood'],['el pulmón','lung'],['el diente','tooth'],['el pelo','hair'],['la cara','face']],
+ weather:[['el relámpago','lightning'],['el trueno','thunder'],['la niebla','fog'],['el huracán','hurricane'],['la sequía','drought'],['la brisa','breeze'],['el granizo','hail'],['el clima','weather'],['la temperatura','temperature'],['el verano','summer'],['el invierno','winter'],['la primavera','spring']],
+ clothes:[['la bufanda','scarf'],['la corbata','tie'],['el traje','suit'],['los lentes','glasses'],['el paraguas','umbrella'],['la bolsa','bag'],['las botas','boots'],['las sandalias','sandals'],['el pijama','pajamas'],['el bolsillo','pocket'],['el botón','button'],['la ropa','clothes']],
+ time:[['la mañana','morning'],['la tarde','afternoon'],['la noche','night'],['el mes','month'],['el siglo','century'],['temprano','early'],['siempre','always'],['nunca','never'],['a veces','sometimes'],['todavía','still'],['el fin de semana','weekend'],['el cumpleaños','birthday']]
+};
+const ADV={
+ basics:[['sin embargo','however'],['mientras tanto','meanwhile'],['en cambio','on the other hand'],['aunque','although'],['sin duda','without a doubt'],['por lo tanto','therefore']],
+ food:[['el ingrediente','ingredient'],['el aperitivo','appetizer'],['asar','to roast'],['hervir','to boil'],['el aderezo','dressing'],['la guarnición','side dish']],
+ animals:[['el murciélago','bat'],['el venado','deer'],['la ardilla','squirrel'],['el búho','owl'],['el cangrejo','crab'],['el pulpo','octopus']],
+ colors:[['escarlata','scarlet'],['carmesí','crimson'],['grisáceo','grayish'],['esmeralda','emerald'],['opaco','dull'],['desteñido','faded']],
+ numbers:[['el doble','double'],['el triple','triple'],['la docena','dozen'],['el promedio','average'],['el porcentaje','percentage'],['el millón','million']],
+ verbs:[['lograr','to achieve'],['sugerir','to suggest'],['mejorar','to improve'],['evitar','to avoid'],['disfrutar','to enjoy'],['pertenecer','to belong']],
+ family:[['el cuñado','brother-in-law'],['la cuñada','sister-in-law'],['el yerno','son-in-law'],['la nuera','daughter-in-law'],['el bisabuelo','great-grandfather'],['el pariente','relative']],
+ travel:[['el trayecto','route'],['la escala','layover'],['el itinerario','itinerary'],['el retraso','delay'],['el alojamiento','lodging'],['la visa','visa']],
+ body:[['el tobillo','ankle'],['la muñeca','wrist'],['la ceja','eyebrow'],['el pecho','chest'],['la columna','spine'],['el hígado','liver']],
+ weather:[['la llovizna','drizzle'],['el chubasco','downpour'],['la helada','frost'],['el bochorno','muggy heat'],['la ventisca','blizzard'],['el pronóstico','forecast']],
+ clothes:[['la manga','sleeve'],['el cierre','zipper'],['la tela','fabric'],['el tacón','heel'],['la talla','size'],['el dobladillo','hem']],
+ time:[['el atardecer','sunset'],['el amanecer','sunrise'],['la madrugada','early morning'],['el lapso','time span'],['la década','decade'],['a menudo','often']],
+ home:[['el ático','attic'],['el pasillo','hallway'],['el sótano','basement'],['la chimenea','fireplace'],['la azotea','rooftop'],['la cerradura','lock']],
+ work:[['la negociación','negotiation'],['el desempleo','unemployment'],['la contratación','hiring'],['el sindicato','labor union'],['el ingreso','income'],['la renuncia','resignation']],
+ health:[['el diagnóstico','diagnosis'],['el contagio','infection'],['la dosis','dose'],['el tratamiento','treatment'],['la recuperación','recovery'],['la rehabilitación','rehabilitation']],
+ emotions:[['la ansiedad','anxiety'],['el alivio','relief'],['la culpa','guilt'],['la decepción','disappointment'],['el asombro','amazement'],['el rencor','resentment']]
+};
+const CATS=RAW.map(c=>({key:c.key,name:c.name,words:c.w.map(([es,en])=>({es,en,t:'b'})).concat((c.i||INT[c.key]||[]).map(([es,en])=>({es,en,t:'i'}))).concat((ADV[c.key]||[]).map(([es,en])=>({es,en,t:'a'})))}));
+function tierWords(ws){return P.tier==='all'?ws:ws.filter(w=>w.t===({beg:'b',int:'i',adv:'a'}[P.tier]))}
+const ALL=[].concat(...CATS.map(c=>c.words));
+const PRON=['yo','tú','él / ella','nosotros','ellos','vosotros'];
+const SPK=['yo','tú','él','nosotros','ellos','vosotros'];
+const VERBS=[
+ {inf:'hablar',en:'to speak',f:['hablo','hablas','habla','hablamos','hablan']},
+ {inf:'comer',en:'to eat',f:['como','comes','come','comemos','comen']},
+ {inf:'vivir',en:'to live',f:['vivo','vives','vive','vivimos','viven']},
+ {inf:'beber',en:'to drink',f:['bebo','bebes','bebe','bebemos','beben']},
+ {inf:'escribir',en:'to write',f:['escribo','escribes','escribe','escribimos','escriben']},
+ {inf:'correr',en:'to run',f:['corro','corres','corre','corremos','corren']},
+ {inf:'leer',en:'to read',f:['leo','lees','lee','leemos','leen']},
+ {inf:'ser',en:'to be',f:['soy','eres','es','somos','son']},
+ {inf:'estar',en:'to be (location)',f:['estoy','estás','está','estamos','están']},
+ {inf:'ir',en:'to go',f:['voy','vas','va','vamos','van']},
+ {inf:'tener',en:'to have',f:['tengo','tienes','tiene','tenemos','tienen']},
+ {inf:'querer',en:'to want',f:['quiero','quieres','quiere','queremos','quieren']},
+ {inf:'dormir',en:'to sleep',f:['duermo','duermes','duerme','dormimos','duermen']},
+ {inf:'hacer',en:'to do / make',f:['hago','haces','hace','hacemos','hacen']}
+];
+const BUILD=[
+ {t:['Yo','bebo','agua'],en:'I drink water.'},
+ {t:['Ella','come','una','manzana'],en:'She eats an apple.'},
+ {t:['El','perro','es','negro'],en:'The dog is black.'},
+ {t:['Nosotros','vivimos','en','casa'],en:'We live at home.'},
+ {t:['Tú','hablas','español'],en:'You speak Spanish.'},
+ {t:['Me','gusta','el','café'],en:'I like coffee.'},
+ {t:['Mi','madre','está','en','casa'],en:'My mother is at home.'},
+ {t:['Quiero','un','gato'],en:'I want a cat.'},
+ {t:['¿Dónde','está','el','baño?'],en:'Where is the bathroom?'},
+ {t:['Ellos','corren','muy','rápido'],en:'They run very fast.'},
+ {t:['Tengo','dos','hermanos'],en:'I have two brothers.'},
+ {t:['Hoy','hace','mucho','calor'],en:'It is very hot today.'},
+ {t:['El','tren','llega','mañana'],en:'The train arrives tomorrow.'},
+ {t:['Ella','lee','un','libro'],en:'She reads a book.'},
+ {t:['Yo','voy','a','la','playa'],en:'I go to the beach.'},
+ {t:['La','casa','es','azul'],en:'The house is blue.'},
+ {t:['Mi','trabajo','es','difícil'],en:'My job is hard.'},
+ {t:['Tengo','una','cita','médica'],en:'I have a doctor appointment.'},
+ {t:['El','jefe','está','aquí'],en:'The boss is here.'},
+ {t:['Estoy','muy','feliz','hoy'],en:'I am very happy today.'},
+ {t:['La','cocina','es','grande'],en:'The kitchen is big.'},
+ {t:['Ella','tiene','fiebre'],en:'She has a fever.'},
+ {t:['Mi','hermana','está','triste'],en:'My sister is sad.'},
+ {t:['Abro','la','ventana'],en:'I open the window.'},
+ {t:['¿Cómo','te','llamas?'],en:'What is your name?'},{t:['Estoy','bien','gracias'],en:'I am fine, thank you.'},{t:['Hablo','un','poco','de','español'],en:'I speak a little Spanish.'},{t:['Tengo','veinte','años'],en:'I am twenty years old.'},
+ {t:['¿Cuánto','cuesta','el','libro?'],en:'How much is the book?'},{t:['Ella','es','mi','amiga'],en:'She is my friend.'},{t:['Vamos','al','mercado'],en:'We are going to the market.'},{t:['Los','niños','juegan','aquí'],en:'The children play here.'},
+ {t:['Quiero','un','vaso','de','agua'],en:'I want a glass of water.'},{t:['Mi','casa','está','cerca'],en:'My house is nearby.'},{t:['Comemos','a','las','dos'],en:'We eat at two.'},{t:['El','banco','está','cerrado'],en:'The bank is closed.'},
+ {t:['Hoy','llueve','mucho'],en:'It rains a lot today.'},{t:['Mi','padre','trabaja','mucho'],en:'My father works a lot.'},{t:['¿Qué','hora','es?'],en:'What time is it?'},{t:['Necesito','ayuda','ahora'],en:'I need help now.'}
+];
+const STORY=[
+ {name:'Airport',goal:'Check in and find your gate.',
+  intro:[['Agent','Buenos días. Su pasaporte, por favor.','Good morning. Your passport, please.'],['You','Aquí está. Tengo una maleta.','Here it is. I have one suitcase.'],['Agent','Su puerta es la número cinco.','Your gate is number five.']],
+  words:[['el pasaporte','passport'],['la maleta','suitcase'],['el boleto','ticket'],['el avión','plane'],['la puerta','gate'],['el vuelo','flight'],['el equipaje','luggage'],['la salida','exit'],['la llegada','arrival'],['el aeropuerto','airport']],
+  phr:[['Su boleto, por favor','Your ticket, please'],['Tengo una maleta','I have one suitcase'],['Mi vuelo sale a las ocho','My flight leaves at eight'],['¿Dónde está la puerta cinco?','Where is gate five?'],['Necesito mi pasaporte','I need my passport']],
+  build:[{t:['Necesito','mi','pasaporte'],en:'I need my passport.'},{t:['¿Dónde','está','la','puerta?'],en:'Where is the gate?'}],
+  boss:{s:'Mi vuelo ___ a las ocho.',a:'sale',d:['salgo','salen','salir'],en:'My flight leaves at eight.'}},
+ {name:'Hotel',goal:'Check in and ask about your room.',
+  intro:[['You','Buenas tardes. Tengo una reserva.','Good afternoon. I have a reservation.'],['Clerk','Su habitación está en el tercer piso.','Your room is on the third floor.'],['You','¿A qué hora es el desayuno?','What time is breakfast?']],
+  words:[['la habitación','room'],['la llave','key'],['el desayuno','breakfast'],['la cama','bed'],['el baño','bathroom'],['la toalla','towel'],['el ascensor','elevator'],['la reserva','reservation'],['la noche','night'],['el piso','floor']],
+  phr:[['Tengo una reserva','I have a reservation'],['La llave, por favor','The key, please'],['¿Dónde está el ascensor?','Where is the elevator?'],['Necesito una toalla','I need a towel'],['¿A qué hora es el desayuno?','What time is breakfast?']],
+  build:[{t:['Quiero','una','habitación'],en:'I want a room.'},{t:['¿Dónde','está','el','ascensor?'],en:'Where is the elevator?'}],
+  boss:{s:'Mi habitación ___ en el tercer piso.',a:'está',d:['es','soy','están'],en:'My room is on the third floor.'}},
+ {name:'Restaurant',goal:'Order a meal and ask for the check.',
+  intro:[['Waiter','Buenas noches. ¿Qué desea tomar?','Good evening. What would you like to drink?'],['You','Quiero agua y una sopa, por favor.','I would like water and a soup, please.'],['You','La cuenta, por favor.','The check, please.']],
+  words:[['la mesa','table'],['el menú','menu'],['la sopa','soup'],['el agua','water'],['el pollo','chicken'],['la carne','meat'],['la cuenta','bill'],['el mesero','waiter'],['la propina','tip'],['el postre','dessert']],
+  phr:[['Una mesa para dos','A table for two'],['Quiero una sopa','I want a soup'],['La cuenta, por favor','The check, please'],['Está muy rico','It is very tasty'],['¿Qué desea tomar?','What would you like to drink?']],
+  build:[{t:['Quiero','agua','y','sopa'],en:'I want water and soup.'},{t:['Una','mesa','para','dos'],en:'A table for two.'}],
+  boss:{s:'Yo ___ una sopa, por favor.',a:'quiero',d:['quieres','quiere','querer'],en:'I want a soup, please.'}},
+ {name:'Shopping',goal:'Ask the price and buy something.',
+  intro:[['You','¿Cuánto cuesta esta camisa?','How much is this shirt?'],['Seller','Es muy barata.','It is very cheap.'],['You','Me gusta. La compro.','I like it. I will buy it.']],
+  words:[['la tienda','store'],['la camisa','shirt'],['los zapatos','shoes'],['el precio','price'],['barato','cheap'],['caro','expensive'],['la talla','size'],['el dinero','money'],['comprar','to buy'],['el mercado','market']],
+  phr:[['¿Cuánto cuesta?','How much is it?'],['Es muy caro','It is very expensive'],['¿Tiene otra talla?','Do you have another size?'],['Quiero comprar zapatos','I want to buy shoes'],['Me gusta la camisa','I like the shirt']],
+  build:[{t:['Es','muy','barato'],en:'It is very cheap.'},{t:['Quiero','comprar','una','camisa'],en:'I want to buy a shirt.'}],
+  boss:{s:'Los zapatos ___ baratos.',a:'son',d:['es','soy','eres'],en:'The shoes are cheap.'}},
+ {name:'Getting around',goal:'Ask for directions to the station.',
+  intro:[['You','Perdón, ¿dónde está la estación?','Excuse me, where is the station?'],['Local','Siga derecho y gire a la izquierda.','Go straight and turn left.'],['You','Gracias. ¿Está lejos?','Thanks. Is it far?']],
+  words:[['la calle','street'],['la estación','station'],['el tren','train'],['el autobús','bus'],['el taxi','taxi'],['la derecha','right'],['la izquierda','left'],['derecho','straight'],['cerca','near'],['lejos','far']],
+  phr:[['¿Dónde está la estación?','Where is the station?'],['Gire a la izquierda','Turn left'],['¿Está lejos?','Is it far?'],['Quiero un taxi','I want a taxi'],['Está muy cerca','It is very close']],
+  build:[{t:['¿Dónde','está','la','estación?'],en:'Where is the station?'},{t:['Voy','a','la','estación'],en:'I am going to the station.'}],
+  boss:{s:'Nosotros ___ en tren.',a:'viajamos',d:['viajo','viaja','viajan'],en:'We travel by train.'}},
+ {name:'Health',goal:'Explain a problem and ask for help.',
+  intro:[['You','Necesito un médico, por favor.','I need a doctor, please.'],['Doctor','¿Qué le duele?','What hurts?'],['You','Me duele la cabeza.','My head hurts.']],
+  words:[['el médico','doctor'],['la farmacia','pharmacy'],['la medicina','medicine'],['la cabeza','head'],['el estómago','stomach'],['la fiebre','fever'],['el hospital','hospital'],['la ayuda','help'],['el dolor','pain'],['la ambulancia','ambulance']],
+  phr:[['Necesito ayuda','I need help'],['Me duele la cabeza','My head hurts'],['Llame a un médico','Call a doctor'],['¿Dónde hay una farmacia?','Where is there a pharmacy?'],['Tengo fiebre','I have a fever']],
+  build:[{t:['Necesito','un','médico'],en:'I need a doctor.'},{t:['Me','duele','la','cabeza'],en:'My head hurts.'}],
+  boss:{s:'Me ___ la cabeza.',a:'duele',d:['duelo','duelen','doler'],en:'My head hurts.'}},
+ {name:'Meeting people',goal:'Introduce yourself and chat.',
+  intro:[['Ana','Hola, me llamo Ana. ¿Y tú?','Hi, my name is Ana. And you?'],['You','Me llamo Sam. Mucho gusto.','My name is Sam. Nice to meet you.'],['Ana','Igualmente. ¿De dónde eres?','Likewise. Where are you from?']],
+  words:[['el nombre','name'],['el amigo','friend'],['el país','country'],['la ciudad','city'],['el idioma','language'],['la familia','family'],['el trabajo','job'],['el estudiante','student'],['el profesor','teacher'],['la edad','age']],
+  phr:[['Me llamo Sam','My name is Sam'],['¿De dónde eres?','Where are you from?'],['Soy de México','I am from Mexico'],['Vivo en una ciudad grande','I live in a big city'],['Hablo un poco de español','I speak a little Spanish']],
+  build:[{t:['Soy','de','México'],en:'I am from Mexico.'},{t:['Vivo','en','una','ciudad'],en:'I live in a city.'}],
+  boss:{s:'Yo ___ de México.',a:'soy',d:['eres','es','estoy'],en:'I am from Mexico.'}},
+ {name:'Making plans',goal:'Invite a friend and set a time.',
+  intro:[['Friend','Hola, ¿qué haces mañana?','Hi, what are you doing tomorrow?'],['You','Nada especial. ¿Quieres ir al cine?','Nothing special. Do you want to go to the movies?'],['Friend','Sí, me parece bien. ¿A qué hora?','Yes, sounds good. What time?']],
+  words:[['el cine','movie theater'],['la fiesta','party'],['la película','movie'],['el plan','plan'],['mañana','tomorrow'],['hoy','today'],['la semana','week'],['el fin de semana','weekend'],['la hora','time'],['temprano','early']],
+  phr:[['¿Quieres ir al cine?','Do you want to go to the movies?'],['¿A qué hora nos vemos?','What time shall we meet?'],['Nos vemos mañana','See you tomorrow'],['Me parece bien','That sounds good to me'],['Lo siento, no puedo','I am sorry, I cannot']],
+  build:[{t:['¿Quieres','ir','al','cine?'],en:'Do you want to go to the movies?'},{t:['Nos','vemos','mañana'],en:'See you tomorrow.'}],
+  boss:{s:'Mañana nosotros ___ al cine.',a:'vamos',d:['voy','vas','fui'],en:'Tomorrow we are going to the movies.'}},
+ {name:'At work',goal:'Start a new job and find the meeting.',
+  intro:[['You','Buenos días. Soy el nuevo empleado.','Good morning. I am the new employee.'],['Boss','Bienvenido. Su escritorio está allí.','Welcome. Your desk is over there.'],['You','Gracias. ¿A qué hora es la reunión?','Thank you. What time is the meeting?']],
+  words:[['la oficina','office'],['el jefe','boss'],['el empleado','employee'],['la reunión','meeting'],['el escritorio','desk'],['la computadora','computer'],['el correo','mail'],['el horario','schedule'],['la empresa','company'],['el proyecto','project']],
+  phr:[['Tengo una reunión','I have a meeting'],['¿A qué hora es la reunión?','What time is the meeting?'],['El jefe está en la oficina','The boss is in the office'],['Trabajo en una empresa','I work at a company'],['Voy a enviar un correo','I am going to send an email']],
+  build:[{t:['Tengo','una','reunión'],en:'I have a meeting.'},{t:['Trabajo','en','una','empresa'],en:'I work at a company.'}],
+  boss:{s:'Yo ___ en una oficina.',a:'trabajo',d:['trabajas','trabaja','trabajar'],en:'I work in an office.'}},
+ {name:'Finding a home',goal:'Ask about an apartment and its price.',
+  intro:[['You','Busco un apartamento de dos habitaciones.','I am looking for a two-bedroom apartment.'],['Agent','Este tiene cocina y balcón.','This one has a kitchen and a balcony.'],['You','¿Cuánto cuesta por mes?','How much is it per month?']],
+  words:[['el apartamento','apartment'],['la cocina','kitchen'],['el balcón','balcony'],['la sala','living room'],['el vecino','neighbor'],['la renta','rent'],['el mes','month'],['la ventana','window'],['el edificio','building'],['el jardín','garden']],
+  phr:[['Busco un apartamento','I am looking for an apartment'],['¿Cuánto cuesta por mes?','How much is it per month?'],['Tiene una cocina grande','It has a big kitchen'],['Mi vecino es muy amable','My neighbor is very kind'],['Me gusta el balcón','I like the balcony']],
+  build:[{t:['Busco','un','apartamento'],en:'I am looking for an apartment.'},{t:['El','apartamento','tiene','balcón'],en:'The apartment has a balcony.'}],
+  boss:{s:'El apartamento ___ dos habitaciones.',a:'tiene',d:['tienen','tengo','tienes'],en:'The apartment has two bedrooms.'}}
+];
+STORY.forEach(st=>{st.W=st.words.map(([es,en])=>({es,en,t:'b'}));st.PH=st.phr.map(([es,en])=>({es,en}))});
+const CONVO=[
+ ['greet','¿Cómo estás?','How are you?','Estoy bien, gracias','I am fine, thank you'],
+ ['greet','Buenas noches','Good night','Hasta mañana','See you tomorrow'],
+ ['name','¿Cómo te llamas?','What is your name?','Me llamo Ana','My name is Ana'],
+ ['place','¿De dónde eres?','Where are you from?','Soy de México','I am from Mexico'],
+ ['place','¿Dónde vives?','Where do you live?','Vivo en una ciudad','I live in a city'],
+ ['age','¿Cuántos años tienes?','How old are you?','Tengo veinte años','I am twenty years old'],
+ ['yesno','¿Hablas inglés?','Do you speak English?','Sí, un poco','Yes, a little'],
+ ['yesno','¿Quieres ir al cine?','Do you want to go to the movies?','Sí, me parece bien','Yes, that sounds good'],
+ ['yesno','¿Tienes hermanos?','Do you have siblings?','Sí, tengo dos hermanas','Yes, I have two sisters'],
+ ['yesno','¿Te gusta la música?','Do you like music?','Sí, me encanta','Yes, I love it'],
+ ['time','¿Qué hora es?','What time is it?','Son las tres','It is three o clock'],
+ ['price','¿Cuánto cuesta?','How much is it?','Cuesta diez dólares','It costs ten dollars'],
+ ['bath','¿Dónde está el baño?','Where is the bathroom?','Está a la derecha','It is on the right'],
+ ['food','¿Qué desea comer?','What would you like to eat?','Quiero una sopa','I would like a soup'],
+ ['thanks','Muchas gracias','Thank you very much','De nada','You are welcome'],
+ ['thanks','¿Algo más?','Anything else?','Eso es todo, gracias','That is all, thanks'],
+ ['thanks','Lo siento mucho','I am very sorry','No hay problema','No problem'],
+ ['station','¿Puedo ayudarle?','May I help you?','Busco la estación','I am looking for the station'],
+ ['station','¿Dónde está la estación?','Where is the station?','Gire a la izquierda','Turn left'],
+ ['weather','¿Qué tiempo hace hoy?','What is the weather like today?','Hace mucho calor','It is very hot'],
+ ['go','¿Qué haces mañana?','What are you doing tomorrow?','Voy a trabajar','I am going to work'],
+ ['go','¿A dónde va?','Where are you going?','Voy al aeropuerto','I am going to the airport'],
+ ['go','¿En qué trabajas?','What do you do for work?','Soy profesor','I am a teacher'],
+ ['health','¿Qué le duele?','What hurts?','Me duele la cabeza','My head hurts'],
+ ['under','¿Entiende usted?','Do you understand?','Más despacio, por favor','More slowly, please'],
+ ['hotel','¿Para cuántas noches?','For how many nights?','Para tres noches','For three nights'],
+ ['pass','Su pasaporte, por favor','Your passport, please','Aquí tiene','Here you go'],
+ ['size','¿Qué talla usa?','What size do you wear?','Uso la talla mediana','I wear a medium'],
+ ['color','¿De qué color es?','What color is it?','Es azul','It is blue'],
+ ['date','¿Cuándo es tu cumpleaños?','When is your birthday?','Es en mayo','It is in May']
+].map(([g,q,qe,es,en])=>({g,q,qe,es,en,t:'b'}));
+const SSCHED=['word','word','phrase','word','build','word','phrase','boss'];
+const PHRASES=[
+ {es:'Me llamo Ana',en:'My name is Ana'},{es:'¿Cómo te llamas?',en:"What's your name?"},
+ {es:'¿Cuánto cuesta?',en:'How much is it?'},{es:'La cuenta, por favor',en:'The check, please'},
+ {es:'¿Dónde está el baño?',en:"Where's the toilet?"},{es:'Tengo hambre',en:'I am hungry'},
+ {es:'Tengo sed',en:'I am thirsty'},{es:'Estoy cansado',en:'I am tired'},
+ {es:'No entiendo',en:"I don't understand"},{es:'Habla más despacio',en:'Speak more slowly'},
+ {es:'Hace mucho frío',en:'It is very cold'},{es:'Hace sol',en:'It is sunny'},
+ {es:'Voy a la playa',en:'I go to the beach'},{es:'Buen provecho',en:'Enjoy your meal'},
+ {es:'Hasta luego',en:'See you later'},{es:'Hasta mañana',en:'See you tomorrow'},
+ {es:'¿Qué hora es?',en:'What time is it?'},{es:'Me gusta el café',en:'I like coffee'},
+ {es:'Es muy tarde',en:'It is very late'},{es:'Feliz cumpleaños',en:'Happy birthday'},
+ {es:'Buena suerte',en:'Good luck'},{es:'¡Qué bonito!',en:'How pretty!'},
+ {es:'Tengo frío',en:'I am cold'},{es:'Quiero agua',en:'I want water'},
+ {es:'Vamos a comer',en:"Let's eat"},{es:'Estoy contento',en:'I am happy'},
+ {es:'Está lloviendo',en:'It is raining'},{es:'Mucho gusto',en:'Nice to meet you'},
+ {es:'Me duele la cabeza',en:'My head hurts'},{es:'Necesito un médico',en:'I need a doctor'},
+ {es:'Estoy muy ocupado',en:'I am very busy'},{es:'Con mucho gusto',en:'With pleasure'},
+ {es:'¿Qué te pasa?',en:'What is wrong?'},{es:'No hay problema',en:'No problem'},
+ {es:'Estoy de acuerdo',en:'I agree'},
+ {es:'¿Cómo estás?',en:'How are you?'},{es:'Estoy bien, gracias',en:'I am fine, thank you'},{es:'¿De dónde eres?',en:'Where are you from?'},{es:'Soy de Estados Unidos',en:'I am from the United States'},
+ {es:'¿Cuántos años tienes?',en:'How old are you?'},{es:'Tengo veinte años',en:'I am twenty years old'},{es:'¿Hablas inglés?',en:'Do you speak English?'},{es:'Hablo un poco de español',en:'I speak a little Spanish'},
+ {es:'Perdón, ¿puede repetir?',en:'Sorry, can you repeat that?'},{es:'¿Cómo se dice esto en español?',en:'How do you say this in Spanish?'},{es:'No sé',en:'I do not know'},{es:'Lo siento mucho',en:'I am very sorry'},
+ {es:'Con permiso',en:'Excuse me'},{es:'De nada',en:'You are welcome'},{es:'Muchas gracias',en:'Thank you very much'},{es:'Buenas noches',en:'Good night'},
+ {es:'¿Puede ayudarme?',en:'Can you help me?'},{es:'Estoy perdido',en:'I am lost'},{es:'¿Qué significa esto?',en:'What does this mean?'},{es:'Me encanta la música',en:'I love music'},
+ {es:'Tengo una pregunta',en:'I have a question'},{es:'Hasta pronto',en:'See you soon'}
+];
+const SCHED=['word','word','conj','word','build','word','conj','build','word','boss'];
+function pad2(n){return(n<10?'0':'')+n}
+function dateStr(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+function hashStr(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const PRET={hablar:['hablé','hablaste','habló','hablamos','hablaron'],comer:['comí','comiste','comió','comimos','comieron'],vivir:['viví','viviste','vivió','vivimos','vivieron'],beber:['bebí','bebiste','bebió','bebimos','bebieron'],escribir:['escribí','escribiste','escribió','escribimos','escribieron'],correr:['corrí','corriste','corrió','corrimos','corrieron'],leer:['leí','leíste','leyó','leímos','leyeron'],ser:['fui','fuiste','fue','fuimos','fueron'],estar:['estuve','estuviste','estuvo','estuvimos','estuvieron'],ir:['fui','fuiste','fue','fuimos','fueron'],tener:['tuve','tuviste','tuvo','tuvimos','tuvieron'],querer:['quise','quisiste','quiso','quisimos','quisieron'],dormir:['dormí','dormiste','durmió','dormimos','durmieron'],hacer:['hice','hiciste','hizo','hicimos','hicieron']};
+const FUTSTEM={tener:'tendr',querer:'querr',hacer:'har'};
+const FUTEND=['é','ás','á','emos','án'];
+const TAGS={pres:'PRES',past:'PAST',fut:'FUT',imp:'IMPERFECT',sub:'SUBJUNCTIVE',cond:'CONDITIONAL',perf:'PERFECT',cmd:'COMMAND'};
+const TENSES=['pres','past','fut','imp','sub','cond','perf','cmd'];
+const CMDLBL=['','tú','usted','nosotros','ustedes','vosotros'];
+const PART={hablar:'hablado',comer:'comido',vivir:'vivido',beber:'bebido',escribir:'escrito',correr:'corrido',leer:'leído',ser:'sido',estar:'estado',ir:'ido',tener:'tenido',querer:'querido',dormir:'dormido',hacer:'hecho'};
+const AUX=['he','has','ha','hemos','han','habéis'];
+const CMD_TU={ser:'sé',ir:'ve',tener:'ten',hacer:'haz'};
+function condForms(v){return ['ía','ías','ía','íamos','ían','íais'].map(e=>(FUTSTEM[v.inf]||v.inf)+e)}
+function perfForms(v){return AUX.map(a=>a+' '+PART[v.inf])}
+function cmdForms(v){const sj=subjForms(v);return [null,CMD_TU[v.inf]||v.f[2],sj[2],v.inf==='ir'?'vamos':sj[3],sj[4],v.inf.slice(0,-1)+'d']}
+function plab(tn,i,vosOK){return tn==='cmd'?(i===4&&!vosOK?'ustedes':CMDLBL[i]):((i===4&&!vosOK)?'ellos / ustedes':PRON[i])}
+const IMPF_IRR={ser:['era','eras','era','éramos','eran','erais'],ir:['iba','ibas','iba','íbamos','iban','ibais']};
+const SUBJ_IRR={ser:['sea','seas','sea','seamos','sean','seáis'],estar:['esté','estés','esté','estemos','estén','estéis'],ir:['vaya','vayas','vaya','vayamos','vayan','vayáis'],dormir:['duerma','duermas','duerma','durmamos','duerman','durmáis'],querer:['quiera','quieras','quiera','queramos','quieran','queráis']};
+const SUBJ_STEM={tener:'teng',hacer:'hag'};
+function impfForms(v){if(IMPF_IRR[v.inf])return IMPF_IRR[v.inf];const ar=v.inf.endsWith('ar'),st=v.inf.slice(0,-2),e=ar?['aba','abas','aba','ábamos','aban','abais']:['ía','ías','ía','íamos','ían','íais'];return e.map(x=>st+x)}
+function subjForms(v){if(SUBJ_IRR[v.inf])return SUBJ_IRR[v.inf];const ar=v.inf.endsWith('ar'),st=SUBJ_STEM[v.inf]||v.inf.slice(0,-2),e=ar?['e','es','e','emos','en','éis']:['a','as','a','amos','an','áis'];return e.map(x=>st+x)}
+const VOS_PRES={hablar:'habláis',comer:'coméis',vivir:'vivís',beber:'bebéis',escribir:'escribís',correr:'corréis',leer:'leéis',ser:'sois',estar:'estáis',ir:'vais',tener:'tenéis',querer:'queréis',dormir:'dormís',hacer:'hacéis'};
+const VOS_PAST={hablar:'hablasteis',comer:'comisteis',vivir:'vivisteis',beber:'bebisteis',escribir:'escribisteis',correr:'corristeis',leer:'leísteis',ser:'fuisteis',estar:'estuvisteis',ir:'fuisteis',tener:'tuvisteis',querer:'quisisteis',dormir:'dormisteis',hacer:'hicisteis'};
+VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v)}});
+const CONJ_ALL=[];
+TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(tn==='cmd'?'¡'+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(tn==='cmd'?'':SPK[i]+' ')+form})})));
+const BYES={};ALL.forEach(w=>{BYES[w.es]=w});PHRASES.forEach(p=>{BYES[p.es]=p});
+const ESP={'el jugo':'el zumo','la computadora':'el ordenador','el refrigerador':'la nevera','el boleto':'el billete','el carro':'el coche','el celular':'el móvil','la papa':'la patata','el durazno':'el melocotón','el frijol':'la judía','manejar':'conducir','la chamarra':'la chaqueta','los lentes':'las gafas','el clóset':'el armario','el cuarto':'el dormitorio','la sala':'el salón','el piso':'el suelo','enojado':'enfadado','el enojo':'el enfado','el esposo':'el marido','el mesero':'el camarero','derecho':'recto','la renta':'el alquiler','el cierre':'la cremallera','el venado':'el ciervo','la visa':'el visado'};
+function disp(w){return (P.region==='esp'&&ESP[w.es])||w.es}
+function langCode(){return P.region==='esp'?'es-ES':'es-MX'}
+
+/* Boss sentences: s = sentence with ___, a = answer, d = distractors, en = translation */
+const SENTS=[
+ {s:'Yo ___ agua.',a:'bebo',d:['bebes','bebe','beber'],en:'I drink water.'},
+ {s:'Tú ___ español.',a:'hablas',d:['hablo','habla','hablar'],en:'You speak Spanish.'},
+ {s:'Ella ___ una manzana.',a:'come',d:['como','comes','comer'],en:'She eats an apple.'},
+ {s:'Nosotros ___ en casa.',a:'vivimos',d:['vivo','vive','viven'],en:'We live at home.'},
+ {s:'Ellos ___ muy rápido.',a:'corren',d:['corro','corre','correr'],en:'They run very fast.'},
+ {s:'Yo ___ un libro.',a:'leo',d:['lees','lee','leer'],en:'I read a book.'},
+ {s:'Él ___ una carta.',a:'escribe',d:['escribo','escribes','escribir'],en:'He writes a letter.'},
+ {s:'Tú ___ mucho.',a:'duermes',d:['duermo','duerme','dormir'],en:'You sleep a lot.'},
+ {s:'Yo ___ cansado.',a:'estoy',d:['soy','está','eres'],en:'I am tired.'},
+ {s:'Ella ___ doctora.',a:'es',d:['soy','está','eres'],en:'She is a doctor.'},
+ {s:'Nosotros ___ hambre.',a:'tenemos',d:['tengo','tienes','tienen'],en:'We are hungry.'},
+ {s:'El perro ___ negro.',a:'es',d:['están','soy','son'],en:'The dog is black.'},
+ {s:'¿___ te llamas?',a:'Cómo',d:['Qué','Dónde','Cuándo'],en:'What is your name?'},
+ {s:'¿___ está el baño?',a:'Dónde',d:['Cómo','Quién','Cuánto'],en:'Where is the bathroom?'},
+ {s:'Me gusta ___ pan.',a:'el',d:['la','los','las'],en:'I like the bread.'},
+ {s:'Tengo dos ___.',a:'gatos',d:['gato','gata','gatas'],en:'I have two cats.'},
+ {s:'Mi madre ___ en la cocina.',a:'está',d:['es','estoy','están'],en:'My mother is in the kitchen.'},
+ {s:'Yo ___ café por la mañana.',a:'tomo',d:['tomas','toma','tomar'],en:'I drink coffee in the morning.'},
+ {s:'Buenos ___, señor.',a:'días',d:['día','noches','tardes'],en:'Good morning, sir.'},
+ {s:'Ayer yo ___ al mercado.',a:'fui',d:['voy','iré','va'],en:'Yesterday I went to the market.'},
+ {s:'Mañana nosotros ___ en tren.',a:'viajaremos',d:['viajamos','viajé','viajan'],en:'Tomorrow we will travel by train.'},
+ {s:'Ella ___ la carta ayer.',a:'escribió',d:['escribe','escribirá','escribo'],en:'She wrote the letter yesterday.'},
+ {s:'El año pasado yo ___ en México.',a:'viví',d:['vivo','viviré','vive'],en:'Last year I lived in Mexico.'},
+ {s:'Mañana ella ___ a casa.',a:'volverá',d:['vuelve','volvió','vuelvo'],en:'Tomorrow she will return home.'},
+ {s:'Anoche ellos ___ mucho.',a:'durmieron',d:['duermen','dormirán','duerme'],en:'Last night they slept a lot.'},
+ {s:'Ayer tú ___ muy rápido.',a:'corriste',d:['corres','correrás','corre'],en:'Yesterday you ran very fast.'},
+ {s:'La semana próxima yo ___ café.',a:'tomaré',d:['tomo','tomé','toma'],en:'Next week I will have coffee.'},
+ {s:'Mi hermana ___ triste hoy.',a:'está',d:['es','soy','están'],en:'My sister is sad today.'},
+ {s:'Ellos ___ en una oficina.',a:'trabajan',d:['trabajo','trabaja','trabajar'],en:'They work in an office.'},
+ {s:'Yo ___ mucho miedo.',a:'tengo',d:['tiene','tienes','estoy'],en:'I am very afraid.'},
+ {s:'Ayer ella ___ al médico.',a:'fue',d:['va','iré','vas'],en:'Yesterday she went to the doctor.'},
+ {s:'Mañana yo ___ la ventana.',a:'abriré',d:['abro','abrí','abre'],en:'Tomorrow I will open the window.'},
+ {s:'Necesito ___ pasaporte.',a:'el',d:['la','los','las'],en:'I need the passport.'},
+ {s:'¿Cómo ___ tú?',a:'estás',d:['estoy','está','estamos'],en:'How are you?'},
+ {s:'Yo ___ veinte años.',a:'tengo',d:['tiene','tienes','soy'],en:'I am twenty years old.'},
+ {s:'Nosotros ___ al mercado.',a:'vamos',d:['voy','van','vas'],en:'We go to the market.'},
+ {s:'Ella ___ de España.',a:'es',d:['soy','estás','son'],en:'She is from Spain.'},
+ {s:'Ellos ___ inglés y español.',a:'hablan',d:['hablo','hablas','habla'],en:'They speak English and Spanish.'},
+ {s:'Mi casa ___ muy grande.',a:'es',d:['soy','están','eres'],en:'My house is very big.'},
+ {s:'Yo ___ la puerta.',a:'abro',d:['abres','abre','abrir'],en:'I open the door.'},
+ {s:'¿Dónde ___ ustedes?',a:'viven',d:['vivo','vives','vive'],en:'Where do you all live?'},
+ {s:'Ayer nosotros ___ pizza.',a:'comimos',d:['comemos','comeré','comió'],en:'Yesterday we ate pizza.'},
+ {s:'Mañana ellos ___ al banco.',a:'irán',d:['fueron','iba','fui'],en:'Tomorrow they will go to the bank.'},
+ {s:'La sopa ___ caliente ahora.',a:'está',d:['es','soy','son'],en:'The soup is hot now.'},
+ {s:'Ella ___ en una escuela.',a:'estudia',d:['estudio','estudias','estudian'],en:'She studies at a school.'},
+ {s:'Yo no ___ la respuesta.',a:'sé',d:['sabe','sabes','saber'],en:'I do not know the answer.'},
+ {s:'Tú ___ mucho café.',a:'bebes',d:['bebo','bebe','beber'],en:'You drink a lot of coffee.'},
+ {s:'Mi hermana ___ en un banco.',a:'trabaja',d:['trabajo','trabajas','trabajan'],en:'My sister works at a bank.'},
+ {s:'Nosotros ___ música en casa.',a:'escuchamos',d:['escucho','escuchan','escucha'],en:'We listen to music at home.'},
+ {s:'Ellos ___ muy cansados.',a:'están',d:['estoy','estás','estamos'],en:'They are very tired.'},
+ {s:'Tú ___ una carta.',a:'escribes',d:['escribo','escribe','escriben'],en:'You write a letter.'},
+ {s:'Yo ___ el autobús a las ocho.',a:'tomo',d:['tomas','toma','tomamos'],en:'I take the bus at eight.'},
+ {s:'La niña ___ una canción.',a:'canta',d:['canto','cantas','cantan'],en:'The girl sings a song.'},
+ {s:'Nosotros ___ mucha agua.',a:'bebemos',d:['bebo','bebes','beben'],en:'We drink a lot of water.'},
+ {s:'Usted ___ muy bien.',a:'habla',d:['hablo','hablas','hablamos'],en:'You speak very well.'},
+ {s:'Mis padres ___ en Chile.',a:'viven',d:['vivo','vives','vive'],en:'My parents live in Chile.'},
+ {s:'Yo ___ un libro nuevo.',a:'leo',d:['lees','lee','leen'],en:'I read a new book.'},
+ {s:'Anoche yo ___ muy tarde.',a:'comí',d:['como','comió','comeré'],en:'Last night I ate very late.'},
+ {s:'Ayer ellos ___ al parque.',a:'fueron',d:['van','iba','fui'],en:'Yesterday they went to the park.'},
+ {s:'Mañana yo ___ temprano.',a:'saldré',d:['salí','salía','salimos'],en:'Tomorrow I will leave early.'},
+ {s:'Mi abuela ___ muy amable.',a:'es',d:['soy','eres','son'],en:'My grandmother is very kind.'},
+ {s:'El libro ___ sobre la mesa.',a:'está',d:['es','son','estoy'],en:'The book is on the table.'},
+ {s:'Yo ___ ir al cine.',a:'quiero',d:['quieres','quiere','queremos'],en:'I want to go to the movies.'},
+ {s:'Ellas ___ en la escuela.',a:'estudian',d:['estudio','estudias','estudia'],en:'They study at school.'},
+ {s:'Tú ___ a casa tarde.',a:'llegas',d:['llego','llega','llegan'],en:'You get home late.'}
+];
+
+/* ---------- Saved progress ---------- */
+function REDUCED(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
+let P={best:0,stats:{},mode:'en2es',voice:true,sound:true,music:true,daily:{last:'',streak:0,score:0},sessions:0,tc:0,tw:0,hist:[],practice:false,tense:'pres',tier:'beg',adv:false,ts:1,lens:false,players:1,region:'lat',speed:'normal',hc:false,calm:false,story:STORY.map(()=>0),menuTab:'modes',lists:[],board:[],ini:'',ghosts:true};
+try{
+  const raw=localStorage.getItem('esinv_v2');
+  if(raw){
+    const o=JSON.parse(raw);
+    if(o&&typeof o==='object'){
+      P.best=+o.best||0;
+      P.stats=(o.stats&&typeof o.stats==='object')?o.stats:{};
+      if(o.mode==='es2en')P.mode='es2en';
+      if(o.voice===false)P.voice=false;
+      if(o.sound===false)P.sound=false;
+      if(o.music===false)P.music=false;
+      if(o.daily&&typeof o.daily==='object')P.daily=Object.assign(P.daily,o.daily);
+      ['sessions','tc','tw'].forEach(k=>{P[k]=+o[k]||0});
+      if(Array.isArray(o.hist))P.hist=o.hist.filter(x=>x&&typeof x==='object').slice(-20);
+      if(o.practice===true)P.practice=true;
+      if(TENSES.concat('all').includes(o.tense))P.tense=o.tense;
+      if(['beg','int','adv','all'].includes(o.tier))P.tier=o.tier;
+      if(o.region==='esp')P.region='esp';
+      if(o.adv===true)P.adv=true;
+      if(o.big===false)P.ts=0;
+      if(o.ts===0||o.ts===1||o.ts===2)P.ts=o.ts;
+      if(o.lens===true)P.lens=true;
+      if(o.players===2)P.players=2;
+      if(['slow','normal','fast'].includes(o.speed))P.speed=o.speed;
+      if(Array.isArray(o.story))P.story=STORY.map((_,i)=>[0,1,2,3].includes(o.story[i])?o.story[i]:0);
+      if(Array.isArray(o.lists))P.lists=o.lists.slice(0,12).map(l=>l&&typeof l.name==='string'&&Array.isArray(l.words)?{name:l.name.slice(0,30),words:l.words.filter(w=>Array.isArray(w)&&typeof w[0]==='string'&&typeof w[1]==='string').slice(0,200).map(w=>[w[0].slice(0,60),w[1].slice(0,60)])}:null).filter(Boolean);
+      if(Array.isArray(o.board))P.board=o.board.filter(e=>e&&typeof e.s==='number'&&e.s>0&&typeof e.n==='string').map(e=>({n:e.n.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3)||'AAA',s:Math.round(e.s),c:String(e.c||'').slice(0,40),d:String(e.d||'').slice(0,10)})).sort((a,b)=>b.s-a.s).slice(0,10);
+      if(typeof o.ini==='string')P.ini=o.ini.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);
+      if(o.ghosts===false)P.ghosts=false;
+      if(o.menuTab==='themes')P.menuTab='themes';
+      if(o.hc===true)P.hc=true;
+      if(o.calm===true)P.calm=true;else if(o.calm===undefined&&REDUCED())P.calm=true;
+    }
+  }else{
+    P.best=parseInt(localStorage.getItem('esinv_best')||'0',10)||0;
+    if(REDUCED())P.calm=true;
+  }
+}catch(e){}
+function save(){try{localStorage.setItem('esinv_v2',JSON.stringify(P))}catch(e){}}
+function ps(w){return P.stats[w.es]||(P.stats[w.es]={g:0,m:0})}
+function learned(w){const s=P.stats[w.es];return !!s&&s.g>=3&&s.m<1}
+let mode=P.mode,voiceOn=P.voice,soundOn=P.sound,musicOn=P.music,mStep=0;
+
+/* ---------- Audio ---------- */
+let AC=null;
+function audio(){
+  if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+  if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}
+  return AC;
+}
+function tone(f1,f2,d,type,v,delay){
+  if(!soundOn)return;const a=audio();if(!a)return;
+  try{
+    const t0=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();
+    o.type=type||'square';o.frequency.setValueAtTime(f1,t0);
+    if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t0+d);
+    g.gain.setValueAtTime(v||.06,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);
+    o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+d+.03);
+  }catch(e){}
+}
+function noise(d,v){
+  if(!soundOn)return;const a=audio();if(!a)return;
+  try{
+    const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);
+    for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);
+    const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=v||.1;
+    s.connect(g);g.connect(a.destination);s.start();
+  }catch(e){}
+}
+const sfx={
+  shoot(){tone(900,200,.09,'square',.05)},
+  ok(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.09,'square',.06,i*.07));noise(.15,.08)},
+  bad(){tone(180,50,.35,'sawtooth',.09);noise(.25,.1)},
+  level(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,f,.1,'square',.06,i*.07))},
+  over(){[392,330,262,196,131].forEach((f,i)=>tone(f,f*.9,.25,'triangle',.1,i*.2))},
+  pow(){[660,880,1320].forEach((f,i)=>tone(f,f,.08,'triangle',.08,i*.06))},
+  boss(){[110,110,98,87].forEach((f,i)=>tone(f,f*.8,.28,'sawtooth',.09,i*.25))},
+  win(){[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,f,.12,'square',.07,i*.09));noise(.4,.12)}
+};
+const canSpeak=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
+function sayNow(t,rate){
+  if(!canSpeak)return false;
+  try{
+    speechSynthesis.cancel();
+    setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=langCode();u.rate=rate||.8;speechSynthesis.speak(u)}catch(e){}},80);
+    return true;
+  }catch(e){return false}
+}
+function replay(slow){
+  if(G&&G.state==='play'&&!G.paused&&G.wave&&(G.wave.listen||G.wave.convo||G.wave.bossListen)&&G.wave.phase==='active')sayNow(G.wave.bossListen?G.wave.sent.s:G.wave.convo?G.wave.target.q:disp(G.wave.target),slow===true?.45:.8);
+}
+function speak(t){
+  if(!voiceOn)return;
+  try{
+    if(!('speechSynthesis' in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t);u.lang=langCode();u.rate=.85;speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- Pixel sprites ---------- */
+const SHIP=["....#....","...###...","...###...",".#######.","#########","#########","##.###.##","#.......#"];
+const ALIEN_A=["..#.....#..","...#...#...","..#######..",".##.###.##.","###########","#.#######.#","#.#.....#.#","...##.##..."];
+const ALIEN_B=["..#.....#..","#..#...#..#","#.#######.#","###.###.###","###########",".#########.","..#.....#..",".#.......#."];
+const BOSSES={
+ fill:{name:'EL CAPITÁN',col:'#ff4a5e',head:'FILL THE BLANK:',A:ALIEN_A,B:ALIEN_B},
+ trans:{name:'LA TRADUCTORA',col:'#4dff7a',head:'SHOOT THE MEANING:',
+  A:["...#####...","..#######..",".##.###.##.","###########",".#.#####.#.","..#.#.#.#..",".#..#.#..#.","#...#.#...#"],
+  B:["...#####...","..#######..",".##.###.##.","###########",".#.#####.#.","..#.#.#.#..","..#..#..#..",".#...#...#."]},
+ listen:{name:'EL ESPÍA',col:'#b48cff',head:'LISTEN, THEN SHOOT THE MEANING:',
+  A:[".....#.....","....###....","...#####...","..##.#.##..","..#######..","...#####...",".#..###..#.","#...#.#...#"],
+  B:[".....#.....","....###....","...#####...","..##.#.##..","..#######..","...#####...","..#.###.#..",".#..#.#..#."]},
+ verb:{name:'EL CAMALEÓN',col:'#ff9a3c',head:'CONJUGATE THE VERB:',
+  A:["#..#####..#",".###...###.","##.#####.##","###.###.###","###########",".#.#####.#.","#..#...#..#","..##...##.."],
+  B:["#..#####..#",".###...###.","##.#####.##","###.###.###","###########",".#.#####.#.",".#.#...#.#.","#..##.##..#"]}
+};
+const BOSS_ORDER=['fill','trans','listen','verb'];
+function pickBossKind(){if(G.cat==='story'||G.cat==='daily')return 'fill';let k=BOSS_ORDER[(G.bosses||0)%4];if(k==='listen'&&!canSpeak)k='trans';return k}
+const TAGN={pres:'present',past:'past',fut:'future',imp:'imperfect',sub:'subjunctive',cond:'conditional',perf:'present perfect',cmd:'command'};
+const SPEAKER=['...#....','..##..#.','###..#.#','###..#.#','..##..#.','...#....'];
+const UFO=['...#####...','.#########.','###.###.###','###########','..##...##..'];
+const HEART=[".##.##.","#######","#######",".#####.","..###..","...#..."];
+function spr(m,x,y,s,col){
+  ctx.fillStyle=col;
+  for(let r=0;r<m.length;r++)for(let c=0;c<m[r].length;c++)
+    if(m[r][c]==='#')ctx.fillRect(Math.round(x+c*s),Math.round(y+r*s),s,s);
+}
+const ALIEN_COLORS=['#4dff7a','#ff3fd0','#35f3ff','#ffe84a','#ff9a3c'];
+const POW={
+  shield:{k:'S',col:'#35f3ff',name:'SHIELD!'},
+  slow:{k:'Z',col:'#ffe84a',name:'SLOW-MO!'},
+  triple:{k:'3',col:'#ff9a3c',name:'TRIPLE SHOT!'},
+  fifty:{k:'50',col:'#4dff7a',name:'50/50!'}
+};
+const POW_KEYS=Object.keys(POW);
+
+/* ---------- State ---------- */
+let G=null;
+const keys={left:false,right:false,fire:false};
+let ptrX=null;
+function DIM(){return P.hc?'#fff':'#8a8ab8'}
+const stars=[];
+for(let i=0;i<70;i++)stars.push({x:Math.random()*W,y:Math.random()*H,z:Math.random()*2+.4});
+
+function rnd(a,b){return a+Math.random()*(b-a)}
+function R(){return G&&G.R?G.R():Math.random()}
+function shuffle(a,rf){rf=rf||R;for(let i=a.length-1;i>0;i--){const j=Math.floor(rf()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const TSM=[[1,1],[1.3,1.15],[1.6,1.3]];
+function SC(s){const m=TSM[P.ts]||TSM[1];return s<=12?s*m[0]:s*m[1]}
+function fitFont(text,maxW,size,min){
+  let s=size;
+  for(;;){ctx.font=SC(s)+'px '+FONT;if(ctx.measureText(text).width<=maxW||s<=min)break;s--}
+  return s;
+}
+function filled(s){return s.s.replace('___',s.a)}
+
+function weakList(){return ALL.filter(w=>{const s=P.stats[w.es];return s&&s.m>0}).sort((a,b)=>P.stats[b.es].m-P.stats[a.es].m)}
+function weakPool(){
+  const pool=weakList().slice(0,16);
+  if(pool.length<12){
+    const rest=shuffle(tierWords(ALL).filter(w=>!pool.includes(w)&&!learned(w)),Math.random);
+    rest.sort((a,b)=>(P.stats[b.es]?1:0)-(P.stats[a.es]?1:0));
+    pool.push(...rest.slice(0,12-pool.length));
+  }
+  return pool;
+}
+function newGame(catKey,si){
+  const pool=catKey==='review'?REV.slice():catKey==='convo'?CONVO.slice():catKey==='mylist'?P.lists[si].words.map(([es,en])=>({es,en,t:'b'})):catKey==='story'?STORY[si].W.slice():catKey==='phrases'?PHRASES.slice():catKey==='weak'?weakPool():catKey==='daily'?ALL.filter(w=>w.t!=='a'):['mix','conj','build','listen'].includes(catKey)?tierWords(ALL).slice():tierWords(CATS.find(c=>c.key===catKey).words).slice();
+  G={cat:catKey,pool,score:0,lives:3,level:1,combo:0,correct:0,wrong:0,levelCorrect:0,t:0,
+     ship:{x:W/2,cool:0},bullets:[],aliens:[],parts:[],floats:[],caps:[],runMiss:{},run:{},shots:[],stun:0,shootT:4,recent:[],recentS:[],
+     wave:null,paused:false,state:'play',daily:catKey==='daily'?{n:0}:null,dailyDone:false,practice:catKey==='review'||(!!P.practice&&catKey!=='daily'&&catKey!=='story'),story:catKey==='story'?{i:si,n:0}:null,arg:si,R:catKey==='daily'?mulberry(hashStr(dateStr(new Date()))):Math.random,recentB:[],ufo:null,ufoT:12,boss:null,bossNext:false,bossFlash:0,bosses:0,
+     shield:0,slow:0,triple:0,pend5050:false,shake:0,dailyRes:catKey==='daily'?[]:null};
+  if(catKey==='story')G.level=1+Math.min(si,4);
+  if(P.players===2&&!['daily','story','review'].includes(catKey)){G.two={cur:0,started:false,pl:[0,1].map(()=>({score:0,lives:3,combo:0,correct:0,wrong:0}))}}
+  if(catKey==='review')G.rev={q:shuffle(REV.slice()),cur:null,ok:false,total:REV.length};
+  hide('#menu');hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');
+  $('#stage').classList.remove('menuMode');
+  const ls=(catKey==='listen'||catKey==='phrases'||catKey==='convo')?'':'none';
+  $('#bh').style.display=ls;$('#bs').style.display=ls;
+  $('body').classList.add('playing');
+  $('#be').style.display=G.practice?'':'none';
+  startWave();
+}
+
+function pickTarget(){
+  const cands=G.pool.filter(w=>!G.recent.includes(w.es));
+  let tot=0;
+  const ws=cands.map(w=>{const s=P.stats[w.es];const v=G.cat==='daily'?1:Math.max(.3,1+(s?s.m*3-s.g*.3:0));tot+=v;return v});
+  let r=R()*tot;
+  for(let i=0;i<cands.length;i++){r-=ws[i];if(r<=0)return cands[i]}
+  return cands[cands.length-1];
+}
+
+function varyAliens(){
+  if(G.cat==='daily'||G.cat==='story')return;
+  const al=G.aliens;
+  if(G.level>=3&&Math.random()<.4){const a=al[Math.floor(Math.random()*al.length)];a.zf=2.4;a.za=34;a.color='#ff9a3c'}
+  if(G.level>=5&&Math.random()<.4){const a=al[Math.floor(Math.random()*al.length)];if(!a.zf){a.dive=1.8;a.color='#ff4a5e'}}
+  ghosts();
+}
+function ghosts(){
+  if(!P.ghosts||G.practice||G.level<2||['phrases','listen','conj','build','daily','story','convo'].includes(G.cat))return;
+  if(Math.random()>(G.level>=4?.55:.35))return;
+  const a=G.aliens[Math.floor(Math.random()*G.aliens.length)];
+  a.ghost=true;a.color='#b48cff';
+  if(!G.ghostTold){G.ghostTold=true;floatText('GHOSTS HIDE THEIR WORDS!',W/2,250,'#b48cff',true)}
+}
+function makeAliens(items,y0){
+  const n=items.length,slot=W/n;
+  return items.map((it,i)=>{
+    const base=P.ts?12:10,mw=slot-(P.ts?14:22);
+    let fs=fitFont(it.label,mw,base,6),lines=null;
+    if(it.label.includes(' ')&&fs<base){
+      const sp=[];for(let k=0;k<it.label.length;k++)if(it.label[k]===' ')sp.push(k);
+      const mid=it.label.length/2,k=sp.sort((x,y)=>Math.abs(x-mid)-Math.abs(y-mid))[0];
+      const l1=it.label.slice(0,k),l2=it.label.slice(k+1),lg=l1.length>=l2.length?l1:l2,f2=fitFont(lg,mw,base,6);
+      if(f2>fs){fs=f2;lines=[l1,l2]}
+    }
+    ctx.font=SC(fs)+'px '+FONT;
+    const lw=lines?Math.max(ctx.measureText(lines[0]).width,ctx.measureText(lines[1]).width):ctx.measureText(it.label).width;
+    const bh=P.ts||lines?(lines?Math.round(SC(fs)*2+10):Math.max(16,Math.round(SC(fs)+9))):16;
+    return{label:it.label,fs,lw,lines,bh,correct:it.correct,bx:slot*(i+.5),x:slot*(i+.5),y:y0+(i%2)*30,
+      amp:Math.min(14,Math.max(0,(slot-lw-16)/2)),ph:rnd(0,6.28),color:ALIEN_COLORS[i%5],alive:true,reveal:false};
+  });
+}
+
+function twoSave(){const T2=G.two,p=T2.pl[T2.cur];p.score=G.score;p.lives=G.lives;p.combo=G.combo;p.correct=G.correct;p.wrong=G.wrong}
+function twoDone(){twoSave();return G.two.pl.every(p=>p.lives<=0)}
+function twoTurn(){
+  const T2=G.two;
+  if(T2.started){
+    twoSave();
+    const nx=T2.cur^1;
+    if(G.practice||T2.pl[nx].lives>0)T2.cur=nx;
+    const p=T2.pl[T2.cur];G.score=p.score;G.lives=p.lives;G.combo=p.combo;G.correct=p.correct;G.wrong=p.wrong;G.shield=0;
+  }
+  T2.started=true;
+  floatText('PLAYER '+(T2.cur+1)+' GO!',W/2,300,T2.cur?'#ff9a3c':'#35f3ff',true);
+}
+function startWave(){
+  if(G.two)twoTurn();
+  if(!G.boss&&G.bossNext){
+    G.bossNext=false;G.boss={hp:3,max:3,kind:pickBossKind()};
+    floatText(BOSSES[G.boss.kind].name+'!',W/2,250,BOSSES[G.boss.kind].col,true);sfx.boss();
+  }
+  if(!(['listen','phrases','convo'].includes(G.cat))){$('#bh').style.display='none';$('#bs').style.display='none'}
+  if(G.boss){startBossWave();return}
+  let kind=G.cat==='conj'?'conj':G.cat==='build'?'build':G.cat==='convo'?'convo':'word';
+  if(G.cat==='daily'){
+    if(G.daily.n>=SCHED.length){finishDaily();return}
+    kind=SCHED[G.daily.n++];
+    if(kind==='boss'){G.boss={hp:1,max:1};floatText('FINAL BOSS!',W/2,250,'#ff4a5e',true);sfx.boss();startBossWave();return}
+  }
+  if(G.cat==='story'){
+    if(G.story.n>=SSCHED.length){finishStory();return}
+    kind=SSCHED[G.story.n++];
+    if(kind==='boss'){G.boss={hp:1,max:1};floatText('STAGE BOSS!',W/2,250,'#ff4a5e',true);sfx.boss();startBossWave();return}
+    if(kind==='phrase'){startStoryPhrase();return}
+  }
+  if(kind==='conj'){startConjWave();return}
+  if(kind==='build'){startBuildWave();return}
+  if(kind==='convo'){startConvoWave();return}
+  if(G.cat==='review'){startReviewWave();return}
+  const target=pickTarget();
+  G.recent.push(target.es);if(G.recent.length>4)G.recent.shift();
+  const n=(G.level>=4&&G.cat!=='phrases'&&G.cat!=='story')?5:4;
+  const others=shuffle(G.pool.filter(w=>w.es!==target.es&&w.en!==target.en)).slice(0,n-1);
+  const opts=shuffle([target].concat(others));
+  G.aliens=makeAliens(opts.map(w=>({label:mode==='en2es'?disp(w):w.en,correct:w===target})),92);
+  varyAliens();
+  G.wave={type:'word',target,phase:'active',timer:0,result:null,msg:'',sub:'',
+    prompt:mode==='en2es'?target.en:disp(target)};
+  if((G.cat==='listen'||G.cat==='phrases')&&canSpeak){G.wave.listen=true;G.wave.prompt='';sayNow(disp(target))}
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+
+let REV=[];
+function buildReview(){
+  const m=new Map(),add=w=>{m.set(w.es,w);m.set(disp(w),w)};
+  ALL.forEach(add);PHRASES.forEach(add);CONVO.forEach(add);STORY.forEach(st=>{st.W.forEach(add);st.PH.forEach(add)});
+  const out=[];
+  Object.values(G.runMiss).sort((a,b)=>b.n-a.n).forEach(x=>{
+    let w=m.get(x.es);if(!w&&G.cat==='mylist')w={es:x.es,en:x.en,t:'b'};
+    if(w&&!out.includes(w))out.push(w);
+  });
+  return out.slice(0,12);
+}
+function startReviewWave(){
+  const R2=G.rev;
+  if(R2.cur){if(R2.ok)R2.q.shift();else R2.q.push(R2.q.shift());R2.cur=null;R2.ok=false}
+  if(!R2.q.length){G.revDone=true;gameOver();return}
+  const target=R2.cur=R2.q[0];
+  const src=target.q?CONVO:PHRASES.includes(target)?PHRASES:ALL;
+  const others=shuffle(src.filter(w=>w.es!==target.es&&w.en!==target.en)).slice(0,3);
+  const opts=shuffle([target].concat(others));
+  G.aliens=makeAliens(opts.map(w=>({label:mode==='en2es'?disp(w):w.en,correct:w===target})),92);
+  G.wave={type:'word',target,phase:'active',timer:0,result:null,msg:'',sub:'',prompt:mode==='en2es'?target.en:disp(target)};
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+function startConvoWave(){
+  const target=pickTarget();
+  G.recent.push(target.es);if(G.recent.length>6)G.recent.shift();
+  const seen=new Set([target.es]),others=[];
+  shuffle(G.pool.filter(x=>x.g!==target.g)).forEach(x=>{if(others.length<(G.level>=3?3:2)&&!seen.has(x.es)){seen.add(x.es);others.push(x)}});
+  const opts=shuffle([target].concat(others));
+  G.aliens=makeAliens(opts.map(w=>({label:w.es,correct:w===target})),92);
+  varyAliens();
+  G.wave={type:'word',target,phase:'active',timer:0,result:null,msg:'',sub:'',prompt:target.q,convo:true};
+  sayNow(target.q);
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+function startStoryPhrase(){
+  const PH=STORY[G.story.i].PH,c=PH.filter(w=>!G.recent.includes(w.es));
+  const target=c[Math.floor(R()*c.length)];
+  G.recent.push(target.es);if(G.recent.length>3)G.recent.shift();
+  const opts=shuffle([target].concat(shuffle(PH.filter(w=>w!==target)).slice(0,2)));
+  G.aliens=makeAliens(opts.map(w=>({label:mode==='en2es'?w.es:w.en,correct:w===target})),92);
+  G.wave={type:'word',target,phase:'active',timer:0,result:null,msg:'',sub:'',prompt:mode==='en2es'?target.en:target.es};
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+function startConjWave(){
+  const tn=G.cat==='daily'?'pres':P.tense;
+  const vosOK=G.cat!=='daily'&&P.region==='esp';
+  const cands=CONJ_ALL.filter(c=>(tn==='all'||c.tense===tn)&&(c.i<5||vosOK)&&!G.recent.includes(c.es));
+  let tot=0;
+  const ws=cands.map(c=>{const s=P.stats[c.es];const v=G.cat==='daily'?1:Math.max(.3,1+(s?s.m*3-s.g*.3:0));tot+=v;return v});
+  let r=R()*tot,t=cands[cands.length-1];
+  for(let i=0;i<cands.length;i++){r-=ws[i];if(r<=0){t=cands[i];break}}
+  G.recent.push(t.es);if(G.recent.length>6)G.recent.shift();
+  const n=G.level>=4?5:4;
+  const F=t.v.F;let pl=F[t.tense].slice(0,vosOK?6:5).filter((x,i)=>x&&i!==t.i);
+  if(tn==='all')Object.keys(F).forEach(k=>{if(k!==t.tense&&F[k][t.i])pl.push(F[k][t.i])});
+  pl.push(t.v.inf);
+  pl=[...new Set(pl)].filter(x=>x!==t.form);
+  const others=shuffle(pl).slice(0,n-1);
+  const opts=shuffle([t.form].concat(others));
+  G.aliens=makeAliens(opts.map(o=>({label:o,correct:o===t.form})),92);
+  varyAliens();
+  G.wave={type:'word',target:t,phase:'active',timer:0,result:null,msg:'',sub:'',prompt:plab(t.tense,t.i,vosOK)+' · '+t.v.inf+' ['+TAGS[t.tense]+']'};
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+
+function buildText(t){return t.join(' ')}
+function startBuildWave(){
+  let idx;const BL=G.cat==='story'?STORY[G.story.i].build:BUILD;
+  do{idx=Math.floor(R()*BL.length)}while(G.recentB.includes(idx)&&G.recentB.length<BL.length);
+  G.recentB.push(idx);if(G.recentB.length>5)G.recentB.shift();
+  const b=BL[idx];
+  const items=shuffle(b.t.map((t,i)=>({label:t,correct:false,ord:i})));
+  G.aliens=makeAliens(items,92);
+  G.aliens.forEach((a,i)=>{a.ord=items[i].ord});
+  G.wave={type:'build',target:{es:buildText(b.t),en:b.en},tokens:b.t,idx:0,phase:'active',timer:0,result:null,msg:'',sub:'',prompt:b.en};
+}
+function levelUp(){
+  if(G.cat==='story')return;
+  G.level++;G.levelCorrect=0;G.lives=Math.min(5,G.lives+1);
+  floatText('LEVEL '+G.level+'!',W/2,250,'#35f3ff',true);
+  setTimeout(sfx.level,350);
+  if(G.level%3===0&&G.cat!=='daily')G.bossNext=true;
+}
+function hitBuild(a){
+  const w=G.wave;
+  if(a.ord===w.idx){
+    w.idx++;a.alive=false;explode(a.x,a.y+14,a.color,16);
+    const pts=50*Math.min(G.combo+1,5);G.score+=pts;floatText('+'+pts,a.x,a.y,'#ffe84a');
+    tone(660+w.idx*110,880+w.idx*110,.08,'square',.06);
+    if(w.idx>=w.tokens.length)finishBuild();
+  }else failBuild(a,'shot');
+}
+function finishBuild(){
+  const w=G.wave,full=buildText(w.tokens);
+  note(full,w.target.en,true);
+  G.combo++;G.correct++;dr(true);
+  const pts=200*Math.min(G.combo,5)+G.level*10;G.score+=pts;floatText('+'+pts,W/2,200,'#ffe84a');
+  sfx.ok();
+  w.phase='reveal';w.result='ok';w.timer=1.8;w.msg=full;w.sub='('+w.target.en+')';
+  G.levelCorrect++;
+  if(G.levelCorrect>=5)levelUp();
+  if(Math.random()<.3)spawnCap(W/2,300);
+  speak(full);save();
+}
+function failBuild(a,how){
+  const w=G.wave,full=buildText(w.tokens);
+  note(full,w.target.en,false);
+  G.combo=0;G.wrong++;dr(false);
+  if(G.shield){G.shield=0;floatText('SHIELD SAVED YOU!',W/2,250,'#35f3ff',true)}
+  else{if(!G.practice)G.lives--;G.shake=.3}
+  addMiss(full,w.target.en);
+  if(how==='shot'){explode(a.x,a.y+14,'#ff4a5e',20);a.alive=false}
+  sfx.bad();
+  G.aliens.forEach(o=>{if(o.alive)o.reveal=true});
+  w.phase='reveal';w.timer=2.8;w.result='bad';w.msg='ANSWER: '+full;w.sub='('+w.target.en+')';
+  speak(full);save();
+}
+function boardAdd(){
+  if(!G||G.practice||G.two||G.score<=0)return -1;
+  const c=missionName(G.cat)+(G.cat==='story'&&G.story?': '+STORY[G.story.i].name:'');
+  const e={n:P.ini||'AAA',s:G.score,c:c.slice(0,40),d:dateStr(new Date())};
+  let at=P.board.findIndex(x=>x.s<e.s);if(at<0)at=P.board.length;
+  if(at>=10)return -1;
+  P.board.splice(at,0,e);P.board=P.board.slice(0,10);G.entry=e;return at+1;
+}
+function openHof(){
+  storyChrome();show('#hof');
+  const box=$('#hofbox');box.textContent='';
+  if(!P.board.length){const p=document.createElement('p');p.textContent='No scores yet. Go play a mission!';box.appendChild(p)}
+  P.board.forEach((e,i)=>{
+    const r=document.createElement('div');r.className='hrow'+(i===0?' top':'');
+    [['rk','#'+(i+1)],['in',e.n],['sc',String(e.s)],['md',e.c+' \u00B7 '+e.d]].forEach(([c,t])=>{const d=document.createElement('span');d.className=c;d.textContent=t;r.appendChild(d)});
+    box.appendChild(r);
+  });
+}
+$('#hf').addEventListener('click',openHof);
+$('#hofback').addEventListener('click',openMenu);
+$('#ini').addEventListener('input',e=>{
+  const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);e.target.value=v;
+  if(G&&G.entry){G.entry.n=v||'AAA';P.ini=v;save()}
+});
+function saveInitials(){if(!G||!G.entry)return;const v=$('#ini').value||'AAA';G.entry.n=v;P.ini=v;save();$('#hs-msg').textContent='SAVED TO THE HALL OF FAME';$('#again').focus()}
+$('#ini-save').addEventListener('click',saveInitials);
+$('#ini').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveInitials()}});
+function finishStory(){
+  const tot=G.correct+G.wrong,acc=tot?G.correct/tot:0,i=G.story.i;
+  G.storyStars=acc>=.9?3:acc>=.7?2:1;G.storyClear=true;
+  G.score+=G.lives*200;
+  P.story[i]=Math.max(P.story[i]||0,G.storyStars);
+  save();gameOver();
+}
+function dr(ok){if(G&&G.dailyRes)G.dailyRes.push(ok)}
+function shareText(){
+  const tot=G.correct+G.wrong,acc=tot?Math.round(G.correct/tot*100):0,n=SCHED.length;
+  const r=(G.dailyRes||[]).slice(0,n),strip=r.map(x=>x?'\uD83D\uDFE9':'\uD83D\uDFE5').join('')+'\u2B1B'.repeat(Math.max(0,n-r.length));
+  const lines=['Español Invaders \u00B7 Daily '+dateStr(new Date()),strip,'Score '+G.score+' \u00B7 '+acc+'% accuracy'+(G.dailyDone?' \u00B7 cleared all '+n+' waves':' \u00B7 reached wave '+Math.min(r.length+1,n))];
+  if(G.dailyDone&&P.daily.streak>0)lines.push('\uD83D\uDD25 '+P.daily.streak+'-day streak');
+  return lines.join('\n');
+}
+async function shareDaily(){
+  if(!G||!G.dailyRes)return;
+  const msg=$('#exmsg'),box=$('#sharebox'),t=shareText();
+  try{await navigator.clipboard.writeText(t);msg.textContent='Copied! Paste it into a text or chat to challenge a friend.';box.style.display='none'}
+  catch(e){box.textContent=t;box.style.display='block';msg.textContent='Copy was blocked here. Select the text below and copy it.'}
+}
+function finishDaily(){
+  const today=dateStr(new Date()),d=P.daily;
+  G.score+=G.lives*200;G.dailyDone=true;
+  if(d.last!==today){
+    const y=new Date();y.setDate(y.getDate()-1);
+    d.streak=(d.last===dateStr(y))?(d.streak||0)+1:1;d.last=today;d.score=G.score;
+  }else d.score=Math.max(d.score||0,G.score);
+  save();gameOver();
+}
+
+function startBossWave(){
+  let s;const kind=(G.boss&&G.boss.kind)||'fill';
+  const pickS=()=>{let idx;do{idx=Math.floor(R()*SENTS.length)}while(G.recentS.includes(idx)&&SENTS.length>6);G.recentS.push(idx);if(G.recentS.length>5)G.recentS.shift();return SENTS[idx]};
+  let hear=false,nOpt=4;
+  if(G.cat==='story')s=STORY[G.story.i].boss;
+  else if(kind==='trans'||kind==='listen'){
+    const b=pickS();
+    const ds=shuffle(SENTS.filter(x=>x.en!==b.en).map(x=>x.en)).slice(0,2);
+    s={s:filled(b),a:b.en,d:ds,en:b.en};nOpt=3;hear=kind==='listen';
+  }else if(kind==='verb'){
+    const tn=P.tense==='all'?TENSES[Math.floor(R()*TENSES.length)]:P.tense;
+    const vosOK=P.region==='esp',v=VERBS[Math.floor(R()*VERBS.length)];let i;do{i=Math.floor(R()*(vosOK?6:5))}while(!v.F[tn][i]);
+    const F=v.F,form=F[tn][i];
+    let pl=F[tn].slice(0,vosOK?6:5).filter((x,k)=>x&&k!==i);Object.keys(F).forEach(k=>{if(k!==tn&&F[k][i])pl.push(F[k][i])});
+    pl=shuffle([...new Set(pl)].filter(x=>x!==form)).slice(0,3);
+    s={s:(tn==='cmd'?plab(tn,i,vosOK):((i===4&&!vosOK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
+  }else s=pickS();
+  const opts=shuffle([s.a].concat(s.d.slice(0,nOpt-1)));
+  G.aliens=makeAliens(opts.map(o=>({label:o,correct:o===s.a})),100);
+  G.wave={type:'boss',target:s,sent:s,phase:'active',timer:0,result:null,msg:'',sub:(kind==='fill'||G.cat==='story')?'('+s.en+')':'',prompt:s.s,bossListen:hear};
+  if(hear){const bh=$('#bh'),bs=$('#bs');bh.style.display='';bs.style.display='';sayNow(s.s)}
+  if(G.pend5050){G.pend5050=false;removeTwo()}
+}
+
+function removeTwo(){
+  if(G.wave.type==='build'){G.score+=100;floatText('+100',W/2,250,'#ffe84a',false);return}
+  const wr=shuffle(G.aliens.filter(a=>a.alive&&!a.correct),Math.random);
+  const k=Math.min(2,wr.length-1);
+  for(let i=0;i<k;i++){wr[i].alive=false;explode(wr[i].x,wr[i].y+14,wr[i].color,10)}
+  if(k>0)floatText('50/50!',W/2,250,'#4dff7a',true);
+}
+
+const SPM={slow:.6,normal:1,fast:1.3};
+function speed(){return Math.min(75,20+G.level*4)*(G.slow>0?.45:1)*(G.practice?.65:1)*(SPM[P.speed]||1)}
+
+function fire(){
+  if(!G||G.state!=='play'||G.paused||G.wave.phase!=='active')return;
+  if(G.stun>0)return;
+  if(G.ship.cool>0||G.bullets.length>=(G.triple>0?6:3))return;
+  if(G.triple>0){
+    G.bullets.push({x:G.ship.x,y:424,vx:-90},{x:G.ship.x,y:424,vx:0},{x:G.ship.x,y:424,vx:90});
+  }else G.bullets.push({x:G.ship.x,y:424,vx:0});
+  G.ship.cool=.26;sfx.shoot();
+}
+
+function explode(x,y,col,n){
+  for(let i=0;i<n;i++){const a=rnd(0,6.28),s=rnd(40,200);
+    G.parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rnd(.4,.9),max:.9,col})}
+}
+function floatText(t,x,y,col,big){G.floats.push({t,x,y,col,life:big?1.5:.9,max:big?1.5:.9,big})}
+function spawnCap(x,y){G.caps.push({x:Math.max(20,Math.min(W-20,x)),y,type:POW_KEYS[Math.floor(Math.random()*POW_KEYS.length)]})}
+function note(es,en,ok){const r=G.run[es]||(G.run[es]={es,en,ok:0,miss:0});if(ok)r.ok++;else r.miss++}
+function addMiss(es,en){const m=G.runMiss[es]||(G.runMiss[es]={es,en,n:0});m.n++}
+
+function collect(c){
+  const p=POW[c.type];sfx.pow();floatText(p.name,G.ship.x,415,p.col,false);
+  if(c.type==='shield')G.shield=1;
+  else if(c.type==='slow')G.slow=8;
+  else if(c.type==='triple')G.triple=10;
+  else if(c.type==='fifty'){
+    if(G.wave.phase==='active')removeTwo();else G.pend5050=true;
+  }
+}
+
+function advOK(minLv){return !!P.adv&&!G.practice&&!G.rev&&G.level>=minLv&&(G.cat==='mix'||G.cat==='weak'||CATS.some(c=>c.key===G.cat))}
+function splitAlien(a){
+  const w=G.wave,alive=G.aliens.filter(o=>o.alive);
+  const used=new Set(G.aliens.map(o=>o.label)),t=w.target;
+  const opts=shuffle(G.pool.filter(x=>x.es!==t.es&&x.en!==t.en)).map(x=>mode==='en2es'?disp(x):x.en).filter(l=>!used.has(l)).slice(0,2);
+  if(opts.length<2)return false;
+  explode(a.x,a.y+14,'#ff9a3c',14);
+  opts.forEach((l,i)=>{
+    const n=makeAliens([{label:l,correct:false}],a.y)[0];
+    n.bx=Math.max(40,Math.min(W-40,a.bx+(i?60:-60)));n.x=n.bx;n.y=a.y;n.color='#ff9a3c';n.split=true;G.aliens.push(n);
+  });
+  return true;
+}
+function resolve(a,how){
+  const w=G.wave,boss=w.type==='boss',t=w.target;
+  const good=a.correct&&how==='shot';
+  const answer=boss?filled(w.sent):(t.conj?t.es+'  ['+t.v.inf+']':disp(t)+' = '+t.en);
+  note(boss?filled(w.sent):(t.q?t.q+' > '+t.es:disp(t)),boss?w.sent.en:(t.q?t.qe+' > '+t.en:t.en),good);
+  if(good){
+    G.combo++;G.correct++;dr(true);
+    const pts=(boss?200:100)*Math.min(G.combo,5)+G.level*10;G.score+=pts;
+    explode(a.x,a.y+14,a.color,26);floatText('+'+pts,a.x,a.y,'#ffe84a');
+    if(a.ghost&&(a.age||0)>2.8){G.score+=100;floatText('GHOST! +100',a.x,a.y-18,'#b48cff')}
+    sfx.ok();
+    G.aliens.forEach(o=>{if(o!==a&&o.alive){o.alive=false;explode(o.x,o.y+12,o.color,8)}});
+    a.alive=false;
+    w.phase='reveal';w.result='ok';
+    if(boss){
+      w.timer=1.7;w.msg=answer;w.sub='('+w.sent.en+')';
+      G.boss.hp--;G.bossFlash=.3;
+      if(G.boss.hp<=0){
+        G.lastBossKind=G.boss.kind;G.boss=null;G.bosses++;G.score+=1000;G.lives=Math.min(5,G.lives+1);
+        explode(546,44,'#ff4a5e',60);explode(546,44,'#ffe84a',40);
+        floatText('BOSS DEFEATED! +1000',W/2,230,'#ffe84a',true);
+        spawnCap(a.x,a.y+20);setTimeout(sfx.win,300);
+      }
+    }else{
+      const s=ps(t);s.g++;s.m=Math.max(0,s.m-.5);
+      w.timer=1.1;w.msg='CORRECT! '+answer;w.sub='';
+      G.levelCorrect++;if(G.rev)G.rev.ok=true;
+      if(G.levelCorrect>=5&&G.cat!=='story'&&G.cat!=='review'){
+        G.level++;G.levelCorrect=0;G.lives=Math.min(5,G.lives+1);
+        floatText('LEVEL '+G.level+'!',W/2,250,'#35f3ff',true);
+        setTimeout(sfx.level,350);
+        if(G.level%3===0&&G.cat!=='daily')G.bossNext=true;
+      }
+      if(Math.random()<.3)spawnCap(a.x,a.y+20);
+    }
+  }else{
+    G.combo=0;G.wrong++;dr(false);
+    if(G.shield){G.shield=0;floatText('SHIELD SAVED YOU!',W/2,250,'#35f3ff',true)}
+    else{if(!G.practice)G.lives--;G.shake=.3}
+    if(boss)addMiss(answer,w.sent.en);
+    else{ps(t).m++;addMiss(disp(t),t.en)}
+    if(how==='shot'&&!boss&&G.lives>0&&advOK(5)&&(w.splits||0)<3&&G.aliens.filter(o=>o.alive).length<=6){
+      explode(a.x,a.y+14,'#ff4a5e',20);a.alive=false;sfx.bad();
+      if(splitAlien(a)){w.splits=(w.splits||0)+1;floatText('SPLIT!',a.x,a.y-10,'#ff9a3c');save();return}
+    }
+    if(how==='shot'){explode(a.x,a.y+14,'#ff4a5e',20);a.alive=false}
+    sfx.bad();
+    const c=G.aliens.find(o=>o.correct);if(c)c.reveal=true;
+    w.phase='reveal';w.timer=boss?2.6:2.1;w.result='bad';
+    w.msg='ANSWER: '+answer;w.sub=boss?'('+w.sent.en+')':'';
+  }
+  speak(boss?filled(w.sent):(t.speak||disp(t)));
+  save();
+}
+
+function update(dt){
+  if(!G||G.state!=='play'||G.paused)return;
+  G.t+=dt;
+  if(G.slow>0)G.slow-=dt;
+  if(G.triple>0)G.triple-=dt;
+  if(G.shake>0)G.shake-=dt;
+  if(G.bossFlash>0)G.bossFlash-=dt;
+  const dir=(keys.left?-1:0)+(keys.right?1:0);
+  const sh=G.ship;
+  if(dir){sh.x+=dir*300*dt;ptrX=null}
+  else if(ptrX!==null){const d=ptrX-sh.x;sh.x+=Math.sign(d)*Math.min(Math.abs(d),440*dt)}
+  sh.x=Math.max(22,Math.min(W-22,sh.x));
+  sh.cool-=dt;
+  if(keys.fire)fire();
+
+  G.bullets.forEach(b=>{b.y-=460*dt;b.x+=(b.vx||0)*dt});
+  const w=G.wave;
+  if(G.stun>0)G.stun-=dt;
+  if(w.phase==='active'&&w.type==='word'&&advOK(7)){
+    G.shootT-=dt;
+    if(G.shootT<=0){const al=G.aliens.filter(o=>o.alive&&!o.warn);if(al.length){al[Math.floor(Math.random()*al.length)].warn=.7}G.shootT=rnd(3,5)}
+    for(const a of G.aliens){if(a.alive&&a.warn>0){a.warn-=dt;if(a.warn<=0){a.warn=0;G.shots.push({x:a.x,y:a.y+46})}}}
+  }
+  if(w.phase!=='active')G.shots=[];
+  for(const sht of G.shots){
+    sht.y+=130*dt;
+    if(!sht.dead&&sht.y>424&&sht.y<462&&Math.abs(sht.x-sh.x)<18){sht.dead=true;G.stun=1.2;G.combo=0;G.shake=P.calm?0:.2;floatText('STUNNED!',sh.x,410,'#ff9a3c',false);sfx.bad()}
+  }
+  G.shots=G.shots.filter(o=>!o.dead&&o.y<490);
+  if(w.phase==='active'){
+    const sp=speed()*(w.type==='build'?.7:1);
+    for(const a of G.aliens){
+      if(!a.alive)continue;
+      a.age=(a.age||0)+dt;a.y+=sp*dt*(a.dive||1);a.x=a.bx+Math.sin(G.t*(a.zf||1.1)+a.ph)*(a.za||a.amp);
+      if(a.y>404){
+        if(w.type==='build'){failBuild(a,'escape');break}
+        if(a.correct){resolve(a,'escape');break}
+        a.alive=false;explode(a.x,a.y+10,'#888',6);
+      }
+    }
+  }
+  if(w.phase==='active'){
+    outer:for(const b of G.bullets){
+      if(G.ufo&&Math.abs(b.x-G.ufo.x)<22&&Math.abs(b.y-G.ufo.y)<14){
+        b.dead=true;G.score+=500;explode(G.ufo.x,G.ufo.y,'#ffe84a',30);
+        floatText('BONUS +500',G.ufo.x,G.ufo.y+24,'#ffe84a');tone(1200,1800,.2,'square',.07);
+        spawnCap(G.ufo.x,G.ufo.y+10);G.ufo=null;continue;
+      }
+      for(const a of G.aliens){
+        if(!a.alive||b.dead)continue;
+        const hw=Math.max(a.lw+10,33)/2+2;
+        if(Math.abs(b.x-a.x)<=hw&&b.y>=a.y-2&&b.y<=a.y+30+(a.bh||16)){
+          b.dead=true;if(w.type==='build')hitBuild(a);else resolve(a,'shot');break outer;
+        }
+      }
+    }
+  }
+  G.bullets=G.bullets.filter(b=>!b.dead&&b.y>-12&&b.x>-10&&b.x<W+10);
+
+  // bonus UFO
+  if(!G.ufo&&G.cat!=='daily'&&G.cat!=='review'&&w.phase==='active'&&w.type!=='boss'){
+    G.ufoT-=dt;
+    if(G.ufoT<=0){const d=Math.random()<.5?1:-1;G.ufo={x:d>0?-20:W+20,vx:d*130,y:86};G.ufoT=rnd(14,26)}
+  }
+  if(G.ufo){G.ufo.x+=G.ufo.vx*dt;if(G.ufo.x<-40||G.ufo.x>W+40)G.ufo=null}
+  // power-up capsules
+  for(const c of G.caps){
+    c.y+=95*dt;
+    if(!c.dead&&Math.abs(c.x-sh.x)<24&&c.y>424&&c.y<458){c.dead=true;collect(c)}
+  }
+  G.caps=G.caps.filter(c=>!c.dead&&c.y<490);
+
+  if(w.phase==='reveal'){
+    w.timer-=dt;
+    if(w.timer<=0){
+      G.aliens=[];
+      if(G.lives<=0&&(!G.two||twoDone()))gameOver();else startWave();
+    }
+  }
+  G.parts.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=120*dt;p.life-=dt});
+  G.parts=G.parts.filter(p=>p.life>0);
+  G.floats.forEach(f=>{f.life-=dt;f.y-=24*dt});
+  G.floats=G.floats.filter(f=>f.life>0);
+}
+
+function missionName(k){
+  const m={daily:'Daily Challenge',conj:'Verb Drill',build:'Sentences',listen:'Listening',phrases:'Phrases',weak:'Weak Words',mix:'Mix All',story:'Story Mode',mylist:'My Words',convo:'Conversations',review:'Review'};
+  if(k==='mylist'&&G&&P.lists[G.arg])return P.lists[G.arg].name;
+  if(m[k])return m[k];const c=CATS.find(c=>c.key===k);return c?c.name:k;
+}
+function escH(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function sheetData(){
+  const arr=Object.values(G.run);
+  return{missed:arr.filter(r=>r.miss>0).sort((a,b)=>b.miss-a.miss||a.es.localeCompare(b.es)),
+         right:arr.filter(r=>r.miss===0).sort((a,b)=>a.es.localeCompare(b.es))};
+}
+function sheetMeta(){
+  const tot=G.correct+G.wrong;
+  return{mission:missionName(G.cat)+(G.practice?' (practice)':''),date:dateStr(new Date()),score:G.score,acc:tot?Math.round(G.correct/tot*100):0};
+}
+function sheetHTML(){
+  const d=sheetData(),m=sheetMeta();
+  const rows=(list,miss)=>list.map(r=>'<tr><td>'+escH(r.es)+'</td><td>'+escH(r.en)+'</td>'+(miss?'<td class="n">'+r.miss+'</td>':'')+'</tr>').join('');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Español Invaders Study Sheet</title><style>'+
+   'body{font-family:Georgia,serif;max-width:760px;margin:32px auto;padding:0 20px;color:#111}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px}'+
+   '.sub{color:#555;font-size:14px;margin:0 0 6px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 10px;text-align:left;font-size:15px}'+
+   'th{background:#eee}.n{text-align:center;width:70px}.miss th{background:#fde2e2}.ok th{background:#e3f4e3}button{margin-top:18px;padding:8px 14px;font-size:14px}'+
+   '@media print{body{margin:0}.noprint{display:none}}</style></head><body>'+
+   '<h1>Español Invaders: Study Sheet</h1>'+
+   '<p class="sub">'+escH(m.mission)+' · '+escH(m.date)+' · Score '+m.score+' · Accuracy '+m.acc+'%</p>'+
+   (d.missed.length?'<h2>Review these ('+d.missed.length+')</h2><table class="miss"><tr><th>Spanish</th><th>English</th><th>Missed</th></tr>'+rows(d.missed,true)+'</table>':'<h2>Review these</h2><p>Nothing missed. ¡Excelente!</p>')+
+   (d.right.length?'<h2>You got these right ('+d.right.length+')</h2><table class="ok"><tr><th>Spanish</th><th>English</th></tr>'+rows(d.right,false)+'</table>':'')+
+   '<button class="noprint" onclick="window.print()">Print this sheet</button></body></html>';
+}
+function csvCell(t){t=String(t);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
+function sheetCSV(){
+  const d=sheetData();
+  return '\ufeffSpanish,English,Result\n'+d.missed.map(r=>[r.es,r.en,'missed'].map(csvCell).join(',')).concat(d.right.map(r=>[r.es,r.en,'correct'].map(csvCell).join(','))).join('\n')+'\n';
+}
+function sheetText(){
+  const d=sheetData(),m=sheetMeta();
+  let t='ESPAÑOL INVADERS: STUDY SHEET\n'+m.mission+' · '+m.date+' · Score '+m.score+' · Accuracy '+m.acc+'%\n\n';
+  t+='REVIEW THESE\n'+(d.missed.length?d.missed.map(r=>'- '+r.es+' = '+r.en+(r.miss>1?' (missed x'+r.miss+')':'')).join('\n'):'- Nothing missed!')+'\n\n';
+  if(d.right.length)t+='YOU GOT THESE RIGHT\n'+d.right.map(r=>'- '+r.es+' = '+r.en).join('\n')+'\n';
+  return t;
+}
+let DL=null;
+function updateExportUI(){try{$('#ed-csv').style.display=DL?'':'none'}catch(e){}
+  $('#ex-html').style.display=DL?'':'none';$('#ex-csv').style.display=DL?'':'none'}
+function prepExport(){
+  $('#shareRow').style.display=G.dailyRes?'':'none';$('#sharebox').style.display='none';
+  $('#exportRow').style.display=Object.keys(G.run).length?'':'none';
+  $('#exmsg').textContent='';updateExportUI();
+}
+async function exportFile(kind){
+  if(!G||!DL)return;
+  const msg=$('#exmsg'),html=kind==='html',stamp=dateStr(new Date());
+  try{
+    await DL.save({filename:html?'espanol-invaders-study-sheet-'+stamp+'.html':'espanol-invaders-flashcards-'+stamp+'.csv',data:html?sheetHTML():sheetCSV()});
+    msg.textContent=html?'Study sheet saved. Open it to read or print it.':'Flashcards saved. Import the CSV into Anki or a spreadsheet.';
+  }catch(e){msg.textContent=(e&&e.code==='declined')?'Save cancelled.':'Saving is not available here. Try Copy text instead.'}
+}
+async function copyText(){
+  if(!G)return;
+  const msg=$('#exmsg');
+  try{await navigator.clipboard.writeText(sheetText());msg.textContent='Copied! Paste it into any note or document.'}
+  catch(e){msg.textContent='Copy was blocked here. Use Save instead.'}
+}
+function endSession(){if(G&&G.state==='play'&&G.practice){G.aliens=[];G.paused=false;gameOver()}}
+function gameOver(){
+  G.state='over';((G.dailyDone||G.storyClear)?sfx.win:sfx.over)();
+  const h=$('#over h2');
+  h.textContent=G.two?(G.two.pl[0].score===G.two.pl[1].score?'IT\'S A TIE!':'PLAYER '+(G.two.pl[0].score>G.two.pl[1].score?1:2)+' WINS!'):G.cat==='review'?(G.revDone?'REVIEW COMPLETE!':'REVIEW ENDED'):G.cat==='story'?(G.storyClear?'STAGE CLEAR!':'STAGE FAILED'):G.practice?'SESSION OVER':G.cat==='daily'?(G.dailyDone?'DAILY COMPLETE!':'DAILY OVER'):'GAME OVER';
+  const okc=G.dailyDone||G.storyClear||G.revDone||!!G.two;h.style.color=okc?'#4dff7a':'';h.style.textShadow=okc?'3px 3px 0 #052':'';
+  $('#nextstage').style.display=(G.storyClear&&G.story.i<STORY.length-1)?'':'none';
+  if(G.two){twoSave();const q=G.two.pl;G.correct=q[0].correct+q[1].correct;G.wrong=q[0].wrong+q[1].wrong;G.score=Math.max(q[0].score,q[1].score)}
+  if(!G.practice&&!G.two&&G.score>P.best)P.best=G.score;
+  const tot=G.correct+G.wrong,acc=tot?Math.round(G.correct/tot*100):0;
+  if(tot>0){
+    P.sessions=(P.sessions||0)+1;P.tc=(P.tc||0)+G.correct;P.tw=(P.tw||0)+G.wrong;
+    P.hist=(P.hist||[]).concat([{d:dateStr(new Date()),acc,s:G.score,c:G.cat,p:G.practice?1:0}]).slice(-20);
+  }
+  G.entry=null;const rank=boardAdd();
+  const hs=$('#hiscore');hs.classList.toggle('show',rank>0);
+  if(rank>0){$('#hs-msg').textContent=rank===1?'NEW #1 SCORE!':'TOP 10 SCORE! RANK #'+rank;$('#ini').value=G.entry.n}
+  save();
+  $('#stats').textContent=(G.two?'P1 '+G.two.pl[0].score+' · P2 '+G.two.pl[1].score:'SCORE '+G.score+' · BEST '+P.best)+' · LEVEL '+G.level+' · ACCURACY '+acc+'%'+(G.bosses?' · BOSSES '+G.bosses:'')+(G.dailyDone?' · DAILY STREAK '+P.daily.streak:'')+(G.storyClear?' · STARS '+'\u2605'.repeat(G.storyStars)+'\u2606'.repeat(3-G.storyStars):'');
+  const rv=$('#review');rv.textContent='';
+  const missed=Object.values(G.runMiss).sort((a,b)=>b.n-a.n);
+  if(!missed.length){
+    const d=document.createElement('div');d.textContent='Perfect run! Nothing to review. ¡Excelente!';rv.appendChild(d);
+  }else{
+    missed.forEach(m=>{
+      const d=document.createElement('div'),b=document.createElement('b');
+      b.textContent=m.es;d.appendChild(b);
+      d.appendChild(document.createTextNode(' = '+m.en+(m.n>1?'  (missed x'+m.n+')':'')));
+      rv.appendChild(d);
+    });
+  }
+  if(G.cat!=='review')REV=buildReview();
+  const rb=$('#revbtn');rb.style.display=REV.length?'':'none';
+  rb.textContent=G.cat==='review'?'Review again':'Review '+REV.length+' missed';
+  prepExport();
+  show('#over');
+  if(rank>0){$('#ini').focus();$('#ini').select()}else $('#again').focus();
+}
+
+/* ---------- Drawing ---------- */
+function drawStars(dt){
+  ctx.fillStyle='#fff';
+  for(const s of stars){
+    s.y+=s.z*18*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}
+    ctx.globalAlpha=Math.min(1,.25+s.z*.3);
+    ctx.fillRect(Math.round(s.x),Math.round(s.y),s.z>1.5?2:1,s.z>1.5?2:1);
+  }
+  ctx.globalAlpha=1;
+}
+function text(t,x,y,size,col,align){
+  ctx.font=SC(size)+'px '+FONT;ctx.fillStyle=col;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);
+}
+function draw(dt){
+  ctx.fillStyle=P.hc?'#000':'#05051a';ctx.fillRect(0,0,W,H);
+  if(!P.hc)drawStars(G&&(G.paused||P.calm)?0:dt);
+  if(!G)return;
+  ctx.save();
+  if(G.shake>0&&!P.calm)ctx.translate(rnd(-1,1)*7*(G.shake/.3),rnd(-1,1)*7*(G.shake/.3));
+
+  // danger line
+  ctx.strokeStyle=P.hc?'#ff4a5e':'rgba(255,74,94,.35)';ctx.lineWidth=P.hc?2:1;ctx.setLineDash([6,6]);
+  ctx.beginPath();ctx.moveTo(0,408);ctx.lineTo(W,408);ctx.stroke();ctx.setLineDash([]);
+
+  // HUD
+  if(G.two){const q=G.two.pl,c=G.two.cur;q[c].score=G.score;text('P1 '+String(q[0].score).padStart(5,'0'),12,16,9,c===0?'#35f3ff':DIM());text('P2 '+String(q[1].score).padStart(5,'0'),12,30,9,c===1?'#ff9a3c':DIM())}
+  else text('SCORE '+String(G.score).padStart(5,'0'),12,16,10,'#ffe84a');
+  text(G.rev?'REVIEW':G.story?'STAGE '+(G.story.i+1)+'/'+STORY.length:'LV '+G.level,W/2,16,10,'#35f3ff','center');
+  if(G.practice)text('PRACTICE',W-12,16,8,'#4dff7a','right');else for(let i=0;i<G.lives;i++)spr(HEART,W-18-i*22,9,2,'#ff4a5e');
+  if(G.two)text('PLAYER '+(G.two.cur+1),W-12,36,8,G.two.cur?'#ff9a3c':'#35f3ff','right');
+  if(G.combo>1)text('COMBO x'+Math.min(G.combo,5),12,G.two?46:40,8,'#ff3fd0');
+  if(G.boss){if(P.calm||Math.floor(G.t*3)%2===0)text(BOSSES[(G.boss.kind)||'fill'].name,12,56,8,BOSSES[(G.boss.kind)||'fill'].col)}
+  else text(G.rev?'LEFT '+G.rev.q.length+'/'+G.rev.total:G.story?'WAVE '+G.story.n+'/'+SSCHED.length:'NEXT LV '+G.levelCorrect+'/5',12,56,7,DIM());
+
+  // prompt box
+  const w=G.wave,boss=w.type==='boss',big=boss||w.type==='build';
+  const bx0=big?100:150,by0=big?26:30,bw0=big?400:340,bh0=big?54:46;
+  ctx.fillStyle=P.hc?'#000':'rgba(8,8,50,.9)';ctx.fillRect(bx0,by0,bw0,bh0);
+  ctx.lineWidth=2;
+  ctx.strokeStyle=w.phase==='reveal'?(w.result==='ok'?'#4dff7a':'#ff4a5e'):(boss?((G.boss&&G.boss.kind&&BOSSES[G.boss.kind].col)||'#ff4a5e'):'#35f3ff');
+  ctx.strokeRect(bx0,by0,bw0,bh0);
+  if(w.phase==='active'){
+    if(w.type==='build'){
+      text('BUILD THE SENTENCE:',W/2,37,7,'#ff3fd0','center');
+      text(w.prompt,W/2,52,fitFont(w.prompt,bw0-20,11,6),'#fff','center');
+      const prog=w.tokens.slice(0,w.idx).join(' ')+(w.idx<w.tokens.length?' ___':'');
+      text(prog,W/2,69,fitFont(prog,bw0-20,9,5),'#4dff7a','center');
+    }else if(boss){
+      const bk=(G.boss&&G.boss.kind)||'fill',bi=G.cat==='story'?BOSSES.fill:BOSSES[bk];
+      text(bi.head,W/2,38,7,'#ff3fd0','center');
+      if(w.bossListen){spr(SPEAKER,W/2-66,50,2,'#ffe84a');text('LISTEN!',W/2-40,59,13,'#fff','left');text('R replay · S slow',W/2+170,70,6,DIM(),'right')}
+      else{text(w.prompt,W/2,56,fitFont(w.prompt,bw0-20,14,7),'#fff','center');
+        text(w.sub,W/2,72,fitFont(w.sub,bw0-20,7,5),DIM(),'center')}
+    }else{
+      text(w.listen?(mode==='en2es'?(G.cat==='phrases'?'SHOOT THE PHRASE YOU HEAR:':'SHOOT THE WORD YOU HEAR:'):'SHOOT THE MEANING:'):w.convo?'REPLY TO:':w.target.conj?'CONJUGATE THE VERB:':(mode==='en2es'?'SHOOT THE SPANISH FOR:':'SHOOT THE ENGLISH FOR:'),W/2,43,7,'#ff3fd0','center');
+      if(w.listen){
+        spr(SPEAKER,W/2-66,53,2,'#ffe84a');
+        text('LISTEN!',W/2-40,62,13,'#fff','left');
+        text('R replay · S slow',W/2+150,68,6,DIM(),'right');
+      }else text(w.prompt,W/2,62,fitFont(w.prompt,320,16,8),'#fff','center');
+    }
+  }else{
+    const col=w.result==='ok'?'#4dff7a':'#ff4a5e';
+    if(big){
+      text(w.msg,W/2,47,fitFont(w.msg,bw0-20,12,6),col,'center');
+      text(w.sub,W/2,67,fitFont(w.sub,bw0-20,7,5),'#cfe','center');
+    }else{
+      text(w.msg,W/2,53,fitFont(w.msg,324,11,6),col,'center');
+    }
+  }
+
+  // boss sprite + HP
+  if(G.boss||G.bossFlash>0){
+    const flash=!P.calm&&G.bossFlash>0&&Math.floor(G.t*20)%2===0;
+    const bi=BOSSES[(G.boss&&G.boss.kind)||G.lastBossKind||'fill'];
+    if(G.boss||flash)spr(Math.floor(G.t*2)%2?bi.B:bi.A,520,28,4,flash?'#fff':bi.col);
+    if(G.boss)for(let i=0;i<G.boss.max;i++){
+      ctx.fillStyle=i<G.boss.hp?bi.col:'#2a1020';ctx.fillRect(522+i*15,66,12,6);
+    }
+  }
+
+  // aliens
+  const frame=Math.floor(G.t*2)%2;
+  for(const a of G.aliens){
+    if(!a.alive)continue;
+    const faded=w.phase==='reveal'&&!a.reveal&&w.result==='bad';
+    ctx.globalAlpha=faded?.3:1;
+    if(a.ghost&&!P.calm)ctx.globalAlpha*=.65+.35*Math.sin(G.t*6+a.ph);
+    spr(frame?ALIEN_B:ALIEN_A,a.x-16.5,a.y,3,(a.warn>0&&Math.floor(G.t*14)%2)?'#ff2a2a':a.color);
+    ctx.globalAlpha=faded?.3:1;
+    const bh=a.bh||16,bw=Math.max(a.lw+10,24),bx=a.x-bw/2,by=a.y+28;
+    ctx.fillStyle=a.reveal?'rgba(10,90,40,.95)':(P.hc?'#000':'rgba(0,0,40,.88)');ctx.fillRect(bx,by,bw,bh);
+    ctx.lineWidth=a.reveal?3:(P.hc?3:1.5);ctx.strokeStyle=a.reveal?'#4dff7a':(P.hc?'#fff':a.color);ctx.strokeRect(bx,by,bw,bh);
+    const gh=a.ghost&&!a.reveal,la=gh?Math.max(0,Math.min(1,1-((a.age||0)-2.2)/.6)):1,base=ctx.globalAlpha;
+    ctx.globalAlpha=base*la;
+    if(a.lines){text(a.lines[0],a.x,by+bh*.3+1,a.fs,'#fff','center');text(a.lines[1],a.x,by+bh*.72+1,a.fs,'#fff','center')}
+    else text(a.label,a.x,by+bh/2+1,a.fs,'#fff','center');
+    if(gh&&la<1){ctx.globalAlpha=base*(1-la);text('?',a.x,by+bh/2+1,10,'#b48cff','center')}
+    ctx.globalAlpha=1;
+  }
+
+  if(G.ufo)spr(UFO,G.ufo.x-16.5,G.ufo.y-7,3,Math.floor(G.t*6)%2?'#ffe84a':'#fff2a0');
+  // capsules
+  for(const c of G.caps){
+    const p=POW[c.type];
+    ctx.fillStyle='rgba(0,0,40,.9)';ctx.fillRect(c.x-12,c.y-10,24,20);
+    ctx.lineWidth=2;ctx.strokeStyle=p.col;ctx.strokeRect(c.x-12,c.y-10,24,20);
+    text(p.k,c.x,c.y+1,p.k.length>1?9:12,p.col,'center');
+  }
+
+  ctx.fillStyle='#ff4a5e';G.shots.forEach(o=>ctx.fillRect(Math.round(o.x)-2,Math.round(o.y),4,10));
+  // bullets
+  ctx.fillStyle='#ffe84a';
+  G.bullets.forEach(b=>ctx.fillRect(Math.round(b.x)-1,Math.round(b.y),3,10));
+
+  // ship
+  if(G.state==='play'){
+    spr(SHIP,G.ship.x-13.5,430,3,G.stun>0?(Math.floor(G.t*12)%2?'#ff4a5e':'#555'):G.triple>0?'#ff9a3c':'#35f3ff');
+    if(G.shield){
+      ctx.strokeStyle='rgba(53,243,255,'+(.5+.3*Math.sin(G.t*8))+')';ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(G.ship.x,442,24,0,6.283);ctx.stroke();
+    }
+  }
+
+  // particles
+  G.parts.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.col;ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3)});
+  ctx.globalAlpha=1;
+
+  // floating text
+  G.floats.forEach(f=>{ctx.globalAlpha=Math.max(0,Math.min(1,f.life/f.max*1.5));text(f.t,f.x,f.y,f.big?18:10,f.col,'center')});
+  ctx.globalAlpha=1;
+
+  // active power-ups
+  const act=[];
+  if(G.shield)act.push('SHIELD');
+  if(G.slow>0)act.push('SLOW '+Math.ceil(G.slow));
+  if(G.triple>0)act.push('TRIPLE '+Math.ceil(G.triple));
+  if(G.pend5050)act.push('50/50 NEXT');
+  if(act.length)text(act.join('  '),12,470,7,'#35f3ff');
+  if(G.practice)text('Q = end session',W-12,470,7,DIM(),'right');
+
+  ctx.restore();
+
+  if(G.paused){
+    ctx.fillStyle='rgba(0,0,20,.7)';ctx.fillRect(0,0,W,H);
+    text('PAUSED',W/2,H/2-10,26,'#ffe84a','center');
+    text('press P to resume',W/2,H/2+28,9,'#cfe','center');
+  }
+  if(P.lens&&G.state==='play'){
+    const R_=78,Z=2.3,lx=Math.max(R_,Math.min(W-R_,lensP?lensP.x:G.ship.x)),ly=Math.max(R_,Math.min(H-R_,lensP?lensP.y:130)),sw=R_*2/Z;
+    ctx.save();ctx.beginPath();ctx.arc(lx,ly,R_,0,6.2832);ctx.clip();
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(cv,lx-sw/2,ly-sw/2,sw,sw,lx-R_,ly-R_,R_*2,R_*2);ctx.restore();
+    ctx.lineWidth=3;ctx.strokeStyle='#ffe84a';ctx.beginPath();ctx.arc(lx,ly,R_,0,6.2832);ctx.stroke();
+  }
+}
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;
+  update(dt);draw(dt);
+  requestAnimationFrame(loop);
+}
+
+/* ---------- UI ---------- */
+function show(s){$(s).classList.add('show')}
+function hide(s){$(s).classList.remove('show')}
+const catBtns=[];
+function sumLine(){
+  const el=$('#set-sum');if(!el)return;
+  const t={beg:'Beginner',int:'Intermediate',adv:'Advanced',all:'All levels'}[P.tier],n={pres:'Present',past:'Past',fut:'Future',imp:'Imperfect',sub:'Subjunctive',cond:'Conditional',perf:'Present perfect',cmd:'Commands',all:'All tenses'}[P.tense],x=[];
+  if(P.speed!=='normal')x.push(P.speed+' speed');if(P.hc)x.push('high contrast');if(P.calm)x.push('calm motion');if(!P.ghosts)x.push('no ghosts');if(P.adv)x.push('advanced mode');if(P.players===2)x.push('2 players');if(P.practice)x.push('practice on');
+  el.textContent=[t,n].concat(x).join(' · ').toUpperCase();
+}
+$('#set-toggle').addEventListener('click',e=>{const o=$('#settings').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o?'true':'false')});
+function refreshMenu(){
+  sumLine();
+  const n=ALL.filter(learned).length;
+  const dd=P.daily,tdy=dateStr(new Date()),yy=new Date();yy.setDate(yy.getDate()-1);
+  const streak=(dd.last===tdy||dd.last===dateStr(yy))?(dd.streak||0):0;
+  $('#hi').textContent='HIGH SCORE '+P.best+' · WORDS LEARNED '+n+'/'+ALL.length+' · DAILY STREAK '+streak;
+  catBtns.forEach(o=>{
+    if(o.key==='conj'){o.sub.textContent=CONJ_ALL.filter(c=>(P.tense==='all'||c.tense===P.tense)&&(c.i<5||P.region==='esp')).length+' drills';return}
+    if(o.key==='weak'){o.sub.textContent=weakList().length+' weak words';return}
+    if(o.key==='phrases'){o.sub.textContent=canSpeak?PHRASES.length+' phrases':'no voice found';return}
+    if(o.key==='listen'){o.sub.textContent=canSpeak?'hear & shoot':'no voice found';return}
+    if(o.key==='build'){o.sub.textContent=BUILD.length+' phrases';return}
+    if(o.key==='convo'){o.sub.textContent=CONVO.length+' replies';return}
+    if(o.key==='mylist'){o.sub.textContent=P.lists.length?P.lists.length+(P.lists.length===1?' list':' lists'):'make your own';return}
+    if(o.key==='story'){o.sub.textContent=P.story.reduce((a,b)=>a+b,0)+'/'+STORY.length*3+' stars';return}
+    if(o.key==='daily'){o.sub.textContent=(P.daily.last===dateStr(new Date())?'Done today':'Same 10 waves for everyone')+' · streak '+streak;return}
+    const ws=tierWords(o.key==='mix'?ALL:CATS.find(c=>c.key===o.key).words);
+    o.sub.textContent=ws.filter(learned).length+'/'+ws.length;
+  });
+}
+function openMenu(){G=null;hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');show('#menu');$('#stage').classList.add('menuMode');$('#bh').style.display='none';$('#be').style.display='none';$('#bs').style.display='none';$('body').classList.remove('playing');hide('#progress');refreshMenu()}
+
+const catBox=$('#cats');
+[{key:'daily',name:'▶ Daily challenge'},{key:'story',name:'Story'},{key:'mylist',name:'My Words'}].concat(CATS,[{key:'conj',name:'Verb drill'},{key:'build',name:'Sentences'},{key:'listen',name:'Listen'},{key:'phrases',name:'Phrases'},{key:'convo',name:'Converse'},{key:'weak',name:'Weak words'},{key:'mix',name:'Mix all'}]).forEach(c=>{
+  const b=document.createElement('button');b.className='cat'+(['mix','conj','daily','story','mylist','build','listen','phrases','convo','weak'].includes(c.key)?' big':'');
+  const nm=document.createElement('div');nm.textContent=c.name;
+  const sub=document.createElement('div');sub.style.cssText='font-size:.7em;opacity:.7;margin-top:5px';
+  b.appendChild(nm);b.appendChild(sub);
+  b.addEventListener('click',()=>{audio();if(c.key==='story')openStory();else if(c.key==='mylist')openLists();else newGame(c.key)});
+  const isTheme=CATS.some(x=>x.key===c.key);
+  if(c.key==='daily'){b.id='daily';nm.className='t';sub.className='s';sub.style.cssText='';$('#dailyrow').appendChild(b)}
+  else catBox.appendChild(b);
+  catBtns.push({key:c.key,sub,btn:b,theme:isTheme});
+});
+function setTab(t){
+  P.menuTab=t;save();
+  $('#tb-modes').classList.toggle('sel',t==='modes');$('#tb-modes').classList.add('g');
+  $('#tb-themes').classList.toggle('sel',t==='themes');
+  $('#tb-modes').setAttribute('aria-selected',t==='modes');$('#tb-themes').setAttribute('aria-selected',t==='themes');
+  $('#tabnote').textContent=t==='modes'?'Practice a skill, not a topic.':'Learn the words for one topic.';
+  catBtns.forEach(o=>{if(o.key!=='daily')o.btn.classList.toggle('hid',o.theme!==(t==='themes'))});
+}
+$('#tb-modes').addEventListener('click',()=>setTab('modes'));
+$('#tb-themes').addEventListener('click',()=>setTab('themes'));
+function setMode(m){mode=m;P.mode=m;save();$('#m1').classList.toggle('on',m==='en2es');$('#m2').classList.toggle('on',m==='es2en')}
+function setVoice(v){voiceOn=v;P.voice=v;save();const t=$('#tv');t.classList.toggle('on',v);t.textContent='Voice: '+(v?'on':'off')}
+function setSound(v){soundOn=v;P.sound=v;save();const t=$('#ts');t.classList.toggle('on',v);t.textContent='Sound: '+(v?'on':'off')}
+function setMusic(v){musicOn=v;P.music=v;save();const t=$('#tm');t.classList.toggle('on',v);t.textContent='Music: '+(v?'on':'off')}
+$('#tm').addEventListener('click',()=>setMusic(!musicOn));
+const CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
+setInterval(()=>{
+  if(!musicOn||!soundOn||!G||G.state!=='play'||G.paused)return;
+  const bar=Math.floor(mStep/8)%4,st=mStep%8,ch=CH[bar],boss=!!G.boss,m=boss?.5:1;
+  const note=ch[[0,1,2,1,0,1,2,1][st]]*2*m;
+  tone(note,note,.1,boss?'sawtooth':'square',.016);
+  if(st%4===0)tone(ch[0]/2*m,ch[0]/2*m,.24,'triangle',.05);
+  mStep++;
+},140);
+$('#m1').addEventListener('click',()=>setMode('en2es'));
+$('#m2').addEventListener('click',()=>setMode('es2en'));
+$('#tv').addEventListener('click',()=>setVoice(!voiceOn));
+$('#ts').addEventListener('click',()=>setSound(!soundOn));
+function setTense(t){P.tense=t;save();TENSES.concat('all').forEach(k=>$('#tn-'+k).classList.toggle('on',k===t));refreshMenu()}
+TENSES.concat('all').forEach(k=>$('#tn-'+k).addEventListener('click',()=>setTense(k)));
+function setTier(t){P.tier=t;save();['beg','int','adv','all'].forEach(k=>$('#lv-'+k).classList.toggle('on',k===t));refreshMenu()}
+['beg','int','adv','all'].forEach(k=>$('#lv-'+k).addEventListener('click',()=>setTier(k)));
+const SPL={slow:'slow',normal:'normal',fast:'fast'};
+function setSpeed(v){P.speed=v;save();sumLine();$('#as').textContent='Speed: '+SPL[v];$('#as').classList.toggle('on',v!=='normal')}
+function setHC(v){P.hc=v;save();sumLine();document.body.classList.toggle('hc',v);$('#ah').textContent='Contrast: '+(v?'high':'normal');$('#ah').classList.toggle('on',v)}
+function setCalm(v){P.calm=v;save();sumLine();document.body.classList.toggle('calm',v);$('#ac').textContent='Motion: '+(v?'calm':'full');$('#ac').classList.toggle('on',v)}
+$('#as').addEventListener('click',()=>setSpeed({slow:'normal',normal:'fast',fast:'slow'}[P.speed]||'normal'));
+$('#ah').addEventListener('click',()=>setHC(!P.hc));
+const TSN=['normal','large','huge'];
+function setTS(v){P.ts=Math.max(0,Math.min(2,v));save();$('#tsz').textContent='Text size: '+TSN[P.ts];$('#tsz').classList.toggle('on',P.ts!==1);$('#ctl-tm').disabled=P.ts<=0;$('#ctl-tp').disabled=P.ts>=2}
+$('#tsz').addEventListener('click',()=>setTS((P.ts+1)%3));
+function setLens(v){P.lens=v;save();$('#lz').textContent='Lens: '+(v?'on':'off');$('#lz').classList.toggle('on',v);$('#ctl-lz').classList.toggle('act',v)}
+$('#lz').addEventListener('click',()=>setLens(!P.lens));
+function setTheater(v){document.body.classList.toggle('theater',v);$('#ctl-th').classList.toggle('act',v)}
+$('#ctl-tm').addEventListener('click',()=>setTS(P.ts-1));$('#ctl-tp').addEventListener('click',()=>setTS(P.ts+1));
+$('#ctl-lz').addEventListener('click',()=>setLens(!P.lens));
+$('#ctl-th').addEventListener('click',()=>setTheater(!document.body.classList.contains('theater')));
+$('#ac').addEventListener('click',()=>setCalm(!P.calm));
+function setPlayers(n){P.players=n;save();sumLine();const b=$('#pl');b.textContent='Players: '+n;b.classList.toggle('on',n===2)}
+$('#pl').addEventListener('click',()=>setPlayers(P.players===2?1:2));
+function setAdv(v){P.adv=v;save();sumLine();const b=$('#aa');b.textContent='Advanced mode: '+(v?'on':'off');b.classList.toggle('on',v)}
+$('#aa').addEventListener('click',()=>setAdv(!P.adv));
+function setGhosts(v){P.ghosts=v;save();sumLine();$('#ag').textContent='Ghosts: '+(v?'on':'off');$('#ag').classList.toggle('on',!v)}
+$('#ag').addEventListener('click',()=>setGhosts(!P.ghosts));
+function setRegion(r){P.region=r;save();$('#rg-lat').classList.toggle('on',r==='lat');$('#rg-esp').classList.toggle('on',r==='esp');refreshMenu()}
+$('#rg-lat').addEventListener('click',()=>setRegion('lat'));
+$('#rg-esp').addEventListener('click',()=>setRegion('esp'));
+function setPractice(v){P.practice=v;save();sumLine();const t=$('#tp');t.classList.toggle('on',v);t.textContent='Practice: '+(v?'on':'off')}
+$('#tp').addEventListener('click',()=>setPractice(!P.practice));
+$('#be').addEventListener('click',endSession);
+function streakNow(){const d=P.daily,y=new Date();y.setDate(y.getDate()-1);return(d.last===dateStr(new Date())||d.last===dateStr(y))?(d.streak||0):0}
+function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function renderProgress(){
+  const ln=ALL.filter(learned).length,tc=P.tc||0,tw=P.tw||0,acc=tc+tw?Math.round(tc/(tc+tw)*100):0;
+  $('#pgsum').textContent='SESSIONS '+(P.sessions||0)+' · ACCURACY '+acc+'% · LEARNED '+ln+'/'+ALL.length+' · BEST '+P.best+' · STREAK '+streakNow();
+  const bars=$('#pgbars');bars.textContent='';
+  CATS.forEach(c=>{
+    const n=c.words.filter(learned).length,row=mk('div','bar'),tr=mk('div','track'),f=mk('div','fill');
+    f.style.width=Math.round(n/c.words.length*100)+'%';tr.appendChild(f);
+    row.appendChild(mk('span','nm',c.name));row.appendChild(tr);row.appendChild(mk('span','ct',n+'/'+c.words.length));
+    bars.appendChild(row);
+  });
+  const tb=$('#pgtricky');tb.textContent='';
+  const tricky=Object.keys(P.stats).filter(k=>P.stats[k].m>0).sort((a,b)=>P.stats[b].m-P.stats[a].m).slice(0,8);
+  if(!tricky.length)tb.appendChild(mk('div','tw','No trouble spots yet. Keep playing!'));
+  tricky.forEach(k=>{
+    const d=mk('div','tw'),b=mk('b','',BYES[k]&&BYES[k].t?disp(BYES[k]):k);d.appendChild(b);
+    d.appendChild(document.createTextNode((BYES[k]?' = '+BYES[k].en:'')+'  (x'+Math.ceil(P.stats[k].m)+')'));
+    tb.appendChild(d);
+  });
+  const hb=$('#pghist');hb.textContent='';
+  if(!(P.hist||[]).length)hb.appendChild(mk('div','tw','Finish a session to see your trend.'));
+  (P.hist||[]).forEach(h=>{
+    const b=mk('div','hb'+(h.p?' pr':''));b.style.height=Math.max(3,Math.round((h.acc||0)*.6))+'px';
+    b.title=h.d+' · '+h.c+' · '+h.acc+'%'+(h.p?' (practice)':'');hb.appendChild(b);
+  });
+}
+$('#pg').addEventListener('click',()=>{hide('#menu');show('#progress');renderProgress()});
+$('#pgback').addEventListener('click',()=>{hide('#progress');show('#menu');refreshMenu()});
+let resetArm=false,resetTimer=0;
+$('#reset').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!resetArm){
+    resetArm=true;b.textContent='Tap again to erase';
+    resetTimer=setTimeout(()=>{resetArm=false;b.textContent='Reset progress'},3000);
+  }else{
+    clearTimeout(resetTimer);resetArm=false;b.textContent='Reset progress';
+    P.stats={};P.best=0;P.board=[];P.sessions=0;P.tc=0;P.tw=0;P.hist=[];P.daily={last:'',streak:0,score:0};save();refreshMenu();
+  }
+});
+$('#revbtn').addEventListener('click',()=>{audio();if(REV.length)newGame('review')});
+$('#again').addEventListener('click',()=>{audio();newGame(G.cat,G.arg)});
+function storyChrome(){G=null;hide('#over');hide('#menu');hide('#progress');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');$('#stage').classList.add('menuMode');['#bh','#be','#bs'].forEach(x=>{$(x).style.display='none'});$('body').classList.remove('playing')}
+function openStory(){
+  storyChrome();show('#story');
+  const box=$('#stages');box.textContent='';
+  STORY.forEach((st,i)=>{
+    const open=i===0||P.story[i-1]>0,b=document.createElement('button');b.className='stg';b.disabled=!open;
+    const l=document.createElement('div');l.appendChild(document.createTextNode((i+1)+'. '+st.name));
+    const sm=document.createElement('small');sm.textContent=open?st.goal:'Clear the previous stage to unlock';l.appendChild(sm);
+    const r=document.createElement('div');r.className='st';r.textContent=open?'\u2605'.repeat(P.story[i])+'\u2606'.repeat(3-P.story[i]):'LOCKED';
+    b.appendChild(l);b.appendChild(r);b.addEventListener('click',()=>{audio();openScene(i)});box.appendChild(b);
+  });
+}
+function parseWords(t){
+  const words=[],es0=new Set(),en0=new Set();let skipped=0,dup=0;
+  String(t).split(/\r?\n/).forEach(line=>{
+    line=line.trim();if(!line||line[0]==='#')return;
+    let a,b,m=line.match(/^"((?:[^"]|"")*)"\s*,\s*"?((?:[^"]|"")*)"?$/);
+    if(m){a=m[1].replace(/""/g,'"');b=m[2].replace(/""/g,'"')}
+    else{m=line.match(/^(.+?)\s*(?:\t|=|;| - |,)\s*(.+)$/);if(m){a=m[1];b=m[2]}}
+    if(a===undefined){skipped++;return}
+    a=a.trim();b=b.trim();
+    if(!a||!b||a.length>60||b.length>60||words.length>=200){skipped++;return}
+    const ka=a.toLowerCase(),kb=b.toLowerCase();
+    if(es0.has(ka)||en0.has(kb)){dup++;return}
+    es0.add(ka);en0.add(kb);words.push([a,b]);
+  });
+  return{words,skipped,dup};
+}
+function openLists(){
+  storyChrome();show('#lists');
+  const box=$('#listbox');box.textContent='';
+  if(!P.lists.length){const p=document.createElement('p');p.textContent='No lists yet. Tap + New list to make one.';box.appendChild(p)}
+  P.lists.forEach((l,i)=>{
+    const row=document.createElement('div');row.className='lst';
+    const play=document.createElement('button');play.className='stg';
+    const nm=document.createElement('div');nm.appendChild(document.createTextNode(l.name));
+    const sm=document.createElement('small');const lrn=l.words.filter(w=>learned({es:w[0]})).length;sm.textContent=l.words.length+' words \u00B7 '+lrn+' learned';nm.appendChild(sm);
+    const go=document.createElement('div');go.className='st';go.textContent=l.words.length>=6?'PLAY \u25B6':'NEEDS 6';
+    play.appendChild(nm);play.appendChild(go);play.disabled=l.words.length<6;
+    play.addEventListener('click',()=>{audio();newGame('mylist',i)});
+    const ed=document.createElement('button');ed.textContent='Edit';ed.addEventListener('click',()=>openEditor(i));
+    row.appendChild(play);row.appendChild(ed);box.appendChild(row);
+  });
+  $('#newlist').style.display=P.lists.length>=12?'none':'';
+}
+let editIdx=-1,delArm=false,delTimer=0;
+function openEditor(i){
+  editIdx=i;storyChrome();show('#editor');
+  const l=i>=0?P.lists[i]:{name:'',words:[]};
+  $('#ed-name').value=l.name;$('#ed-words').value=l.words.map(w=>w[0]+' = '+w[1]).join('\n');
+  $('#ed-del').style.display=i>=0?'':'none';$('#ed-del').textContent='Delete';delArm=false;
+  $('#ed-csv').style.display=DL?'':'none';updateEd();
+}
+function updateEd(){
+  const r=parseWords($('#ed-words').value);let t=r.words.length+(r.words.length===1?' word':' words');
+  if(r.skipped)t+=' \u00B7 '+r.skipped+' skipped (use: spanish = english)';
+  if(r.dup)t+=' \u00B7 '+r.dup+' repeats ignored';
+  if(r.words.length<6)t+=' \u00B7 add at least 6 to play';
+  $('#ed-info').textContent=t;$('#ed-save').disabled=r.words.length<6;$('#ed-copy').disabled=r.words.length===0;$('#ed-csv').disabled=r.words.length===0;
+  return r;
+}
+$('#ed-words').addEventListener('input',updateEd);
+$('#newlist').addEventListener('click',()=>openEditor(-1));
+$('#lsback').addEventListener('click',openMenu);
+$('#ed-cancel').addEventListener('click',openLists);
+$('#ed-save').addEventListener('click',()=>{
+  const r=updateEd();if(r.words.length<6)return;
+  const l={name:($('#ed-name').value.trim()||'My list '+(editIdx>=0?editIdx+1:P.lists.length+1)).slice(0,30),words:r.words};
+  if(editIdx>=0)P.lists[editIdx]=l;else P.lists.push(l);
+  save();openLists();
+});
+$('#ed-del').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!delArm){delArm=true;b.textContent='Tap again to delete';delTimer=setTimeout(()=>{delArm=false;b.textContent='Delete'},3000)}
+  else{clearTimeout(delTimer);delArm=false;if(editIdx>=0)P.lists.splice(editIdx,1);save();openLists()}
+});
+$('#ed-copy').addEventListener('click',async()=>{
+  const r=parseWords($('#ed-words').value),t=r.words.map(w=>w[0]+' = '+w[1]).join('\n');
+  try{await navigator.clipboard.writeText(t);$('#ed-info').textContent='Copied '+r.words.length+' words.'}catch(e){$('#ed-info').textContent='Copy was blocked here. Select the text above and copy it.'}
+});
+$('#ed-csv').addEventListener('click',async()=>{
+  if(!DL)return;const r=parseWords($('#ed-words').value);
+  const slug=($('#ed-name').value||'my-words').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'my-words';
+  try{await DL.save({filename:'espanol-invaders-'+slug+'.csv',data:r.words.map(w=>csvCell(w[0])+','+csvCell(w[1])).join('\n')});$('#ed-info').textContent='Saved as a CSV. Paste its lines back into a list to import.'}
+  catch(e){$('#ed-info').textContent=(e&&e.code==='declined')?'Save cancelled.':'Saving is not available here. Use Copy list instead.'}
+});
+let sceneIdx=0;
+function openScene(i){
+  sceneIdx=i;const st=STORY[i];
+  if(G){G=null;$('#stage').classList.add('menuMode');$('body').classList.remove('playing')}
+  hide('#over');hide('#menu');hide('#story');
+  $('#scn-tag').textContent='STAGE '+(i+1)+' OF '+STORY.length;$('#scn-name').textContent=st.name.toUpperCase();$('#scn-goal').textContent='Goal: '+st.goal;
+  const box=$('#scn-lines');box.textContent='';
+  st.intro.forEach(([who,es,en])=>{
+    const d=document.createElement('div');d.className='ln';
+    [['who',who.toUpperCase()],['es',es],['en',en]].forEach(([c,t])=>{const e=document.createElement('div');e.className=c;e.textContent=t;d.appendChild(e)});
+    box.appendChild(d);
+  });
+  show('#scene');
+}
+function hearScene(){
+  if(!canSpeak||!voiceOn)return;
+  try{speechSynthesis.cancel();STORY[sceneIdx].intro.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang=langCode();u.rate=.8;speechSynthesis.speak(u)})}catch(e){}
+}
+$('#stback').addEventListener('click',openMenu);
+$('#scn-back').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}openStory()});
+$('#scn-hear').addEventListener('click',hearScene);
+$('#scn-go').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}audio();newGame('story',sceneIdx)});
+$('#nextstage').addEventListener('click',()=>{audio();openScene(G.story.i+1)});
+$('#tomenu').addEventListener('click',openMenu);
+$('#ex-html').addEventListener('click',()=>exportFile('html'));
+$('#ex-csv').addEventListener('click',()=>exportFile('csv'));
+$('#ex-share').addEventListener('click',shareDaily);
+$('#ex-copy').addEventListener('click',copyText);
+try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('downloads').then(d=>{DL=d||null;updateExportUI()}).catch(()=>{})}}catch(e){}
+
+/* ---------- Input ---------- */
+const gameKeys=['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','w','A','D','W'];
+window.addEventListener('keydown',e=>{
+  if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  const playing=G&&G.state==='play';
+  if(playing&&gameKeys.includes(e.key))e.preventDefault();
+  switch(e.key){
+    case 'ArrowLeft':case 'a':case 'A':keys.left=true;break;
+    case 'ArrowRight':case 'd':case 'D':keys.right=true;break;
+    case ' ':case 'ArrowUp':case 'w':case 'W':keys.fire=true;break;
+    case 'p':case 'P':case 'Escape':if(playing)G.paused=!G.paused;break;
+    case 'm':case 'M':setSound(!soundOn);break;
+    case 'r':case 'R':replay();break;
+    case 's':case 'S':replay(true);break;
+    case 'q':case 'Q':endSession();break;
+    case '+':case '=':setTS(P.ts+1);break;
+    case '-':case '_':setTS(P.ts-1);break;
+    case 'l':case 'L':setLens(!P.lens);break;
+    case 't':case 'T':setTheater(!document.body.classList.contains('theater'));break;
+  }
+});
+window.addEventListener('keyup',e=>{
+  switch(e.key){
+    case 'ArrowLeft':case 'a':case 'A':keys.left=false;break;
+    case 'ArrowRight':case 'd':case 'D':keys.right=false;break;
+    case ' ':case 'ArrowUp':case 'w':case 'W':keys.fire=false;break;
+  }
+});
+window.addEventListener('blur',()=>{keys.left=keys.right=keys.fire=false;if(G&&G.state==='play')G.paused=true});
+
+let lensP=null;
+cv.addEventListener('pointerleave',()=>{lensP=null});
+function canvasX(e){const r=cv.getBoundingClientRect();return(e.clientX-r.left)/r.width*W}
+cv.addEventListener('pointerdown',e=>{
+  if(!G||G.state!=='play')return;
+  if(G.paused){G.paused=false;return}
+  ptrX=canvasX(e);keys.fire=true;
+  try{cv.setPointerCapture(e.pointerId)}catch(_){}
+});
+cv.addEventListener('pointermove',e=>{
+  {const r=cv.getBoundingClientRect();lensP={x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}}
+  if(!G||G.state!=='play')return;
+  if(e.pointerType==='mouse'||e.buttons)ptrX=canvasX(e);
+});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{keys.fire=false}));
+
+function hold(id,k){
+  const b=$(id);
+  b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='left'||k==='right')ptrX=null;audio()});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{keys[k]=false}));
+  b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+$('#bh').addEventListener('click',()=>replay());
+$('#bs').addEventListener('click',()=>replay(true));
+hold('#bl','left');hold('#br','right');hold('#bf','fire');
+
+setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);setLens(!!P.lens);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
+refreshMenu();
+requestAnimationFrame(loop);
+
+/* ---------- Install as an app (PWA) ---------- */
+(function(){
+  const standalone=()=>(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;
+  let dip=null;const row=$('#instrow'),btn=$('#inst'),hint=$('#insthint');
+  function refresh(){
+    if(standalone()){row.style.display='none';return}
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    if(dip){row.style.display='';btn.style.display='';hint.textContent='Play full screen, even offline.'}
+    else if(ios){row.style.display='';btn.style.display='none';hint.textContent='To install: tap the Share button, then Add to Home Screen.'}
+    else row.style.display='none';
+  }
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;refresh()});
+  window.addEventListener('appinstalled',()=>{dip=null;refresh()});
+  btn.addEventListener('click',async()=>{if(!dip)return;dip.prompt();try{await dip.userChoice}catch(e){}dip=null;refresh()});
+  refresh();
+  // turn-your-phone hint while playing in portrait
+  const rot=document.createElement('div');rot.id='rot';rot.textContent='↻ Turn your phone sideways for a bigger game (tap to hide)';document.body.appendChild(rot);
+  let hidden=false;rot.addEventListener('click',()=>{hidden=true;rot.classList.remove('show')});
+  setInterval(()=>{if(!hidden)rot.classList.toggle('show',document.body.classList.contains('playing'))},700);
+  // offline support
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+    window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}});
+  }
+})();
+})();
+</script>
+</body>
+</html>
