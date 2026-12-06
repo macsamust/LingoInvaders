@@ -675,7 +675,25 @@ let mode=P.mode,voiceOn=P.voice,soundOn=P.sound,musicOn=P.music,mStep=0;
 
 /* ---------- Audio ---------- */
 let AC=null;
+/* Phones: the ring/silent switch (iOS) and the "ringer" audio category mute web audio and speech unless the page
+   is treated as media playback. Declare playback and keep a silent looping <audio> alive so speakers work. */
+let SIL=null;
+function mediaMode(){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{
+    if(!SIL){
+      const n=800,b=new Uint8Array(44+n),w=(o,v,l)=>{for(let i=0;i<l;i++)b[o+i]=(v>>(8*i))&255},t=(o,x)=>{for(let i=0;i<x.length;i++)b[o+i]=x.charCodeAt(i)};
+      t(0,'RIFF');w(4,36+n,4);t(8,'WAVEfmt ');w(16,16,4);w(20,1,2);w(22,1,2);w(24,8000,4);w(28,8000,4);w(32,1,2);w(34,8,2);t(36,'data');w(40,n,4);
+      for(let i=0;i<n;i++)b[44+i]=128;
+      let bin='';b.forEach(x=>bin+=String.fromCharCode(x));
+      SIL=new Audio('data:audio/wav;base64,'+btoa(bin));SIL.loop=true;SIL.setAttribute('playsinline','');
+    }
+    if(SIL.paused){const pr=SIL.play();if(pr&&pr.catch)pr.catch(()=>{})}
+  }catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{try{if(SIL){if(document.hidden)SIL.pause();else if(soundOn||voiceOn)SIL.play().catch(()=>{})}}catch(e){}});
 function audio(){
+  mediaMode();
   if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
   if(AC&&AC.state==='suspended'){try{AC.resume()}catch(e){}}
   return AC;
@@ -712,7 +730,7 @@ const sfx={
 const canSpeak=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
 function sayNow(t,rate){
   if(!canSpeak)return false;
-  try{
+  try{mediaMode();
     speechSynthesis.cancel();
     setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=langCode();u.rate=rate||.8;speechSynthesis.speak(u)}catch(e){}},80);
     return true;
@@ -1888,7 +1906,7 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.2';
+const APP_VERSION='1.2.1';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
