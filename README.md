@@ -8,7 +8,8 @@ An old-school arcade game that teaches Spanish, from beginner to advanced. A wor
 
 ## Features
 - 16 vocabulary themes with beginner, intermediate and advanced words
-- Verb drill across eight tenses and moods, including commands, conditional and perfect
+- Verb drill across eleven tenses and moods: present, past, future, imperfect, subjunctive, conditional, perfect, past perfect, future perfect, commands and negative commands
+- Save codes to move progress between devices (Settings, Data)
 - Sentences, Listen, Phrases, Converse, Story, Daily Challenge and a review round
 - Bosses, power-ups, Advanced mode and two-player turns
 - Text size (Normal, Large, Huge), a magnifier lens and a fill-the-window button

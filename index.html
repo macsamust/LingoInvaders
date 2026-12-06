@@ -158,7 +158,7 @@
       </div>
       <div class="lbl">VERB DRILL TENSE</div>
       <div class="row">
-        <button id="tn-pres" class="on">Present</button><button id="tn-past">Past</button><button id="tn-fut">Future</button><button id="tn-imp">Imperfect</button><button id="tn-sub">Subjunctive</button><button id="tn-cond">Conditional</button><button id="tn-perf">Perfect</button><button id="tn-cmd">Commands</button><button id="tn-all">All</button>
+        <button id="tn-pres" class="on">Present</button><button id="tn-past">Past</button><button id="tn-fut">Future</button><button id="tn-imp">Imperfect</button><button id="tn-sub">Subjunctive</button><button id="tn-cond">Conditional</button><button id="tn-perf">Perfect</button><button id="tn-cmd">Commands</button><button id="tn-pperf">Past perfect</button><button id="tn-fperf">Future perfect</button><button id="tn-ncmd">No commands</button><button id="tn-all">All</button>
       </div>
       <div class="lbl">ACCESSIBILITY</div>
       <div class="row">
@@ -172,7 +172,8 @@
         <button id="tp">Practice: off</button><button id="pl">Players: 1</button>
       </div>
       <div class="lbl">DATA</div>
-      <div class="row"><button id="reset">Reset progress</button></div>
+      <div class="row"><button id="sc-copy">Copy save code</button><button id="sc-load">Load save code</button><button id="reset">Reset progress</button></div>
+      <div class="row" id="sc-note" style="font-size:.8em;opacity:.7;text-align:center">Move your progress to another device: copy the code here, then paste it with Load save code there.</div>
     </div>
     <div class="lbl">PICK A MISSION</div>
     <div class="row" id="dailyrow"></div>
@@ -528,16 +529,20 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 const PRET={hablar:['hablé','hablaste','habló','hablamos','hablaron'],comer:['comí','comiste','comió','comimos','comieron'],vivir:['viví','viviste','vivió','vivimos','vivieron'],beber:['bebí','bebiste','bebió','bebimos','bebieron'],escribir:['escribí','escribiste','escribió','escribimos','escribieron'],correr:['corrí','corriste','corrió','corrimos','corrieron'],leer:['leí','leíste','leyó','leímos','leyeron'],ser:['fui','fuiste','fue','fuimos','fueron'],estar:['estuve','estuviste','estuvo','estuvimos','estuvieron'],ir:['fui','fuiste','fue','fuimos','fueron'],tener:['tuve','tuviste','tuvo','tuvimos','tuvieron'],querer:['quise','quisiste','quiso','quisimos','quisieron'],dormir:['dormí','dormiste','durmió','dormimos','durmieron'],hacer:['hice','hiciste','hizo','hicimos','hicieron']};
 const FUTSTEM={tener:'tendr',querer:'querr',hacer:'har'};
 const FUTEND=['é','ás','á','emos','án'];
-const TAGS={pres:'PRES',past:'PAST',fut:'FUT',imp:'IMPERFECT',sub:'SUBJUNCTIVE',cond:'CONDITIONAL',perf:'PERFECT',cmd:'COMMAND'};
-const TENSES=['pres','past','fut','imp','sub','cond','perf','cmd'];
+const TAGS={pres:'PRES',past:'PAST',fut:'FUT',imp:'IMPERFECT',sub:'SUBJUNCTIVE',cond:'CONDITIONAL',perf:'PERFECT',cmd:'COMMAND',pperf:'PAST PERFECT',fperf:'FUTURE PERFECT',ncmd:'NO COMMAND'};
+const TENSES=['pres','past','fut','imp','sub','cond','perf','cmd','pperf','fperf','ncmd'];
+function ISCMD(t){return t==='cmd'||t==='ncmd'}
 const CMDLBL=['','tú','usted','nosotros','ustedes','vosotros'];
 const PART={hablar:'hablado',comer:'comido',vivir:'vivido',beber:'bebido',escribir:'escrito',correr:'corrido',leer:'leído',ser:'sido',estar:'estado',ir:'ido',tener:'tenido',querer:'querido',dormir:'dormido',hacer:'hecho'};
 const AUX=['he','has','ha','hemos','han','habéis'];
 const CMD_TU={ser:'sé',ir:'ve',tener:'ten',hacer:'haz'};
 function condForms(v){return ['ía','ías','ía','íamos','ían','íais'].map(e=>(FUTSTEM[v.inf]||v.inf)+e)}
 function perfForms(v){return AUX.map(a=>a+' '+PART[v.inf])}
+function pperfForms(v){return ['había','habías','había','habíamos','habían','habíais'].map(a=>a+' '+PART[v.inf])}
+function fperfForms(v){return ['habré','habrás','habrá','habremos','habrán','habréis'].map(a=>a+' '+PART[v.inf])}
+function ncmdForms(v){const sj=subjForms(v);return [null,'no '+sj[1],'no '+sj[2],'no '+sj[3],'no '+sj[4],'no '+sj[5]]}
 function cmdForms(v){const sj=subjForms(v);return [null,CMD_TU[v.inf]||v.f[2],sj[2],v.inf==='ir'?'vamos':sj[3],sj[4],v.inf.slice(0,-1)+'d']}
-function plab(tn,i,vosOK){return tn==='cmd'?(i===4&&!vosOK?'ustedes':CMDLBL[i]):((i===4&&!vosOK)?'ellos / ustedes':PRON[i])}
+function plab(tn,i,vosOK){return ISCMD(tn)?(i===4&&!vosOK?'ustedes':CMDLBL[i]):((i===4&&!vosOK)?'ellos / ustedes':PRON[i])}
 const IMPF_IRR={ser:['era','eras','era','éramos','eran','erais'],ir:['iba','ibas','iba','íbamos','iban','ibais']};
 const SUBJ_IRR={ser:['sea','seas','sea','seamos','sean','seáis'],estar:['esté','estés','esté','estemos','estén','estéis'],ir:['vaya','vayas','vaya','vayamos','vayan','vayáis'],dormir:['duerma','duermas','duerma','durmamos','duerman','durmáis'],querer:['quiera','quieras','quiera','queramos','quieran','queráis']};
 const SUBJ_STEM={tener:'teng',hacer:'hag'};
@@ -545,9 +550,9 @@ function impfForms(v){if(IMPF_IRR[v.inf])return IMPF_IRR[v.inf];const ar=v.inf.e
 function subjForms(v){if(SUBJ_IRR[v.inf])return SUBJ_IRR[v.inf];const ar=v.inf.endsWith('ar'),st=SUBJ_STEM[v.inf]||v.inf.slice(0,-2),e=ar?['e','es','e','emos','en','éis']:['a','as','a','amos','an','áis'];return e.map(x=>st+x)}
 const VOS_PRES={hablar:'habláis',comer:'coméis',vivir:'vivís',beber:'bebéis',escribir:'escribís',correr:'corréis',leer:'leéis',ser:'sois',estar:'estáis',ir:'vais',tener:'tenéis',querer:'queréis',dormir:'dormís',hacer:'hacéis'};
 const VOS_PAST={hablar:'hablasteis',comer:'comisteis',vivir:'vivisteis',beber:'bebisteis',escribir:'escribisteis',correr:'corristeis',leer:'leísteis',ser:'fuisteis',estar:'estuvisteis',ir:'fuisteis',tener:'tuvisteis',querer:'quisisteis',dormir:'dormisteis',hacer:'hicisteis'};
-VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v)}});
+VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v),pperf:pperfForms(v),fperf:fperfForms(v),ncmd:ncmdForms(v)}});
 const CONJ_ALL=[];
-TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(tn==='cmd'?'¡'+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(tn==='cmd'?'':SPK[i]+' ')+form})})));
+TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(ISCMD(tn)?'¡'+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(ISCMD(tn)?'':SPK[i]+' ')+form})})));
 const BYES={};ALL.forEach(w=>{BYES[w.es]=w});PHRASES.forEach(p=>{BYES[p.es]=p});
 const ESP={'el jugo':'el zumo','la computadora':'el ordenador','el refrigerador':'la nevera','el boleto':'el billete','el carro':'el coche','el celular':'el móvil','la papa':'la patata','el durazno':'el melocotón','el frijol':'la judía','manejar':'conducir','la chamarra':'la chaqueta','los lentes':'las gafas','el clóset':'el armario','el cuarto':'el dormitorio','la sala':'el salón','el piso':'el suelo','enojado':'enfadado','el enojo':'el enfado','el esposo':'el marido','el mesero':'el camarero','derecho':'recto','la renta':'el alquiler','el cierre':'la cremallera','el venado':'el ciervo','la visa':'el visado'};
 function disp(w){return (P.region==='esp'&&ESP[w.es])||w.es}
@@ -743,7 +748,7 @@ const BOSSES={
 };
 const BOSS_ORDER=['fill','trans','listen','verb'];
 function pickBossKind(){if(G.cat==='story'||G.cat==='daily')return 'fill';let k=BOSS_ORDER[(G.bosses||0)%4];if(k==='listen'&&!canSpeak)k='trans';return k}
-const TAGN={pres:'present',past:'past',fut:'future',imp:'imperfect',sub:'subjunctive',cond:'conditional',perf:'present perfect',cmd:'command'};
+const TAGN={pres:'present',past:'past',fut:'future',imp:'imperfect',sub:'subjunctive',cond:'conditional',perf:'present perfect',cmd:'command',pperf:'past perfect',fperf:'future perfect',ncmd:'negative command'};
 const SPEAKER=['...#....','..##..#.','###..#.#','###..#.#','..##..#.','...#....'];
 const UFO=['...#####...','.#########.','###.###.###','###########','..##...##..'];
 const HEART=[".##.##.","#######","#######",".#####.","..###..","...#..."];
@@ -1092,7 +1097,7 @@ function startBossWave(){
     const F=v.F,form=F[tn][i];
     let pl=F[tn].slice(0,vosOK?6:5).filter((x,k)=>x&&k!==i);Object.keys(F).forEach(k=>{if(k!==tn&&F[k][i])pl.push(F[k][i])});
     pl=shuffle([...new Set(pl)].filter(x=>x!==form)).slice(0,3);
-    s={s:(tn==='cmd'?plab(tn,i,vosOK):((i===4&&!vosOK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
+    s={s:(ISCMD(tn)?plab(tn,i,vosOK):((i===4&&!vosOK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
   }else s=pickS();
   const opts=shuffle([s.a].concat(s.d.slice(0,nOpt-1)));
   G.aliens=makeAliens(opts.map(o=>({label:o,correct:o===s.a})),100);
@@ -1432,7 +1437,7 @@ function draw(dt){
 
   // prompt box
   const w=G.wave,boss=w.type==='boss',big=boss||w.type==='build';
-  const bx0=big?100:150,by0=big?26:30,bw0=big?400:340,bh0=big?54:46;
+  const bx0=big?100:150,by0=big?26:30,bw0=big?400:340,bh0=(big?54:46)+(P.ts===2?8:0);
   ctx.fillStyle=P.hc?'#000':'rgba(8,8,50,.9)';ctx.fillRect(bx0,by0,bw0,bh0);
   ctx.lineWidth=2;
   ctx.strokeStyle=w.phase==='reveal'?(w.result==='ok'?'#4dff7a':'#ff4a5e'):(boss?((G.boss&&G.boss.kind&&BOSSES[G.boss.kind].col)||'#ff4a5e'):'#35f3ff');
@@ -1442,7 +1447,7 @@ function draw(dt){
       text('BUILD THE SENTENCE:',W/2,37,7,'#ff3fd0','center');
       text(w.prompt,W/2,52,fitFont(w.prompt,bw0-20,11,6),'#fff','center');
       const prog=w.tokens.slice(0,w.idx).join(' ')+(w.idx<w.tokens.length?' ___':'');
-      text(prog,W/2,69,fitFont(prog,bw0-20,9,5),'#4dff7a','center');
+      text(prog,W/2,69+(P.ts===2?3:0),fitFont(prog,bw0-20,9,5),'#4dff7a','center');
     }else if(boss){
       const bk=(G.boss&&G.boss.kind)||'fill',bi=G.cat==='story'?BOSSES.fill:BOSSES[bk];
       text(bi.head,W/2,38,7,'#ff3fd0','center');
@@ -1565,7 +1570,7 @@ function hide(s){$(s).classList.remove('show')}
 const catBtns=[];
 function sumLine(){
   const el=$('#set-sum');if(!el)return;
-  const t={beg:'Beginner',int:'Intermediate',adv:'Advanced',all:'All levels'}[P.tier],n={pres:'Present',past:'Past',fut:'Future',imp:'Imperfect',sub:'Subjunctive',cond:'Conditional',perf:'Present perfect',cmd:'Commands',all:'All tenses'}[P.tense],x=[];
+  const t={beg:'Beginner',int:'Intermediate',adv:'Advanced',all:'All levels'}[P.tier],n={pres:'Present',past:'Past',fut:'Future',imp:'Imperfect',sub:'Subjunctive',cond:'Conditional',perf:'Present perfect',cmd:'Commands',pperf:'Past perfect',fperf:'Future perfect',ncmd:'Negative commands',all:'All tenses'}[P.tense],x=[];
   if(P.speed!=='normal')x.push(P.speed+' speed');if(P.hc)x.push('high contrast');if(P.calm)x.push('calm motion');if(!P.ghosts)x.push('no ghosts');if(P.adv)x.push('advanced mode');if(P.players===2)x.push('2 players');if(P.practice)x.push('practice on');
   el.textContent=[t,n].concat(x).join(' · ').toUpperCase();
 }
@@ -1883,7 +1888,25 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.1';
+const APP_VERSION='1.2';
+/* ---------- Save codes (move progress between devices) ---------- */
+(function(){
+  const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const dec=t=>{t=(t||'').trim();if(t.length>400000||t.slice(0,5)!=='ESI1.')throw 0;let b=t.slice(5).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';const o=JSON.parse(decodeURIComponent(escape(atob(b))));if(!o||typeof o!=='object'||Array.isArray(o))throw 0;return o};
+  $('#sc-copy').addEventListener('click',async()=>{
+    const code=enc(P),b=$('#sc-copy');
+    let ok=false;try{await navigator.clipboard.writeText(code);ok=true}catch(e){}
+    if(ok){b.textContent='Copied!';setTimeout(()=>{b.textContent='Copy save code'},2000)}
+    else window.prompt('Copy this save code:',code);
+  });
+  $('#sc-load').addEventListener('click',()=>{
+    const t=window.prompt('Paste your save code:');if(!t)return;
+    let o;try{o=dec(t)}catch(e){window.alert('That save code is not valid. Copy it again from the other device.');return}
+    if(!window.confirm('Replace the progress on this device with the saved code?'))return;
+    try{localStorage.setItem('esinv_v2',JSON.stringify(o))}catch(e){window.alert('Could not save on this device.');return}
+    location.reload();
+  });
+})();
 (function(){
   $('#ver').textContent='v'+APP_VERSION;
   $('#fb').addEventListener('click',()=>{
