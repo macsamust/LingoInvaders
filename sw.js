@@ -1,6 +1,6 @@
 /* Español Invaders service worker: offline play. Bump VERSION on each release. */
-const VERSION='esinv-v8';
-const CORE=['./','./index.html','./manual.html','./docs/buttons.png','./docs/game.png','./docs/huge.png','./docs/lens.png','./docs/menu.png','./docs/settings_panel.png','./docs/themes.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const VERSION='esinv-v9';
+const CORE=['./','./index.html','./manual.html','./docs/buttons.png','./docs/game.png','./docs/landing.png','./docs/huge.png','./docs/lens.png','./docs/menu.png','./docs/settings_panel.png','./docs/themes.png','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
