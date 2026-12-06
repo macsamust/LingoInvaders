@@ -182,11 +182,12 @@
       </div>
       <div class="lbl">SOUND AND PLAY</div>
       <div class="row">
-        <button id="tv" class="on">Voice: on</button>
+        <button id="tv" class="on">Voice: on</button><button id="vc">Spanish voice: auto</button>
         <button id="ts" class="on">Sound: on</button>
         <button id="tm" class="on">Music: on</button>
         <button id="tp">Practice: off</button><button id="pl">Players: 1</button>
       </div>
+      <p id="vtip" style="font-size:9px;line-height:1.6;max-width:560px;color:var(--dim,#9aa);margin:2px auto">Tap Spanish voice to hear each voice on your device (it says a sentence with rolled r's). For a more natural accent, add a better one: iPhone, Settings &gt; Accessibility &gt; Spoken Content &gt; Voices &gt; Spanish, then download an Enhanced or Premium voice. Android, Settings &gt; Languages &gt; Text-to-speech, then install the Spanish voice data.</p>
       <div class="lbl">DATA</div>
       <div class="row"><button id="sc-copy">Copy save code</button><button id="sc-load">Load save code</button><button id="reset">Reset progress</button></div>
       <div class="row" id="sc-note" style="font-size:.8em;opacity:.7;text-align:center">Move your progress to another device: copy the code here, then paste it with Load save code there.</div>
@@ -726,7 +727,7 @@ const SENTS=[
 
 /* ---------- Saved progress ---------- */
 function REDUCED(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
-let P={best:0,stats:{},mode:'en2es',voice:true,sound:true,music:true,daily:{last:'',streak:0,score:0},sessions:0,tc:0,tw:0,hist:[],practice:false,tense:'pres',tier:'beg',adv:false,ts:1,lens:false,players:1,region:'lat',speed:'normal',hc:false,calm:false,story:STORY.map(()=>0),menuTab:'modes',lists:[],board:[],ini:'',ghosts:true};
+let P={best:0,stats:{},mode:'en2es',voice:true,sound:true,music:true,daily:{last:'',streak:0,score:0},sessions:0,tc:0,tw:0,hist:[],practice:false,tense:'pres',tier:'beg',adv:false,ts:1,lens:false,players:1,region:'lat',speed:'normal',hc:false,calm:false,story:STORY.map(()=>0),menuTab:'modes',lists:[],board:[],ini:'',ghosts:true,vname:''};
 try{
   const raw=localStorage.getItem('esinv_v2');
   if(raw){
@@ -745,6 +746,7 @@ try{
       if(TENSES.concat('all').includes(o.tense))P.tense=o.tense;
       if(['beg','int','adv','all'].includes(o.tier))P.tier=o.tier;
       if(o.region==='esp')P.region='esp';
+      if(typeof o.vname==='string'&&o.vname.length<120)P.vname=o.vname;
       if(o.adv===true)P.adv=true;
       if(o.big===false)P.ts=0;
       if(o.ts===0||o.ts===1||o.ts===2)P.ts=o.ts;
@@ -825,11 +827,36 @@ const sfx={
   win(){[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,f,.12,'square',.07,i*.09));noise(.4,.12)}
 };
 const canSpeak=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
+/* Spanish voice choice: use a native Spanish voice (rolled r's, proper vowels) instead of letting the device guess. */
+let VOICES=[];
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^es/i.test(String(v.lang||'').replace('_','-')))}catch(e){}}
+try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();try{vcLabel()}catch(e){}})}catch(e){}
+function voiceScore(v){
+  const l=String(v.lang||'').replace('_','-'),esp=P.region==='esp',nm=v.name||'';let sc=0;
+  if(esp)sc+=/^es-ES$/i.test(l)?100:10;
+  else sc+=/^es-MX$/i.test(l)?100:/^es-(US|419)$/i.test(l)?80:/^es-ES$/i.test(l)?20:60;
+  if(/premium|enhanced|natural|neural|online/i.test(nm))sc+=40;
+  if(/google/i.test(nm))sc+=25;
+  if(/compact/i.test(nm))sc-=30;
+  if(/paulina|m[oó]nica|jorge|juan|diego|ang[eé]lica|lucia|lucía|sabina|helena|elvira|dalia|jorge/i.test(nm))sc+=10;
+  return sc;
+}
+function pickVoice(){
+  if(!VOICES.length)loadVoices();
+  if(!VOICES.length)return null;
+  if(P.vname){const f=VOICES.find(v=>v.name===P.vname);if(f)return f}
+  return VOICES.slice().sort((a,b)=>voiceScore(b)-voiceScore(a))[0];
+}
+function mkU(t,rate){
+  const u=new SpeechSynthesisUtterance(t),v=pickVoice();
+  if(v){u.voice=v;u.lang=v.lang}else u.lang=langCode();
+  u.rate=rate;return u;
+}
 function sayNow(t,rate){
   if(!canSpeak)return false;
   try{mediaMode();
     speechSynthesis.cancel();
-    setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang=langCode();u.rate=rate||.8;speechSynthesis.speak(u)}catch(e){}},80);
+    setTimeout(()=>{try{speechSynthesis.speak(mkU(t,rate||.8))}catch(e){}},80);
     return true;
   }catch(e){return false}
 }
@@ -841,7 +868,7 @@ function speak(t){
   try{
     if(!('speechSynthesis' in window))return;
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(t);u.lang=langCode();u.rate=.85;speechSynthesis.speak(u);
+    speechSynthesis.speak(mkU(t,.85));
   }catch(e){}
 }
 
@@ -1809,6 +1836,22 @@ function setAdv(v){P.adv=v;save();sumLine();const b=$('#aa');b.textContent='Adva
 $('#aa').addEventListener('click',()=>setAdv(!P.adv));
 function setGhosts(v){P.ghosts=v;save();sumLine();$('#ag').textContent='Ghosts: '+(v?'on':'off');$('#ag').classList.toggle('on',!v)}
 $('#ag').addEventListener('click',()=>setGhosts(!P.ghosts));
+function vcLabel(){
+  const b=$('#vc');if(!b)return;
+  if(!canSpeak){b.textContent='Spanish voice: not available';return}
+  if(!VOICES.length)loadVoices();
+  const v=pickVoice();
+  b.textContent='Spanish voice: '+(P.vname?'':'auto · ')+(v?v.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s+-\s+.*$/,'').slice(0,20)+' ('+v.lang.replace('_','-')+')':'none found');
+  b.classList.toggle('on',!!P.vname);
+}
+function cycleVoice(){
+  if(!canSpeak)return;audio();loadVoices();
+  if(!VOICES.length){$('#vc').textContent='Spanish voice: none found. See the tip below';return}
+  const names=[''].concat(VOICES.map(v=>v.name).filter((n,i,a)=>a.indexOf(n)===i));
+  const i=names.indexOf(P.vname);P.vname=names[(i+1)%names.length];save();vcLabel();
+  sayNow('El perro corre rápido por la carretera. Rosa quiere arroz.',.8);
+}
+$('#vc').addEventListener('click',cycleVoice);
 function setRegion(r){P.region=r;save();$('#rg-lat').classList.toggle('on',r==='lat');$('#rg-esp').classList.toggle('on',r==='esp');refreshMenu()}
 $('#rg-lat').addEventListener('click',()=>setRegion('lat'));
 $('#rg-esp').addEventListener('click',()=>setRegion('esp'));
@@ -1959,7 +2002,7 @@ function openScene(i){
 }
 function hearScene(){
   if(!canSpeak||!voiceOn)return;
-  try{speechSynthesis.cancel();STORY[sceneIdx].intro.forEach(l=>{const u=new SpeechSynthesisUtterance(l[1]);u.lang=langCode();u.rate=.8;speechSynthesis.speak(u)})}catch(e){}
+  try{speechSynthesis.cancel();STORY[sceneIdx].intro.forEach(l=>{speechSynthesis.speak(mkU(l[1],.8))})}catch(e){}
 }
 $('#stback').addEventListener('click',openMenu);
 $('#scn-back').addEventListener('click',()=>{try{speechSynthesis.cancel()}catch(e){}openStory()});
@@ -2029,12 +2072,12 @@ $('#bh').addEventListener('click',()=>replay());
 $('#bs').addEventListener('click',()=>replay(true));
 hold('#bl','left');hold('#br','right');hold('#bf','fire');
 
-setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);setLens(!!P.lens);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
+setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
 refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.3.2';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
