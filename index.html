@@ -459,7 +459,43 @@ const STORY=[
   words:[['el apartamento','apartment'],['la cocina','kitchen'],['el balcón','balcony'],['la sala','living room'],['el vecino','neighbor'],['la renta','rent'],['el mes','month'],['la ventana','window'],['el edificio','building'],['el jardín','garden']],
   phr:[['Busco un apartamento','I am looking for an apartment'],['¿Cuánto cuesta por mes?','How much is it per month?'],['Tiene una cocina grande','It has a big kitchen'],['Mi vecino es muy amable','My neighbor is very kind'],['Me gusta el balcón','I like the balcony']],
   build:[{t:['Busco','un','apartamento'],en:'I am looking for an apartment.'},{t:['El','apartamento','tiene','balcón'],en:'The apartment has a balcony.'}],
-  boss:{s:'El apartamento ___ dos habitaciones.',a:'tiene',d:['tienen','tengo','tienes'],en:'The apartment has two bedrooms.'}}
+  boss:{s:'El apartamento ___ dos habitaciones.',a:'tiene',d:['tienen','tengo','tienes'],en:'The apartment has two bedrooms.'}},
+ {name:'Café',goal:'Order a drink and a snack.',
+  intro:[['Waiter','Buenos días. ¿Qué le sirvo?','Good morning. What can I get you?'],['You','Un café con leche y un sándwich, por favor.','A coffee with milk and a sandwich, please.'],['Waiter','Son cinco dólares.','That is five dollars.']],
+  words:[['el café','coffee'],['la leche','milk'],['el té','tea'],['el pan','bread'],['el azúcar','sugar'],['la taza','cup'],['el vaso','glass'],['la galleta','cookie'],['el sándwich','sandwich'],['la servilleta','napkin']],
+  phr:[['Un café con leche, por favor','A coffee with milk, please'],['¿Qué le sirvo?','What can I get you?'],['Sin azúcar, por favor','No sugar, please'],['Quiero una galleta','I want a cookie'],['Para llevar','To go']],
+  build:[{t:['Un','café','con','leche'],en:'A coffee with milk.'},{t:['Quiero','té','sin','azúcar'],en:'I want tea without sugar.'}],
+  boss:{s:'Ella ___ té con azúcar.',a:'bebe',d:['bebo','beben','beber'],en:'She drinks tea with sugar.'}},
+ {name:'Supermarket',goal:'Buy groceries and pay at the register.',
+  intro:[['You','Busco el queso y los huevos.','I am looking for the cheese and the eggs.'],['Clerk','Están en el pasillo tres.','They are in aisle three.'],['Clerk','¿Efectivo o tarjeta?','Cash or card?']],
+  words:[['el supermercado','supermarket'],['la bolsa','bag'],['el carrito','cart'],['el pasillo','aisle'],['la fruta','fruit'],['la verdura','vegetables'],['el queso','cheese'],['el huevo','egg'],['la tarjeta','card'],['el efectivo','cash']],
+  phr:[['¿Dónde está el queso?','Where is the cheese?'],['Necesito una bolsa','I need a bag'],['¿Efectivo o tarjeta?','Cash or card?'],['Pago con tarjeta','I pay by card'],['Busco la fruta','I am looking for the fruit']],
+  build:[{t:['Necesito','una','bolsa'],en:'I need a bag.'},{t:['Pago','con','tarjeta'],en:'I pay by card.'}],
+  boss:{s:'Yo ___ con tarjeta.',a:'pago',d:['pagas','paga','pagan'],en:'I pay by card.'}},
+ {name:'Phone and tech',goal:'Call a friend and solve a phone problem.',
+  intro:[['You','Hola, ¿me escuchas?','Hello, can you hear me?'],['Friend','No mucho. Mi batería está baja.','Not much. My battery is low.'],['You','Te llamo más tarde.','I will call you later.']],
+  words:[['el teléfono','phone'],['el celular','cell phone'],['la batería','battery'],['el mensaje','message'],['la llamada','call'],['la pantalla','screen'],['el cargador','charger'],['la contraseña','password'],['el correo','email'],['la señal','signal']],
+  phr:[['Te llamo más tarde','I will call you later'],['Mi batería está baja','My battery is low'],['Te envío un mensaje','I will send you a message'],['No tengo señal','I have no signal'],['Necesito un cargador','I need a charger']],
+  build:[{t:['Mi','batería','está','baja'],en:'My battery is low.'},{t:['Te','llamo','más','tarde'],en:'I will call you later.'}],
+  boss:{s:'Yo te ___ más tarde.',a:'llamo',d:['llamas','llama','llaman'],en:'I will call you later.'}},
+ {name:'School',goal:'Join a class and ask your teacher a question.',
+  intro:[['Teacher','Buenos días, clase. Abran el libro.','Good morning, class. Open the book.'],['You','Perdón, tengo una pregunta.','Sorry, I have a question.'],['Teacher','Sí, dime.','Yes, tell me.']],
+  words:[['la clase','class'],['el maestro','teacher'],['el libro','book'],['el cuaderno','notebook'],['el lápiz','pencil'],['la pregunta','question'],['la tarea','homework'],['el examen','exam'],['la pizarra','board'],['el estudiante','student']],
+  phr:[['Tengo una pregunta','I have a question'],['Abran el libro','Open the book'],['No entiendo la tarea','I do not understand the homework'],['Necesito un lápiz','I need a pencil'],['El examen es mañana','The exam is tomorrow']],
+  build:[{t:['Tengo','una','pregunta'],en:'I have a question.'},{t:['El','examen','es','mañana'],en:'The exam is tomorrow.'}],
+  boss:{s:'Los estudiantes ___ el libro.',a:'leen',d:['leo','lee','leer'],en:'The students read the book.'}},
+ {name:'Party',goal:'Celebrate a birthday with friends.',
+  intro:[['You','¡Feliz cumpleaños, Ana!','Happy birthday, Ana!'],['Ana','¡Gracias! ¿Quieres pastel?','Thanks! Do you want cake?'],['You','Sí, y quiero bailar.','Yes, and I want to dance.']],
+  words:[['la fiesta','party'],['el cumpleaños','birthday'],['el regalo','gift'],['el pastel','cake'],['la música','music'],['el baile','dance'],['el invitado','guest'],['la vela','candle'],['el globo','balloon'],['la canción','song']],
+  phr:[['¡Feliz cumpleaños!','Happy birthday!'],['Quiero bailar','I want to dance'],['Este regalo es para ti','This gift is for you'],['La fiesta es el sábado','The party is on Saturday'],['Me gusta esta canción','I like this song']],
+  build:[{t:['La','fiesta','es','el','sábado'],en:'The party is on Saturday.'},{t:['Quiero','bailar','contigo'],en:'I want to dance with you.'}],
+  boss:{s:'Nosotros ___ en la fiesta.',a:'bailamos',d:['bailo','bailan','bailas'],en:'We dance at the party.'}},
+ {name:'Road trip',goal:'Rent a car and fill the tank.',
+  intro:[['You','Quiero alquilar un auto por tres días.','I want to rent a car for three days.'],['Agent','¿Necesita gasolina?','Do you need gas?'],['You','Sí, el tanque está vacío.','Yes, the tank is empty.']],
+  words:[['el auto','car'],['la gasolina','gas'],['el tanque','tank'],['la licencia','license'],['el mapa','map'],['la carretera','highway'],['el semáforo','traffic light'],['el estacionamiento','parking lot'],['la llanta','tire'],['el seguro','insurance']],
+  phr:[['Quiero alquilar un auto','I want to rent a car'],['Necesito gasolina','I need gas'],['¿Dónde hay un estacionamiento?','Where is there a parking lot?'],['El tanque está vacío','The tank is empty'],['Manejo con cuidado','I drive carefully']],
+  build:[{t:['Necesito','gasolina','para','el','auto'],en:'I need gas for the car.'},{t:['El','tanque','está','vacío'],en:'The tank is empty.'}],
+  boss:{s:'Yo ___ con cuidado.',a:'manejo',d:['manejas','maneja','manejan'],en:'I drive carefully.'}}
 ];
 STORY.forEach(st=>{st.W=st.words.map(([es,en])=>({es,en,t:'b'}));st.PH=st.phr.map(([es,en])=>({es,en}))});
 const CONVO=[
@@ -492,7 +528,39 @@ const CONVO=[
  ['pass','Su pasaporte, por favor','Your passport, please','Aquí tiene','Here you go'],
  ['size','¿Qué talla usa?','What size do you wear?','Uso la talla mediana','I wear a medium'],
  ['color','¿De qué color es?','What color is it?','Es azul','It is blue'],
- ['date','¿Cuándo es tu cumpleaños?','When is your birthday?','Es en mayo','It is in May']
+ ['date','¿Cuándo es tu cumpleaños?','When is your birthday?','Es en mayo','It is in May'],
+['cafe','¿Qué desea tomar?','What would you like to drink?','Un café con leche, por favor','A coffee with milk, please'],
+['cafe','¿Con azúcar?','With sugar?','No, sin azúcar','No, without sugar'],
+['pay','¿Cómo desea pagar?','How would you like to pay?','Con tarjeta, por favor','By card, please'],
+['pay','¿Tiene cambio?','Do you have change?','Lo siento, solo tengo billetes','Sorry, I only have bills'],
+['shop','¿Dónde está la leche?','Where is the milk?','En el pasillo tres','In aisle three'],
+['phone','¿Me escuchas?','Can you hear me?','Sí, te escucho bien','Yes, I hear you well'],
+['phone','¿Cuál es tu número de teléfono?','What is your phone number?','Te lo envío por mensaje','I will send it to you by message'],
+['phone','¿Por qué no contestas?','Why are you not answering?','Mi batería está baja','My battery is low'],
+['school','¿Tienes tarea hoy?','Do you have homework today?','Sí, tengo mucha tarea','Yes, I have a lot of homework'],
+['school','¿Cuándo es el examen?','When is the exam?','El examen es el viernes','The exam is on Friday'],
+['school','¿Qué estudias?','What do you study?','Estudio medicina','I study medicine'],
+['party','¿Vienes a la fiesta?','Are you coming to the party?','Sí, llego a las ocho','Yes, I arrive at eight'],
+['party','¿Te gusta bailar?','Do you like to dance?','Sí, bailo mucho','Yes, I dance a lot'],
+['party','Este regalo es para ti','This gift is for you','Muchas gracias, qué amable','Thank you, how kind'],
+['car','¿Tiene licencia de conducir?','Do you have a driver license?','Sí, aquí la tiene','Yes, here it is'],
+['car','¿Cuánta gasolina necesita?','How much gas do you need?','Llene el tanque, por favor','Fill the tank, please'],
+['car','¿Está lejos la playa?','Is the beach far?','No, está a diez minutos','No, it is ten minutes away'],
+['family','¿Cuántas personas hay en tu familia?','How many people are in your family?','Somos cuatro','There are four of us'],
+['family','¿Cómo se llama tu hermano?','What is your brother called?','Se llama Carlos','His name is Carlos'],
+['hobby','¿Qué te gusta hacer?','What do you like to do?','Me gusta leer y caminar','I like to read and walk'],
+['hobby','¿Practicas algún deporte?','Do you play any sport?','Sí, juego al fútbol','Yes, I play soccer'],
+['weather2','¿Va a llover mañana?','Is it going to rain tomorrow?','No, va a hacer sol','No, it is going to be sunny'],
+['eat2','¿Tienes hambre?','Are you hungry?','Sí, quiero comer algo','Yes, I want to eat something'],
+['eat2','¿Qué quieres cenar?','What do you want for dinner?','Quiero pollo con arroz','I want chicken with rice'],
+['wait','¿Puede esperar un momento?','Can you wait a moment?','Claro, no hay problema','Of course, no problem'],
+['wait','Perdón, llego tarde','Sorry, I am late','No se preocupe','Do not worry'],
+['help','¿Necesita ayuda?','Do you need help?','Sí, estoy perdido','Yes, I am lost'],
+['help','¿Puede repetir, por favor?','Can you repeat, please?','Claro, con mucho gusto','Of course, with pleasure'],
+['home','¿Cuántas habitaciones tiene?','How many bedrooms does it have?','Tiene dos habitaciones','It has two bedrooms'],
+['home','¿Cuánto cuesta por mes?','How much is it per month?','Cuesta mil dólares','It costs one thousand dollars'],
+['work','¿A qué hora sales del trabajo?','What time do you leave work?','Salgo a las cinco','I leave at five'],
+['work','¿Dónde trabajas?','Where do you work?','Trabajo en una oficina','I work in an office']
 ].map(([g,q,qe,es,en])=>({g,q,qe,es,en,t:'b'}));
 const SSCHED=['word','word','phrase','word','build','word','phrase','boss'];
 const PHRASES=[
@@ -1906,7 +1974,7 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.2.1';
+const APP_VERSION='1.3';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
