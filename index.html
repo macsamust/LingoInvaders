@@ -95,6 +95,9 @@
   #ctl #bh,#ctl #bs,#ctl #be{order:4;flex-basis:28%;padding:10px 8px;font-size:10px}
   @media (pointer:coarse){#ctl button{padding:26px 8px;font-size:16px}#ctl #bh,#ctl #bs,#ctl #be{padding:14px 8px;font-size:11px}}
   body.playing{overflow:hidden;overscroll-behavior:none}
+  #fbrow{font-size:clamp(7px,1.6vw,9px);color:#9db0d6;text-align:center}#fbrow a{color:#35f3ff}
+  #upd{display:none;position:fixed;left:8px;right:8px;bottom:8px;z-index:60;background:#0a3a1a;border:2px solid #4dff7a;color:#fff;padding:12px;text-align:center;font-size:10px;line-height:1.5;cursor:pointer}
+  body.playing #upd{display:none!important}
   #instrow{margin:8px 0;text-align:center}
   #insthint{font-size:clamp(7px,1.6vw,9px);color:#9db0d6;margin-top:6px}
   #rot{display:none;position:fixed;left:8px;right:8px;top:8px;z-index:50;background:#1a1a4a;border:2px solid var(--yl,#ffe84a);color:#fff;padding:10px;text-align:center;font-size:10px;line-height:1.5}
@@ -184,6 +187,7 @@
     <p>Grab falling power-ups. Every 3rd level, a BOSS asks you to fill in a sentence!</p>
     <p>← → move &nbsp; SPACE fire &nbsp; P pause</p>
     <p id="hi"></p>
+    <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span></p>
   </div>
 
   <div id="progress" class="overlay">
@@ -1879,7 +1883,13 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
+const APP_VERSION='1.1';
 (function(){
+  $('#ver').textContent='v'+APP_VERSION;
+  $('#fb').addEventListener('click',()=>{
+    const info='Game v'+APP_VERSION+' | '+navigator.userAgent+' | screen '+screen.width+'x'+screen.height+' | text size '+['normal','large','huge'][P.ts]+' | '+(P.region||'')+' | level '+(P.tier||'');
+    $('#fb').href='https://github.com/macsamust/LingoInvaders/issues/new?title='+encodeURIComponent('Feedback: ')+'&body='+encodeURIComponent('**What happened?**\n\n\n**What did you expect?**\n\n\n---\n'+info);
+  });
   const standalone=()=>(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches))||navigator.standalone===true;
   let dip=null;const row=$('#instrow'),btn=$('#inst'),hint=$('#insthint');
   function refresh(){
@@ -1899,7 +1909,15 @@ requestAnimationFrame(loop);
   setInterval(()=>{if(!hidden)rot.classList.toggle('show',document.body.classList.contains('playing'))},700);
   // offline support
   if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-    window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}});
+    const hadCtl=!!navigator.serviceWorker.controller;
+    const upd=document.createElement('div');upd.id='upd';upd.textContent='A new version is ready. Tap here to refresh.';
+    upd.addEventListener('click',()=>location.reload());document.body.appendChild(upd);
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadCtl)upd.style.display='block'});
+    window.addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').then(reg=>{
+      const chk=()=>{try{reg.update()}catch(e){}};
+      document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+      setInterval(chk,30*60*1000);
+    }).catch(()=>{})}catch(e){}});
   }
 })();
 })();

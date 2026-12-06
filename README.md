@@ -29,3 +29,13 @@ The service worker (`sw.js`) only runs over http(s), not from a file path. After
 
 ## Files
 `index.html` (the whole game), `manifest.webmanifest`, `sw.js`, icons, and `docs/` (screenshots).
+
+## Releasing an update
+1. Change `index.html` (and bump `APP_VERSION` near the install code).
+2. Bump `VERSION` in `sw.js` (for example `esinv-v3`) so installed copies refresh.
+3. Commit and push to `main`. GitHub Pages publishes in a minute or two.
+
+Players who already have the app see a "new version is ready, tap to refresh" banner. The repo is the source of truth for the game.
+
+## Feedback
+The **Send feedback** link on the menu opens a pre-filled GitHub issue (it includes the game version, device and text size). Reporting needs a free GitHub account.

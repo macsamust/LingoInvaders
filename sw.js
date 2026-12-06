@@ -1,5 +1,5 @@
 /* Español Invaders service worker: offline play. Bump VERSION on each release. */
-const VERSION='esinv-v1';
+const VERSION='esinv-v2';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
