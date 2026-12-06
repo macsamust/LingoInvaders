@@ -145,6 +145,32 @@
   .hc{--bg:#000;--mg:#ff8af0}
   .hc #stage{border-color:#fff;box-shadow:none}
   .hc .overlay{background:#000}
+  #land{position:fixed;inset:0;z-index:100;display:none;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+  #land.show{display:block}
+  #land .lw{max-width:1100px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:22px}
+  #land h1{margin:0;text-align:center;font-size:clamp(18px,4.6vw,34px);line-height:1.35;color:var(--yl);text-shadow:3px 3px 0 var(--mg)}
+  #land .sub{margin:0;text-align:center;font-size:clamp(9px,1.8vw,12px);line-height:1.8;color:#cfd4ff}
+  #land .lg{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+  #land .ld{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:10px}
+  #land .lf{position:relative;line-height:0;border:3px solid var(--mg);box-shadow:0 0 22px #ff3fd055;background:#020210}
+  #land canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;image-rendering:pixelated}
+  #land .tag{position:absolute;right:8px;bottom:8px;border:2px solid #fff;padding:5px 8px;font-size:8px;line-height:1.2;background:#05051acc}
+  #land .cap{border:2px dashed var(--cy);padding:10px 12px;font-size:clamp(9px,1.8vw,11px);line-height:1.9}
+  #land .cap b{color:var(--yl);font-weight:normal}
+  #land .ls{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
+  #land h3{margin:0 0 8px;font-size:13px;color:var(--mg);font-weight:normal}
+  #land .st{display:flex;gap:12px;font-size:clamp(9px,1.8vw,11px);line-height:1.9;margin:6px 0}
+  #land .st i{color:var(--yl);font-style:normal}
+  #land .kr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:7px 0;font-size:clamp(9px,1.8vw,11px)}
+  #land .kk{display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 9px;border:2px solid var(--cy);color:var(--cy);font-size:11px}
+  #land a{font-family:inherit}
+  #land .more{display:inline-block;align-self:flex-start;color:var(--yl);border:2px solid var(--yl);padding:12px 14px;font-size:10px;line-height:1.7;text-decoration:none;margin-top:6px}
+  #land .more:hover{background:#ffe84a22}
+  #land .play{display:inline-block;background:var(--gr);color:#052;font-size:clamp(16px,3.4vw,20px);padding:18px 38px;text-decoration:none;box-shadow:4px 4px 0 #0a5;border:0;cursor:pointer;font-family:inherit}
+  #land .play:hover,#land .play:focus-visible{background:#8affa6}
+  #land .skip{color:var(--cy);font-size:10px;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit;text-align:left;text-decoration:underline}
+  #land .ft{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;font-size:9px;line-height:1.8;color:#8a92c8}
+  #land .ft a{color:var(--cy);font-size:10px}
   .hc h1,.hc h2{text-shadow:2px 2px 0 #000}
   .hc button{color:#fff;background:#000;border:3px solid #fff}
   .hc button:hover,.hc button:focus-visible{background:#fff;color:#000}
@@ -205,7 +231,7 @@
     <p>Grab falling power-ups. Every 3rd level, a BOSS asks you to fill in a sentence!</p>
     <p>← → move &nbsp; SPACE fire &nbsp; P pause</p>
     <p id="hi"></p>
-    <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span></p>
+    <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span> · <a id="howto" href="#">How to play</a> · <a id="manual" href="manual.html" target="_blank" rel="noopener">Player manual</a></p>
   </div>
 
   <div id="progress" class="overlay">
@@ -316,7 +342,41 @@
 </div>
 <div class="hint">Tip: mouse or touch the screen to steer, click to fire.</div>
 
+<div id="land" role="dialog" aria-modal="true" aria-label="Welcome to Español Invaders">
+  <div class="lw">
+    <div><h1>ESPAÑOL<br>INVADERS</h1><p class="sub">Shoot the alien carrying the right translation. Learn Spanish by playing.</p></div>
+    <div class="lg">
+      <div class="ld">
+        <div class="lf"><canvas id="demo" width="640" height="480" aria-label="A silent demo of the game playing itself"></canvas><span class="tag">DEMO · you are watching</span></div>
+        <div class="cap">A word drops in at the top. Find the alien carrying its match and shoot it. This demo plays itself and does not change your score.</div>
+      </div>
+      <div class="ls">
+        <div>
+          <h3>HOW TO PLAY</h3>
+          <div class="st"><i>1</i><span>Read the word. Find its match on an alien.</span></div>
+          <div class="st"><i>2</i><span>Steer your ship under that alien and fire.</span></div>
+          <div class="st"><i>3</i><span>A wrong alien costs a life. Every 3rd level a boss asks for a whole sentence.</span></div>
+          <a class="more" href="manual.html" target="_blank" rel="noopener">LEARN MORE: read the full player manual ▸</a>
+        </div>
+        <div>
+          <h3>CONTROLS</h3>
+          <div class="kr"><span class="kk">◀</span><span class="kk">▶</span><span>or A / D: move</span></div>
+          <div class="kr"><span class="kk" style="min-width:104px">SPACE</span><span>fire</span></div>
+          <div class="kr"><span class="kk">R</span><span class="kk">S</span><span>hear again, slow</span></div>
+          <div class="kr"><span class="kk">−</span><span class="kk">+</span><span class="kk">L</span><span>text size, lens</span></div>
+          <div class="kr"><span>On a phone: touch to steer, tap FIRE.</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start">
+          <button class="play" id="l-play">PLAY</button>
+          <button class="skip" id="l-skip">Skip to the full menu</button>
+        </div>
+      </div>
+    </div>
+    <div class="ft"><span>Shown on your first visit. Find it again under How to play on the menu.</span><a href="manual.html" target="_blank" rel="noopener">More instructions: player manual ▸</a></div>
+  </div>
+</div>
 <script>
+let DEMO=false;
 (function(){
 'use strict';
 const W=640,H=480,FONT='"Press Start 2P", monospace';
@@ -747,6 +807,7 @@ try{
       if(['beg','int','adv','all'].includes(o.tier))P.tier=o.tier;
       if(o.region==='esp')P.region='esp';
       if(typeof o.vname==='string'&&o.vname.length<120)P.vname=o.vname;
+      if(o.seenLand===true)P.seenLand=true;
       if(o.adv===true)P.adv=true;
       if(o.big===false)P.ts=0;
       if(o.ts===0||o.ts===1||o.ts===2)P.ts=o.ts;
@@ -767,7 +828,7 @@ try{
     if(REDUCED())P.calm=true;
   }
 }catch(e){}
-function save(){try{localStorage.setItem('esinv_v2',JSON.stringify(P))}catch(e){}}
+function save(){if(DEMO)return;try{localStorage.setItem('esinv_v2',JSON.stringify(P))}catch(e){}}
 function ps(w){return P.stats[w.es]||(P.stats[w.es]={g:0,m:0})}
 function learned(w){const s=P.stats[w.es];return !!s&&s.g>=3&&s.m<1}
 let mode=P.mode,voiceOn=P.voice,soundOn=P.sound,musicOn=P.music,mStep=0;
@@ -798,7 +859,7 @@ function audio(){
   return AC;
 }
 function tone(f1,f2,d,type,v,delay){
-  if(!soundOn)return;const a=audio();if(!a)return;
+  if(!soundOn||DEMO)return;const a=audio();if(!a)return;
   try{
     const t0=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();
     o.type=type||'square';o.frequency.setValueAtTime(f1,t0);
@@ -808,7 +869,7 @@ function tone(f1,f2,d,type,v,delay){
   }catch(e){}
 }
 function noise(d,v){
-  if(!soundOn)return;const a=audio();if(!a)return;
+  if(!soundOn||DEMO)return;const a=audio();if(!a)return;
   try{
     const n=Math.floor(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);
     for(let i=0;i<n;i++)ch[i]=(Math.random()*2-1)*(1-i/n);
@@ -853,7 +914,7 @@ function mkU(t,rate){
   u.rate=rate;return u;
 }
 function sayNow(t,rate){
-  if(!canSpeak)return false;
+  if(!canSpeak||DEMO)return false;
   try{mediaMode();
     speechSynthesis.cancel();
     setTimeout(()=>{try{speechSynthesis.speak(mkU(t,rate||.8))}catch(e){}},80);
@@ -864,7 +925,7 @@ function replay(slow){
   if(G&&G.state==='play'&&!G.paused&&G.wave&&(G.wave.listen||G.wave.convo||G.wave.bossListen)&&G.wave.phase==='active')sayNow(G.wave.bossListen?G.wave.sent.s:G.wave.convo?G.wave.target.q:disp(G.wave.target),slow===true?.45:.8);
 }
 function speak(t){
-  if(!voiceOn)return;
+  if(!voiceOn||DEMO)return;
   try{
     if(!('speechSynthesis' in window))return;
     speechSynthesis.cancel();
@@ -1705,6 +1766,7 @@ let last=performance.now();
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   update(dt);draw(dt);
+  if(DEMO)demoFrame(dt);
   requestAnimationFrame(loop);
 }
 
@@ -1739,6 +1801,48 @@ function refreshMenu(){
     o.sub.textContent=ws.filter(learned).length+'/'+ws.length;
   });
 }
+/* ---------- Landing page with a silent self-playing demo ---------- */
+let DW=null,DT=0,DTOT=0,DFROZE=false;
+const dcv=$('#demo'),dctx=dcv?dcv.getContext('2d'):null;
+function demoReset(){
+  P.players=1;P.adv=false;P.tier='beg';P.mode='en2es';P.practice=false;
+  try{newGame('mix')}catch(e){}
+  DW=null;DT=0;
+}
+function openLand(){
+  if(DEMO)return;
+  DEMO=true;DTOT=0;DFROZE=false;
+  window.__psnap=JSON.stringify(P);
+  show('#land');demoReset();
+  try{$('#l-play').focus({preventScroll:true})}catch(e){}
+}
+function closeLand(){
+  if(!DEMO)return;
+  DEMO=false;
+  try{const o=JSON.parse(window.__psnap);Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,o)}catch(e){}
+  keys.left=keys.right=keys.fire=false;ptrX=null;
+  hide('#land');P.seenLand=true;save();openMenu();
+}
+function demoFrame(dt){
+  if(!G||G.state!=='play'||G.level>=2||G.boss||G.bossNext){demoReset();return}
+  if(!DFROZE){
+    DTOT+=dt;G.lives=3;G.paused=false;
+    const w=G.wave;
+    if(w){
+      if(w!==DW){DW=w;DT=0}
+      DT+=dt;
+      if(w.type==='word'&&w.phase==='active'&&DT>1.5){
+        const a=G.aliens.find(a=>a.alive&&a.correct);
+        if(a){ptrX=a.x;if(Math.abs(G.ship.x-a.x)<10&&G.ship.cool<=0)fire()}
+      }
+    }
+    if((P.calm||REDUCED())&&DTOT>4){DFROZE=true;G.paused=true}
+  }
+  if(dctx)dctx.drawImage(cv,0,0,640,480);
+}
+$('#l-play').addEventListener('click',()=>{closeLand();audio();newGame('mix')});
+$('#l-skip').addEventListener('click',closeLand);
+$('#howto').addEventListener('click',e=>{e.preventDefault();openLand()});
 function openMenu(){G=null;hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');show('#menu');$('#stage').classList.add('menuMode');$('#bh').style.display='none';$('#be').style.display='none';$('#bs').style.display='none';$('body').classList.remove('playing');hide('#progress');refreshMenu()}
 
 const catBox=$('#cats');
@@ -1770,7 +1874,7 @@ function setMusic(v){musicOn=v;P.music=v;save();const t=$('#tm');t.classList.tog
 $('#tm').addEventListener('click',()=>setMusic(!musicOn));
 const CH=[[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,293.7]];
 setInterval(()=>{
-  if(!musicOn||!soundOn||!G||G.state!=='play'||G.paused)return;
+  if(!musicOn||!soundOn||DEMO||!G||G.state!=='play'||G.paused)return;
   const bar=Math.floor(mStep/8)%4,st=mStep%8,ch=CH[bar],boss=!!G.boss,m=boss?.5:1;
   const note=ch[[0,1,2,1,0,1,2,1][st]]*2*m;
   tone(note,note,.1,boss?'sawtooth':'square',.016);
@@ -2019,6 +2123,7 @@ try{if(window.claude&&typeof window.claude.use==='function'){window.claude.use('
 /* ---------- Input ---------- */
 const gameKeys=['ArrowLeft','ArrowRight','ArrowUp',' ','a','d','w','A','D','W'];
 window.addEventListener('keydown',e=>{
+  if(DEMO){if(e.key==='Escape')closeLand();return}
   if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   const playing=G&&G.state==='play';
   if(playing&&gameKeys.includes(e.key))e.preventDefault();
@@ -2072,12 +2177,12 @@ $('#bh').addEventListener('click',()=>replay());
 $('#bs').addEventListener('click',()=>replay(true));
 hold('#bl','left');hold('#br','right');hold('#bf','fire');
 
-setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
+setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);if(!P.seenLand&&!(P.sessions>0))setTimeout(openLand,60);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
 refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.3.2';
+const APP_VERSION='1.4';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

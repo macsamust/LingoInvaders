@@ -40,3 +40,8 @@ Players who already have the app see a "new version is ready, tap to refresh" ba
 
 ## Feedback
 The **Send feedback** link on the menu opens a pre-filled GitHub issue (it includes the game version, device and text size). Reporting needs a free GitHub account.
+
+## Landing page and manual (v1.4)
+
+- First-time players see a landing page: the game plays itself (silent, saves nothing), with instructions, controls and a PLAY button. It returns under **How to play** on the menu.
+- `manual.html` is the player manual, linked from the landing page and the menu, and available offline.
