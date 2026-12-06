@@ -154,7 +154,7 @@
   #land .ld{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:10px}
   #land .lf{position:relative;line-height:0;border:3px solid var(--mg);box-shadow:0 0 22px #ff3fd055;background:#020210}
   #land canvas{width:100%;height:auto;aspect-ratio:4/3;display:block;image-rendering:pixelated}
-  #land .tag{position:absolute;right:8px;bottom:8px;border:2px solid #fff;padding:5px 8px;font-size:8px;line-height:1.2;background:#05051acc}
+  #land .tag{display:block;margin-top:6px;text-align:center;border:2px solid #fff;padding:5px 8px;font-size:8px;line-height:1.4;background:#05051a}
   #land .cap{border:2px dashed var(--cy);padding:10px 12px;font-size:clamp(9px,1.8vw,11px);line-height:1.9}
   #land .cap b{color:var(--yl);font-weight:normal}
   #land .ls{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:20px}
@@ -347,7 +347,7 @@
     <div><h1>ESPAÑOL<br>INVADERS</h1><p class="sub">Shoot the alien carrying the right translation. Learn Spanish by playing.</p></div>
     <div class="lg">
       <div class="ld">
-        <div class="lf"><canvas id="demo" width="640" height="480" aria-label="A silent demo of the game playing itself"></canvas><span class="tag">DEMO · you are watching</span></div>
+        <div class="lf"><canvas id="demo" width="640" height="480" aria-label="A silent demo of the game playing itself"></canvas></div><span class="tag">DEMO · you are watching</span>
         <div class="cap">A word drops in at the top. Find the alien carrying its match and shoot it. This demo plays itself and does not change your score.</div>
       </div>
       <div class="ls">
@@ -2182,7 +2182,7 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.4.2';
+const APP_VERSION='1.4.3';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
