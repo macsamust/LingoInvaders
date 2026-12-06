@@ -87,6 +87,22 @@
   #review{max-height:34%;overflow:auto;width:min(100%,520px);text-align:left;border:2px dashed var(--cy);padding:8px;display:flex;flex-direction:column;gap:6px}
   #review div{font-size:clamp(7px,1.6vw,9px);line-height:1.5}
   #review b{color:var(--yl);font-weight:normal}
+  body.ts1 #review{width:min(100%,640px);max-height:42%}
+  body.ts1 #review div{font-size:clamp(11px,2.6vw,15px)}
+  body.ts2 #review{width:min(100%,720px);max-height:48%}
+  body.ts2 #review div{font-size:clamp(14px,3.4vw,21px)}
+  #bigview{display:none}#bigview.show{display:inline-block}
+  #cards{gap:clamp(8px,2vw,16px);background:#05051a}
+  #cards .cn{font-size:clamp(9px,2vw,13px);color:var(--mg)}
+  #cardbox{width:min(100%,900px);flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);border:3px solid var(--cy);padding:16px;cursor:pointer;user-select:none;-webkit-user-select:none}
+  #card-es{color:var(--yl);font-size:clamp(26px,9vw,76px);line-height:1.25;word-break:break-word}
+  #card-en{color:#fff;font-size:clamp(18px,5.4vw,44px);line-height:1.3;word-break:break-word;min-height:1.3em}
+  #card-en.hid{color:var(--mg);font-size:clamp(10px,2.2vw,15px)}
+  body.ts2 #card-es{font-size:clamp(30px,10.5vw,92px)}
+  body.ts2 #card-en{font-size:clamp(22px,6.4vw,54px)}
+  body.ts0 #card-es{font-size:clamp(22px,7vw,60px)}
+  body.ts0 #card-en{font-size:clamp(15px,4.2vw,34px)}
+  #cardrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   #ctl-v{display:flex;gap:6px;align-items:center;justify-content:center;order:5;flex-basis:100%}#ctl-v button{flex:0 0 auto;width:64px}#ctl-v .act{background:var(--yl);color:#000}
   body.theater #stage{width:min(calc(100vw - 16px),calc((100vh - 215px)*4/3))}body.theater #ctl{width:min(100%,980px)}
   #ctl{display:flex;flex-wrap:wrap;gap:10px;width:min(100%,720px);justify-content:center}
@@ -259,6 +275,7 @@
     <div class="row" id="shareRow"><button id="ex-share" class="big">Share daily score</button></div>
     <div id="sharebox"></div>
     <div class="lbl">STUDY THESE</div>
+    <button id="bigview">Big cards (full screen)</button>
     <div id="review"></div>
     <div class="row" id="exportRow">
       <button id="ex-html">Save study sheet</button>
@@ -271,6 +288,18 @@
       <button id="revbtn" class="big" style="display:none">Review misses</button>
       <button id="again" class="big">Play again</button>
       <button id="tomenu">Menu</button>
+    </div>
+  </div>
+  <div id="cards" class="overlay" role="dialog" aria-label="Study cards">
+    <div class="cn" id="card-n"></div>
+    <div id="cardbox" title="Tap to reveal the English"><div id="card-es"></div><div id="card-en" class="hid"></div></div>
+    <div id="cardrow">
+      <button id="card-prev">◀ Back</button>
+      <button id="card-hear">Hear</button>
+      <button id="card-slow">Slow</button>
+      <button id="card-flip" class="big">Show English</button>
+      <button id="card-next">Next ▶</button>
+      <button id="card-close">Close</button>
     </div>
   </div>
 </div>
@@ -1479,6 +1508,8 @@ function gameOver(){
       rv.appendChild(d);
     });
   }
+  CARDS=missed.map(m=>({es:m.es,en:m.en,n:m.n}));CI=0;
+  $('#bigview').classList.toggle('show',CARDS.length>0);
   if(G.cat!=='review')REV=buildReview();
   const rb=$('#revbtn');rb.style.display=REV.length?'':'none';
   rb.textContent=G.cat==='review'?'Review again':'Review '+REV.length+' missed';
@@ -1734,7 +1765,36 @@ function setCalm(v){P.calm=v;save();sumLine();document.body.classList.toggle('ca
 $('#as').addEventListener('click',()=>setSpeed({slow:'normal',normal:'fast',fast:'slow'}[P.speed]||'normal'));
 $('#ah').addEventListener('click',()=>setHC(!P.hc));
 const TSN=['normal','large','huge'];
-function setTS(v){P.ts=Math.max(0,Math.min(2,v));save();$('#tsz').textContent='Text size: '+TSN[P.ts];$('#tsz').classList.toggle('on',P.ts!==1);$('#ctl-tm').disabled=P.ts<=0;$('#ctl-tp').disabled=P.ts>=2}
+let CARDS=[],CI=0,CSHOW=false;
+function cardsOpen(){return $('#cards').classList.contains('show')}
+function cardDraw(){
+  const c=CARDS[CI];if(!c)return;
+  $('#card-n').textContent='STUDY CARD '+(CI+1)+' / '+CARDS.length+(c.n>1?'  ·  missed x'+c.n:'');
+  $('#card-es').textContent=c.es;
+  const en=$('#card-en');en.textContent=CSHOW?c.en:'tap the card to see the English';en.classList.toggle('hid',!CSHOW);
+  $('#card-flip').textContent=CSHOW?'Hide English':'Show English';
+  $('#card-prev').disabled=CARDS.length<2;$('#card-next').disabled=CARDS.length<2;
+}
+function cardGo(d){if(!CARDS.length)return;CI=(CI+d+CARDS.length)%CARDS.length;CSHOW=false;cardDraw()}
+function cardSay(slow){const c=CARDS[CI];if(c)sayNow(c.es,slow?.45:.8)}
+function cardOpen(){if(!CARDS.length)return;CSHOW=false;cardDraw();show('#cards');$('#card-flip').focus();cardSay(false)}
+function cardClose(){try{speechSynthesis.cancel()}catch(e){}hide('#cards');$('#bigview').focus()}
+$('#bigview').addEventListener('click',()=>{audio();cardOpen()});
+$('#card-close').addEventListener('click',cardClose);
+$('#card-prev').addEventListener('click',()=>cardGo(-1));$('#card-next').addEventListener('click',()=>cardGo(1));
+$('#card-hear').addEventListener('click',()=>cardSay(false));$('#card-slow').addEventListener('click',()=>cardSay(true));
+function cardFlip(){CSHOW=!CSHOW;cardDraw()}
+$('#card-flip').addEventListener('click',cardFlip);$('#cardbox').addEventListener('click',cardFlip);
+window.addEventListener('keydown',e=>{
+  if(!cardsOpen())return;
+  const k=e.key;let used=true;
+  if(k==='Escape')cardClose();else if(k==='ArrowRight')cardGo(1);else if(k==='ArrowLeft')cardGo(-1);
+  else if(k==='h'||k==='H')cardSay(false);else if(k==='s'||k==='S')cardSay(true);
+  else if((k===' '||k==='Enter')&&e.target.tagName!=='BUTTON')cardFlip();
+  else used=false;
+  if(used){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+function setTS(v){P.ts=Math.max(0,Math.min(2,v));save();document.body.classList.remove('ts0','ts1','ts2');document.body.classList.add('ts'+P.ts);$('#tsz').textContent='Text size: '+TSN[P.ts];$('#tsz').classList.toggle('on',P.ts!==1);$('#ctl-tm').disabled=P.ts<=0;$('#ctl-tp').disabled=P.ts>=2}
 $('#tsz').addEventListener('click',()=>setTS((P.ts+1)%3));
 function setLens(v){P.lens=v;save();$('#lz').textContent='Lens: '+(v?'on':'off');$('#lz').classList.toggle('on',v);$('#ctl-lz').classList.toggle('act',v)}
 $('#lz').addEventListener('click',()=>setLens(!P.lens));
@@ -1974,7 +2034,7 @@ refreshMenu();
 requestAnimationFrame(loop);
 
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.3';
+const APP_VERSION='1.3.1';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
