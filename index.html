@@ -1304,8 +1304,7 @@ const LCARDS=[
   {code:'es',native:'Español',col:'#ffe84a',words:486},
   {code:'it',native:'Italiano',col:'#ff4a5e'},
   {code:'fr',native:'Français',col:'#35f3ff',soon:1},
-  {code:'pt',native:'Português',col:'#4dff7a',soon:1},
-  {code:'la',native:'Latina',col:'#ff3fd0',soon:1}
+  {code:'pt',native:'Português',col:'#4dff7a',soon:1}
 ];
 function packWords(pk){let n=0;pk.RAW.forEach(c=>{n+=c.w.length+((c.i||(pk.INT||{})[c.key]||[]).length)+(((pk.ADV||{})[c.key]||[]).length)});return n}
 function hasSave(code){try{return localStorage.getItem(code==='es'?'esinv_v2':'esinv_v2_'+code)!==null}catch(e){return false}}
@@ -2288,7 +2287,7 @@ function applyLang(){
   }catch(e){}
 }
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.6.1';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

@@ -7,7 +7,7 @@ An old-school arcade game that teaches Spanish, from beginner to advanced. A wor
 ![Gameplay](docs/game.png)
 
 ## Features
-- Two languages today: Español and Italiano, picked on a cartridge screen; each keeps its own progress. French, Portuguese and Latin are planned
+- Two languages today: Español and Italiano, picked on a cartridge screen; each keeps its own progress. French and Portuguese are planned
 - 16 vocabulary themes with beginner, intermediate and advanced words
 - Verb drill across eleven tenses and moods: present, past, future, imperfect, subjunctive, conditional, perfect, past perfect, future perfect, commands and negative commands
 - Save codes to move progress between devices (Settings, Data)
