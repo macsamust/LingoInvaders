@@ -29,7 +29,7 @@ P.RAW=[
  {key:"home",name:"Home",w:[["la maison","house"],["la porte","door"],["la fenêtre","window"],["la cuisine","kitchen"],["la salle de bain","bathroom"],["la chambre","bedroom"],["la table","table"],["la chaise","chair"],["le lit","bed"],["le canapé","sofa"],["le jardin","garden"],["le toit","roof"]]},
  {key:"work",name:"Work",w:[["le travail","job / work"],["le bureau","office"],["le patron","boss"],["le collègue","colleague"],["l'ordinateur","computer"],["la réunion","meeting"],["le salaire","salary"],["l'entreprise","company"],["l'e-mail","email"],["le client","client"],["le médecin","doctor"],["le professeur","teacher"]]},
  {key:"health",name:"Health",w:[["la santé","health"],["l'hôpital","hospital"],["le médicament","medicine"],["la douleur","pain"],["la fièvre","fever"],["le mal de tête","headache"],["la toux","cough"],["le rhume","cold (illness)"],["la pharmacie","pharmacy"],["l'ambulance","ambulance"],["malade","sick"],["en bonne santé","healthy"]]},
- {key:"emotions",name:"Emotions",w:[["heureux","happy"],["triste","sad"],["en colère","angry"],["fatigué","tired"],["effrayé","scared"],["ennuyé","bored"],["surpris","surprised"],["nerveux","nervous"],["fier","proud"],["calme","calm"],["jaloux","jealous"],["amoureux","in love"]]}
+ {key:"emotions",name:"Emotions",w:[["heureux","happy"],["triste","sad"],["en colère","angry"],["fatigué","tired"],["effrayé","scared"],["lassé","bored"],["surpris","surprised"],["nerveux","nervous"],["fier","proud"],["calme","calm"],["jaloux","jealous"],["amoureux","in love"]]}
 ];
 P.INT={
  basics:[["bienvenue","welcome"],["pareillement","likewise"],["santé","cheers"],["bien sûr","of course"],["peut-être","maybe"],["j'espère","I hope so"],["d'accord","okay / agreed"],["voici","here is"],["enchanté","pleased to meet you"],["à bientôt","see you soon"],["bon voyage","have a good trip"],["félicitations","congratulations"]],
@@ -132,7 +132,7 @@ P.BUILD=[
 
 P.STORY=[
  {name:"Airport",goal:"Check in and find your gate.",
-  intro:[["Agent","Bonjour. Votre passeport, s'il vous plaît.","Good morning. Your passport, please."],["You","Voici. J'ai une valise.","Here it is. I have one suitcase."],["Agent","Votre porte est la numéro cinq.","Your gate is number five."]],
+  intro:[["Agent","Bonjour. Votre passeport, s'il vous plaît.","Good morning. Your passport, please."],["You","Voici. J'ai une valise.","Here it is. I have one suitcase."],["Agent","C'est la porte numéro cinq.","Your gate is number five."]],
   words:[["le passeport","passport"],["la valise","suitcase"],["le billet","ticket"],["l'avion","plane"],["la porte","gate"],["le vol","flight"],["les bagages","luggage"],["la sortie","exit"],["l'arrivée","arrival"],["l'aéroport","airport"]],
   phr:[["Votre billet, s'il vous plaît","Your ticket, please"],["J'ai une valise","I have one suitcase"],["Mon vol part à huit heures","My flight leaves at eight"],["Où est la porte cinq ?","Where is gate five?"],["J'ai besoin de mon passeport","I need my passport"]],
   build:[{t:["J'ai","besoin","de","mon","passeport"],en:"I need my passport."},{t:["Où","est","la","porte","?"],en:"Where is the gate?"}],
@@ -150,9 +150,9 @@ P.STORY=[
   build:[{t:["Une","table","pour","deux","personnes"],en:"A table for two people."},{t:["Je","voudrais","un","verre","de","vin"],en:"I would like a glass of wine."}],
   boss:{s:"Je ___ les pâtes, merci.",a:"prends",d:["prend","prenons","prendre"],en:"I will have the pasta, thanks."}},
  {name:"Shopping",goal:"Find the right size and pay.",
-  intro:[["Clerk","Bonjour. Je peux vous aider ?","Good morning. May I help you?"],["You","Je cherche une veste noire. Quelle taille est-ce ?","I am looking for a black jacket. What size is this?"],["Clerk","C'est une taille M. Elle coûte cinquante euros.","It is a medium. It costs fifty euros."]],
+  intro:[["Clerk","Bonjour. Je peux vous aider ?","Good morning. May I help you?"],["You","Je cherche une veste noire. C'est quelle taille ?","I am looking for a black jacket. What size is this?"],["Clerk","C'est une taille M. Elle coûte cinquante euros.","It is a medium. It costs fifty euros."]],
   words:[["la veste","jacket"],["la taille","size"],["le magasin","shop"],["le prix","price"],["la cabine d'essayage","fitting room"],["l'argent","money"],["la carte","card"],["la réduction","discount"],["le sac","bag"],["le client","customer"]],
-  phr:[["Combien ça coûte ?","How much is it?"],["Je peux l'essayer ?","May I try it on?"],["Quelle taille est-ce ?","What size is it?"],["Je paie par carte","I pay by card"],["C'est trop cher","It is too expensive"]],
+  phr:[["Combien ça coûte ?","How much is it?"],["Je peux l'essayer ?","May I try it on?"],["C'est quelle taille ?","What size is it?"],["Je paie par carte","I pay by card"],["C'est trop cher","It is too expensive"]],
   build:[{t:["Combien","coûte","cette","veste","?"],en:"How much is this jacket?"},{t:["Je","paie","par","carte"],en:"I pay by card."}],
   boss:{s:"Cette veste ___ cinquante euros.",a:"coûte",d:["coûtes","coûtent","coûter"],en:"This jacket costs fifty euros."}},
  {name:"Getting around",goal:"Ask for directions and ride the bus.",

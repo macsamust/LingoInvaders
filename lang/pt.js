@@ -152,9 +152,9 @@ P.STORY=[
   build:[{t:['Uma','mesa','para','duas','pessoas'],en:'A table for two people.'},{t:['Queria','uma','taça','de','vinho'],en:'I would like a glass of wine.'}],
   boss:{s:'Eu ___ o macarrão, obrigado.',a:'quero',d:['quer','querem','querer'],en:'I want the pasta, thanks.'}},
  {name:'Shopping',goal:'Find the right size and pay.',
-  intro:[['Clerk','Bom dia. Posso ajudar?','Good morning. May I help?'],['You','Procuro uma jaqueta preta. Que tamanho é esta?','I am looking for a black jacket. What size is this?'],['Clerk','É tamanho M. Custa cem reais.','It is a medium. It costs one hundred reais.']],
+  intro:[['Clerk','Bom dia. Posso ajudar?','Good morning. May I help?'],['You','Procuro uma jaqueta preta. Qual é o tamanho desta?','I am looking for a black jacket. What size is this?'],['Clerk','É tamanho M. Custa cem reais.','It is a medium. It costs one hundred reais.']],
   words:[['a jaqueta','jacket'],['o tamanho','size'],['a loja','shop'],['o preço','price'],['o provador','fitting room'],['o dinheiro','money'],['o cartão','card'],['o desconto','discount'],['a bolsa','bag'],['o cliente','customer']],
-  phr:[['Quanto custa?','How much is it?'],['Posso experimentar?','May I try it on?'],['Que tamanho é?','What size is it?'],['Pago com cartão','I pay by card'],['É muito caro','It is too expensive']],
+  phr:[['Quanto custa?','How much is it?'],['Posso experimentar?','May I try it on?'],['Qual é o tamanho?','What size is it?'],['Pago com cartão','I pay by card'],['É muito caro','It is too expensive']],
   build:[{t:['Quanto','custa','esta','jaqueta?'],en:'How much is this jacket?'},{t:['Eu','pago','com','cartão'],en:'I pay by card.'}],
   boss:{s:'Esta jaqueta ___ cem reais.',a:'custa',d:['custo','custam','custar'],en:'This jacket costs one hundred reais.'}},
  {name:'Getting around',goal:'Ask for directions and ride the bus.',
@@ -327,7 +327,7 @@ P.SENTS=[
  {s:'Eu venho ___ Recife.',a:'de',d:['a','em','por'],en:'I come from Recife.'},
  {s:'Este presente é ___ você.',a:'para',d:['de','em','com'],en:'This gift is for you.'},
  {s:'Minha irmã é ___ simpática.',a:'muito',d:['muitos','muita','muitas'],en:'My sister is very nice.'},
- {s:'Eu não ___ entendi nada.',a:'tinha',d:['tenho','tem','temos'],en:'I had not understood anything.'},
+ {s:'Eu não ___ entendido nada.',a:'tinha',d:['tem','temos','têm'],en:'I had not understood anything.'},
  {s:'Que horas ___?',a:'são',d:['é','sou','somos'],en:'What time is it?'}
 ];
 window.PACKS.pt=P;
