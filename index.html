@@ -69,7 +69,8 @@
   .row.sm button{font-size:clamp(6px,1.4vw,8px);padding:5px 7px}
   .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   button{font-family:inherit;font-size:clamp(7px,1.8vw,11px);color:var(--cy);background:#0b0b3a;border:2px solid var(--cy);padding:clamp(6px,1.4vw,10px) clamp(8px,1.8vw,14px);cursor:pointer;border-radius:4px;text-transform:uppercase}
-  button:hover,button:focus-visible{background:var(--cy);color:#001;outline:none}
+  button:focus-visible{background:var(--cy);color:#001;outline:none}
+  @media (hover:hover){button:hover{background:var(--cy);color:#001;outline:none}}
   button.on{background:var(--yl);border-color:var(--yl);color:#001}
   button.cat{min-width:0;width:100%}
   #daily{width:100%;border-width:3px;padding:clamp(12px,3vw,20px);box-shadow:0 0 14px rgba(92,255,122,.3)}
@@ -103,13 +104,13 @@
   body.ts0 #card-es{font-size:clamp(22px,7vw,60px)}
   body.ts0 #card-en{font-size:clamp(15px,4.2vw,34px)}
   #cardrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  #ctl-v{display:flex;gap:6px;align-items:center;justify-content:center;order:5;flex-basis:100%}#ctl-v button{flex:0 0 auto;width:64px}#ctl-v .act{background:var(--yl);color:#000}
+  #ctl-v{display:flex;gap:6px;align-items:center;justify-content:center;order:5;flex-basis:100%}#ctl-v button{flex:0 0 auto;width:64px;height:40px;padding:0}#ctl-v .act{background:var(--yl);color:#000}
   body.theater #stage{width:min(calc(100vw - 16px),calc((100vh - 215px)*4/3))}body.theater #ctl{width:min(100%,980px)}
   #ctl{display:flex;flex-wrap:wrap;gap:10px;width:min(100%,720px);justify-content:center}
   #ctl button{flex:1 1 30%;padding:16px 8px;font-size:12px;touch-action:none}
   #ctl #bl{order:1;flex-basis:26%}#ctl #bf{order:2;flex-basis:36%}#ctl #br{order:3;flex-basis:26%}
-  #ctl #bh,#ctl #bs,#ctl #be{order:4;flex-basis:28%;padding:10px 8px;font-size:10px}
-  @media (pointer:coarse){#ctl button{padding:26px 8px;font-size:16px}#ctl #bh,#ctl #bs,#ctl #be{padding:14px 8px;font-size:11px}}
+  #ctl #bh,#ctl #bs,#ctl #be,#ctl #bp{order:4;flex-basis:28%;padding:10px 8px;font-size:10px}
+  @media (pointer:coarse){#ctl button{padding:26px 8px;font-size:16px}#ctl #bh,#ctl #bs,#ctl #be,#ctl #bp{padding:14px 8px;font-size:11px}#ctl #ctl-v button{padding:0;height:44px}#kbhint,.hint{display:none}#menu button,#menu a,#fbrow a,.tabs button{min-height:40px}#fbrow a{display:inline-block;padding:12px 6px;line-height:16px}#langchip{min-height:40px}}
   body.playing{overflow:hidden;overscroll-behavior:none}
   #langsel .lcards{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%;max-width:640px}
   #langsel .lcard{border:3px solid var(--c,#fff);background:#0b0b3a;color:#fff;padding:12px 6px 10px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;flex:0 1 138px}
@@ -137,7 +138,7 @@
     #stage.menuMode{width:min(100%,720px)}
     .hint{display:none}
     #ctl{gap:6px}
-    #ctl button,#ctl #bh,#ctl #bs,#ctl #be{padding:8px 6px !important;font-size:11px !important}
+    #ctl button,#ctl #bh,#ctl #bs,#ctl #be,#ctl #bp{padding:8px 6px !important;font-size:11px !important}
     body{padding:4px;gap:6px}
   }
   #ctl #bf{color:var(--rd);border-color:var(--rd)}
@@ -154,6 +155,7 @@
   .hb.pr{background:#5a5a8a}
   .tw{font-size:8px;line-height:1.5}.tw b{color:var(--yl);font-weight:normal}
   #ctl #be{color:var(--rd);border-color:var(--rd)}
+  #l-x{position:fixed;top:8px;right:10px;z-index:101;width:44px;height:44px;padding:0;font-size:18px;border-radius:50%}
   #ctl #bs{color:var(--yl);border-color:var(--yl)}
   .hint{font-size:8px;color:#8a8ab8;text-align:center}
   .hc{--bg:#000;--mg:#ff8af0}
@@ -244,7 +246,7 @@
     </div>
     <div id="instrow" style="display:none"><button id="inst">Install app</button><div id="insthint"></div></div>
     <p>Grab falling power-ups. Every 3rd level, a BOSS asks you to fill in a sentence!</p>
-    <p>← → move &nbsp; SPACE fire &nbsp; P pause</p>
+    <p id="kbhint">← → move &nbsp; SPACE fire &nbsp; P pause</p>
     <p id="hi"></p>
     <p id="cpy">© 2026 CJ OWENS · ALL RIGHTS RESERVED</p>
     <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span> · <a id="langlink" href="#">Language</a> · <a id="credit" href="#">Credits</a> · <a id="howto" href="#">How to play</a> · <a id="manual" href="manual.html" target="_blank" rel="noopener">Player manual</a></p>
@@ -369,13 +371,15 @@
   <button id="bf">FIRE</button>
   <button id="bh" style="display:none">HEAR</button>
   <button id="bs" style="display:none">SLOW</button>
-  <button id="be" style="display:none">END</button>
+  <button id="bp" style="display:none" aria-label="Pause or resume">PAUSE</button>
+  <button id="be" style="display:none" aria-label="End this game and go to results">END</button>
   <button id="br">▶</button>
   <span id="ctl-v"><button id="ctl-tm" title="Smaller text (-)" aria-label="Smaller text">A−</button><button id="ctl-tp" title="Bigger text (+)" aria-label="Bigger text">A+</button><button id="ctl-lz" title="Magnifier lens (L)" aria-label="Magnifier lens">🔍</button><button id="ctl-th" title="Fill the window (T)" aria-label="Fill the window">⤢</button></span>
 </div>
 <div class="hint">Tip: mouse or touch the screen to steer, click to fire.</div>
 
 <div id="land" role="dialog" aria-modal="true" aria-label="Welcome to Español Invaders">
+  <button id="l-x" aria-label="Close and go to the menu">✕</button>
   <div class="lw">
     <div><h1>ESPAÑOL<br>INVADERS</h1><p class="sub">Shoot the alien carrying the right translation. Learn Spanish by playing.</p></div>
     <div class="lg">
@@ -418,6 +422,7 @@
 let DEMO=false;
 (function(){
 'use strict';
+const TOUCH=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
 const W=640,H=480,FONT='"Press Start 2P", "Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR", "Yu Gothic", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, monospace';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
@@ -1074,7 +1079,7 @@ function newGame(catKey,si){
   const ls=(catKey==='listen'||catKey==='phrases'||catKey==='convo')?'':'none';
   $('#bh').style.display=ls;$('#bs').style.display=ls;
   $('body').classList.add('playing');
-  $('#be').style.display=G.practice?'':'none';
+  $('#be').style.display=G.practice?'':'none';$('#bp').style.display='';
   startWave();
 }
 
@@ -1106,7 +1111,9 @@ function makeAliens(items,y0){
   return items.map((it,i)=>{
     const base=P.ts?12:10,mw=slot-(P.ts?14:22);
     let fs=fitFont(it.label,mw,base,6),lines=null;
-    if(it.label.includes(' ')&&fs<base){
+    const rm=(PK&&PK.rom)?it.label.match(/^(.*\S) (\(.*\))$/):null;
+    if(rm){const l1=rm[1],l2=rm[2];ctx.font=SC(base)+'px '+FONT;const lg=ctx.measureText(l1).width>=ctx.measureText(l2).width?l1:l2;fs=fitFont(lg,mw+10,base,8);lines=[l1,l2]}
+    else if(it.label.includes(' ')&&fs<base){
       const sp=[];for(let k=0;k<it.label.length;k++)if(it.label[k]===' ')sp.push(k);
       const mid=it.label.length/2,k=sp.sort((x,y)=>Math.abs(x-mid)-Math.abs(y-mid))[0];
       const l1=it.label.slice(0,k),l2=it.label.slice(k+1),lg=l1.length>=l2.length?l1:l2,f2=fitFont(lg,mw,base,6);
@@ -1115,8 +1122,9 @@ function makeAliens(items,y0){
     ctx.font=SC(fs)+'px '+FONT;
     const lw=lines?Math.max(ctx.measureText(lines[0]).width,ctx.measureText(lines[1]).width):ctx.measureText(it.label).width;
     const bh=P.ts||lines?(lines?Math.round(SC(fs)*2+10):Math.max(16,Math.round(SC(fs)+9))):16;
-    return{label:it.label,fs,lw,lines,bh,correct:it.correct,bx:slot*(i+.5),x:slot*(i+.5),y:y0+(i%2)*30,
-      amp:Math.min(14,Math.max(0,(slot-lw-16)/2)),ph:rnd(0,6.28),color:ALIEN_COLORS[i%5],alive:true,reveal:false};
+    const bwi=Math.max(lw+10,24),cx=Math.max(bwi/2+6,Math.min(W-bwi/2-6,slot*(i+.5)));
+    return{label:it.label,fs,lw,lines,bh,correct:it.correct,bx:cx,x:cx,y:y0+(i%2)*30,
+      amp:Math.max(0,Math.min(14,Math.max(0,(slot-lw-16)/2),cx-bwi/2-4,W-4-cx-bwi/2)),ph:rnd(0,6.28),color:ALIEN_COLORS[i%5],alive:true,reveal:false};
   });
 }
 
@@ -1665,7 +1673,7 @@ async function copyText(){
   try{await navigator.clipboard.writeText(sheetText());msg.textContent='Copied! Paste it into any note or document.'}
   catch(e){msg.textContent='Copy was blocked here. Use Save instead.'}
 }
-function endSession(){if(G&&G.state==='play'&&G.practice){G.aliens=[];G.paused=false;gameOver()}}
+function endSession(){if(G&&G.state==='play'){G.aliens=[];G.paused=false;gameOver()}}
 function gameOver(){
   G.state='over';((G.dailyDone||G.storyClear)?sfx.win:sfx.over)();
   const h=$('#over h2');
@@ -1738,7 +1746,7 @@ function draw(dt){
   if(G.two)text('PLAYER '+(G.two.cur+1),W-12,36,8,G.two.cur?'#ff9a3c':'#35f3ff','right');
   if(G.combo>1)text('COMBO x'+Math.min(G.combo,5),12,G.two?46:40,8,'#ff3fd0');
   if(G.boss){if(P.calm||Math.floor(G.t*3)%2===0)text(BOSSES[(G.boss.kind)||'fill'].name,12,56,8,BOSSES[(G.boss.kind)||'fill'].col)}
-  else text(G.rev?'LEFT '+G.rev.q.length+'/'+G.rev.total:G.story?'WAVE '+G.story.n+'/'+SSCHED.length:'NEXT LV '+G.levelCorrect+'/5',12,56,7,DIM());
+  else{const lt=G.rev?'LEFT '+G.rev.q.length+'/'+G.rev.total:G.story?'WAVE '+G.story.n+'/'+SSCHED.length:'NEXT LV '+G.levelCorrect+'/5';text(lt,12,56,fitFont(lt,84,7,5),DIM())}
 
   // prompt box
   const w=G.wave,boss=w.type==='boss',big=boss||w.type==='build';
@@ -1756,7 +1764,7 @@ function draw(dt){
     }else if(boss){
       const bk=(G.boss&&G.boss.kind)||'fill',bi=G.cat==='story'?BOSSES.fill:BOSSES[bk];
       text(bi.head,W/2,38,7,'#ff3fd0','center');
-      if(w.bossListen){spr(SPEAKER,W/2-66,50,2,'#ffe84a');text('LISTEN!',W/2-40,59,13,'#fff','left');text('R replay · S slow',W/2+170,70,6,DIM(),'right')}
+      if(w.bossListen){spr(SPEAKER,W/2-66,50,2,'#ffe84a');text('LISTEN!',W/2-40,59,13,'#fff','left');if(!TOUCH)text('R replay · S slow',W/2+170,70,6,DIM(),'right')}
       else{text(w.prompt,W/2,56,fitFont(w.prompt,bw0-20,14,7),'#fff','center');
         text(w.sub,W/2,72,fitFont(w.sub,bw0-20,7,5),DIM(),'center')}
     }else{
@@ -1764,7 +1772,7 @@ function draw(dt){
       if(w.listen){
         spr(SPEAKER,W/2-66,53,2,'#ffe84a');
         text('LISTEN!',W/2-40,62,13,'#fff','left');
-        text('R replay · S slow',W/2+150,68,6,DIM(),'right');
+        if(!TOUCH)text('R replay · S slow',W/2+150,68,6,DIM(),'right');
       }else text(w.prompt,W/2,62,fitFont(w.prompt,320,16,8),'#fff','center');
     }
   }else{
@@ -1852,7 +1860,7 @@ function draw(dt){
   if(G.paused){
     ctx.fillStyle='rgba(0,0,20,.7)';ctx.fillRect(0,0,W,H);
     text('PAUSED',W/2,H/2-10,26,'#ffe84a','center');
-    text('press P to resume',W/2,H/2+28,9,'#cfe','center');
+    text(TOUCH?'tap the screen or RESUME':'press P to resume',W/2,H/2+28,9,'#cfe','center');
   }
   if(P.lens&&G.state==='play'){
     const R_=78,Z=2.3,lx=Math.max(R_,Math.min(W-R_,lensP?lensP.x:G.ship.x)),ly=Math.max(R_,Math.min(H-R_,lensP?lensP.y:130)),sw=R_*2/Z;
@@ -1889,7 +1897,7 @@ function refreshMenu(){
   $('#hi').textContent='HIGH SCORE '+P.best+' · WORDS LEARNED '+n+'/'+ALL.length+' · DAILY STREAK '+streak;
   catBtns.forEach(o=>{
     if(o.key==='conj'){o.sub.textContent=CONJ_ALL.filter(c=>(P.tense==='all'||c.tense===P.tense)&&(c.i<5||SIX||(!PK&&P.region==='esp'))).length+' drills';return}
-    if(o.key==='weak'){o.sub.textContent=weakList().length+' weak words';return}
+    if(o.key==='weak'){o.sub.textContent=weakList().length+(weakList().length===1?' weak word':' weak words');return}
     if(o.key==='phrases'){o.sub.textContent=canSpeak?PHRASES.length+' phrases':'no voice found';return}
     if(o.key==='listen'){o.sub.textContent=canSpeak?'hear & shoot':'no voice found';return}
     if(o.key==='build'){o.sub.textContent=BUILD.length+' phrases';return}
@@ -1921,7 +1929,7 @@ function closeLand(){
   DEMO=false;
   try{const o=JSON.parse(window.__psnap);Object.keys(P).forEach(k=>delete P[k]);Object.assign(P,o)}catch(e){}
   keys.left=keys.right=keys.fire=false;ptrX=null;
-  hide('#land');P.seenLand=true;save();openMenu();
+  hide('#land');P.seenLand=true;try{localStorage.setItem('esinv_land','1')}catch(e){}save();openMenu();
 }
 function demoFrame(dt){
   if(!G||G.state!=='play'||G.level>=2||G.boss||G.bossNext){demoReset();return}
@@ -1941,7 +1949,7 @@ function demoFrame(dt){
   if(dctx)dctx.drawImage(cv,0,0,640,480);
 }
 $('#l-play').addEventListener('click',()=>{closeLand();audio();newGame('mix')});
-$('#l-skip').addEventListener('click',closeLand);
+$('#l-skip').addEventListener('click',closeLand);$('#l-x').addEventListener('click',closeLand);
 $('#howto').addEventListener('click',e=>{e.preventDefault();openLand()});
 function openMenu(){G=null;hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');hide('#langsel');show('#menu');$('#stage').classList.add('menuMode');$('#bh').style.display='none';$('#be').style.display='none';$('#bs').style.display='none';$('body').classList.remove('playing');hide('#progress');refreshMenu()}
 
@@ -2071,6 +2079,8 @@ $('#rg-esp').addEventListener('click',()=>setRegion('esp'));
 function setPractice(v){P.practice=v;save();sumLine();const t=$('#tp');t.classList.toggle('on',v);t.textContent='Practice: '+(v?'on':'off')}
 $('#tp').addEventListener('click',()=>setPractice(!P.practice));
 $('#be').addEventListener('click',endSession);
+$('#bp').addEventListener('click',()=>{if(G&&G.state==='play')G.paused=!G.paused});
+setInterval(()=>{const on=!!(G&&G.state==='play'&&!DEMO);$('#bp').style.display=on?'':'none';$('#bp').textContent=G&&G.paused?'RESUME':'PAUSE';$('#be').style.display=on&&(G.practice||G.paused)?'':'none'},200);
 function streakNow(){const d=P.daily,y=new Date();y.setDate(y.getDate()-1);return(d.last===dateStr(new Date())||d.last===dateStr(y))?(d.streak||0):0}
 function mk(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function renderProgress(){
@@ -2266,7 +2276,7 @@ function canvasX(e){const r=cv.getBoundingClientRect();return(e.clientX-r.left)/
 cv.addEventListener('pointerdown',e=>{
   if(!G||G.state!=='play')return;
   if(G.paused){G.paused=false;return}
-  ptrX=canvasX(e);keys.fire=true;
+  ptrX=canvasX(e);keys.fire=true;fire();
   try{cv.setPointerCapture(e.pointerId)}catch(_){}
 });
 cv.addEventListener('pointermove',e=>{
@@ -2278,7 +2288,7 @@ cv.addEventListener('pointermove',e=>{
 
 function hold(id,k){
   const b=$(id);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='left'||k==='right')ptrX=null;audio()});
+  b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;if(k==='left'||k==='right')ptrX=null;audio();if(k==='fire')fire()});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{keys[k]=false}));
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
@@ -2287,7 +2297,7 @@ $('#bs').addEventListener('click',()=>replay(true));
 hold('#bl','left');hold('#br','right');hold('#bf','fire');
 
 applyLang();
-setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);if(NEEDSEL)setTimeout(openLangSel,30);else if(!P.seenLand&&!(P.sessions>0))setTimeout(openLand,60);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
+setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);if(NEEDSEL)setTimeout(openLangSel,30);else if(!P.seenLand&&!(P.sessions>0)&&!(function(){try{return localStorage.getItem('esinv_land')==='1'}catch(e){return false}})())setTimeout(openLand,60);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
 refreshMenu();
 requestAnimationFrame(loop);
 
@@ -2308,7 +2318,7 @@ function applyLang(){
   }catch(e){}
 }
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.11.1';
+const APP_VERSION='1.11.2';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
