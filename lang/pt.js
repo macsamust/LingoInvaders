@@ -9,7 +9,7 @@ P.meta={code:'pt',name:'Portuguese',native:'Português',t1:'PORTUGUÊS',t2:'INVA
 P.bossNames={fill:'O CAPITÃO',trans:'A TRADUTORA',listen:'O ESPIÃO',verb:'O CAMALEÃO'};
 P.regions={names:['Brazil','Portugal'],loc2:'pt-PT',alt:{PRON:{1:'tu'},SPK:{1:'tu'},CMDLBL:{1:'tu'}}};
 /* Portugal wording: shown instead of the Brazilian word when Portugal is selected */
-P.ESP={'o ônibus':'o autocarro','o trem':'o comboio','o café da manhã':'o pequeno-almoço','o suco':'o sumo','o celular':'o telemóvel','o banheiro':'a casa de banho','a geladeira':'o frigorífico','o cachorro':'o cão','o tênis':'o ténis','a sacola':'o saco','o suéter':'a camisola','o maiô':'o fato de banho','o ponto de ônibus':'a paragem de autocarro','o aluguel':'o aluguer','a passagem':'o bilhete','o garçom':'o empregado','o cardápio':'a ementa','a xícara':'a chávena','a rodovia':'a autoestrada','o pedágio':'a portagem','a carteira de motorista':'a carta de condução','o estacionamento':'o parque de estacionamento','a tela':'o ecrã','a senha':'a palavra-passe','a ligação':'a chamada','a lição de casa':'o trabalho de casa','o provador':'o gabinete de provas','o caixa':'a caixa','o e-mail':'o email'};
+P.ESP={'o ônibus':'o autocarro','o trem':'o comboio','o café da manhã':'o pequeno-almoço','o suco':'o sumo','o celular':'o telemóvel','o banheiro':'a casa de banho','a geladeira':'o frigorífico','o cachorro':'o cão','o tênis':'os ténis','a calça':'as calças','a sacola':'o saco','o suéter':'a camisola','o maiô':'o fato de banho','o ponto de ônibus':'a paragem de autocarro','o aluguel':'o aluguer','a passagem':'o bilhete','o garçom':'o empregado de mesa','o cardápio':'a ementa','a xícara':'a chávena','a rodovia':'a autoestrada','o pedágio':'a portagem','a carteira de motorista':'a carta de condução','o estacionamento':'o parque de estacionamento','a tela':'o ecrã','a senha':'a palavra-passe','a ligação':'a chamada','a lição de casa':'o trabalho de casa','o caixa':'a caixa','o e-mail':'o email'};
 
 P.RAW=[
  {key:'basics',name:'Basics',w:[['oi','hello'],['tchau','goodbye'],['obrigado','thank you'],['por favor','please'],['sim','yes'],['não','no'],['bom dia','good morning'],['boa noite','good night'],['de nada',"you're welcome"],['desculpe','excuse me / sorry'],['boa tarde','good afternoon'],['tudo bem?','how are you?']]},
@@ -22,7 +22,7 @@ P.RAW=[
  {key:'travel',name:'Travel',w:[['o aeroporto','airport'],['o avião','plane'],['o trem','train'],['o ônibus','bus'],['a passagem','ticket'],['o passaporte','passport'],['a mala','suitcase'],['o hotel','hotel'],['a estação','station'],['a rua','street'],['a cidade','city'],['o mapa','map']]},
  {key:'body',name:'Body',w:[['a cabeça','head'],['a mão','hand'],['o pé','foot'],['o braço','arm'],['a perna','leg'],['o olho','eye'],['o nariz','nose'],['a boca','mouth'],['a orelha','ear'],['o coração','heart'],['o rosto','face'],['o dedo','finger']]},
  {key:'weather',name:'Weather',w:[['o sol','sun'],['a chuva','rain'],['a neve','snow'],['o vento','wind'],['a nuvem','cloud'],['o calor','heat'],['o frio','cold'],['a tempestade','storm'],['o céu','sky'],['a lua','moon'],['a estrela','star'],['a temperatura','temperature']]},
- {key:'clothes',name:'Clothes',w:[['a camisa','shirt'],['as calças','pants'],['o vestido','dress'],['o sapato','shoe'],['o chapéu','hat'],['a jaqueta','jacket'],['a saia','skirt'],['o casaco','coat'],['as meias','socks'],['a camiseta','t-shirt'],['o cachecol','scarf'],['as luvas','gloves']]},
+ {key:'clothes',name:'Clothes',w:[['a camisa','shirt'],['a calça','pants'],['o vestido','dress'],['o sapato','shoe'],['o chapéu','hat'],['a jaqueta','jacket'],['a saia','skirt'],['o casaco','coat'],['as meias','socks'],['a camiseta','t-shirt'],['o cachecol','scarf'],['as luvas','gloves']]},
  {key:'time',name:'Time',w:[['a hora','hour'],['o minuto','minute'],['o dia','day'],['a semana','week'],['o mês','month'],['o ano','year'],['hoje','today'],['amanhã','tomorrow'],['ontem','yesterday'],['a manhã','morning'],['a tarde','afternoon'],['a noite','night']]},
  {key:'home',name:'Home',w:[['a casa','house'],['a porta','door'],['a janela','window'],['a cozinha','kitchen'],['o banheiro','bathroom'],['o quarto','bedroom'],['a mesa','table'],['a cadeira','chair'],['a cama','bed'],['o sofá','sofa'],['o jardim','garden'],['o telhado','roof']]},
  {key:'work',name:'Work',w:[['o trabalho','job / work'],['o escritório','office'],['o chefe','boss'],['o colega','colleague'],['o computador','computer'],['a reunião','meeting'],['o salário','salary'],['a empresa','company'],['o e-mail','email'],['o cliente','client'],['o médico','doctor'],['o professor','teacher']]},
@@ -31,7 +31,7 @@ P.RAW=[
 ];
 P.INT={
  basics:[['bem-vindo','welcome'],['igualmente','likewise'],['saúde','cheers'],['claro','of course'],['talvez','maybe'],['tomara','hopefully'],['combinado','agreed'],['aqui está','here is'],['prazer','pleased to meet you'],['até logo','see you soon'],['boa viagem','have a good trip'],['parabéns','congratulations']],
- food:[['a verdura','vegetable'],['a fruta','fruit'],['o suco','juice'],['a carne','meat'],['o açúcar','sugar'],['o sal','salt'],['a sobremesa','dessert'],['o café da manhã','breakfast'],['o almoço','lunch'],['o jantar','dinner'],['a manteiga','butter'],['a cerveja','beer']],
+ food:[['o legume','vegetable'],['a fruta','fruit'],['o suco','juice'],['a carne','meat'],['o açúcar','sugar'],['o sal','salt'],['a sobremesa','dessert'],['o café da manhã','breakfast'],['o almoço','lunch'],['o jantar','dinner'],['a manteiga','butter'],['a cerveja','beer']],
  animals:[['a tartaruga','turtle'],['a borboleta','butterfly'],['a cobra','snake'],['o macaco','monkey'],['o elefante','elephant'],['o tigre','tiger'],['o sapo','frog'],['o lobo','wolf'],['a raposa','fox'],['o golfinho','dolphin'],['a abelha','bee'],['a aranha','spider']],
  colors:[['dourado','gold'],['prateado','silver'],['escuro','dark'],['pálido','pale'],['turquesa','turquoise'],['bege','beige'],['bordô','burgundy'],['colorido','colorful'],['transparente','transparent'],['a cor','color'],['o tom','shade'],['listrado','striped']],
  numbers:[['onze','eleven'],['doze','twelve'],['quinze','fifteen'],['vinte','twenty'],['trinta','thirty'],['quarenta','forty'],['cinquenta','fifty'],['sessenta','sixty'],['setenta','seventy'],['oitenta','eighty'],['noventa','ninety'],['mil','one thousand']],
@@ -42,8 +42,8 @@ P.INT={
  weather:[['a neblina','fog'],['a trovoada','thunderstorm'],['o relâmpago','lightning'],['o trovão','thunder'],['o guarda-chuva','umbrella'],['o arco-íris','rainbow'],['o gelo','ice'],['a umidade','humidity'],['o granizo','hail'],['a primavera','spring'],['o verão','summer'],['o outono','autumn']],
  clothes:[['o cinto','belt'],['a gravata','tie'],['os óculos','glasses'],['a bolsa','bag'],['a carteira','wallet'],['o pijama','pajamas'],['as botas','boots'],['o maiô','swimsuit'],['o relógio','watch'],['o suéter','sweater'],['o tênis','sneakers'],['a capa de chuva','raincoat']],
  time:[['a segunda-feira','Monday'],['a terça-feira','Tuesday'],['a quarta-feira','Wednesday'],['a quinta-feira','Thursday'],['a sexta-feira','Friday'],['o sábado','Saturday'],['o domingo','Sunday'],['agora','now'],['cedo','early'],['tarde','late'],['sempre','always'],['depois','afterwards']],
- home:[['a sala','living room'],['a garagem','garage'],['a escada','stairs'],['a parede','wall'],['o chão','floor'],['o teto','ceiling'],['a lâmpada','lamp'],['o espelho','mirror'],['a chave','key'],['a geladeira','refrigerator'],['o forno','oven'],['a máquina de lavar','washing machine']],
- work:[['a entrevista','job interview'],['o currículo','résumé'],['o horário','schedule'],['o contrato','contract'],['as férias','vacation (time off)'],['a contratação','hiring'],['a demissão','firing'],['a escrivaninha','desk'],['a impressora','printer'],['o projeto','project'],['o prazo','deadline'],['o operário','worker']],
+ home:[['a sala','living room'],['a garagem','garage'],['a escada','stairs'],['a parede','wall'],['o chão','floor'],['o teto','ceiling'],['o abajur','lamp'],['o espelho','mirror'],['a chave','key'],['a geladeira','refrigerator'],['o forno','oven'],['a máquina de lavar','washing machine']],
+ work:[['a entrevista','job interview'],['o currículo','résumé'],['o horário','schedule'],['o contrato','contract'],['as férias','vacation (time off)'],['a contratação','hiring'],['a demissão','firing'],['a escrivaninha','desk'],['a impressora','printer'],['o projeto','project'],['o prazo','deadline'],['o trabalhador','worker']],
  health:[['a receita médica','prescription'],['a alergia','allergy'],['o ferimento','wound'],['o enfermeiro','nurse'],['o sangue','blood'],['a consulta','medical visit'],['o agendamento','appointment'],['o comprimido','pill'],['o curativo','bandage'],['a vacina','vaccine'],['o sintoma','symptom'],['a dieta','diet']],
  emotions:[['contente','glad'],['decepcionado','disappointed'],['envergonhado','embarrassed'],['preocupado','worried'],['animado','excited'],['sozinho','lonely / alone'],['esperançoso','hopeful'],['estressado','stressed'],['aliviado','relieved'],['confuso','confused'],['curioso','curious'],['grato','grateful']]
 };
@@ -52,7 +52,7 @@ P.ADV={
  food:[['o tempero','seasoning'],['a receita','recipe'],['o sabor','flavor'],['o ingrediente','ingredient'],['a porção','portion'],['a entrada','appetizer']],
  animals:[['o esquilo','squirrel'],['o morcego','bat'],['a baleia','whale'],['a águia','eagle'],['o cervo','deer'],['o camelo','camel']],
  colors:[['escarlate','scarlet'],['ocre','ochre'],['lilás','lilac'],['marfim','ivory'],['esmeralda','emerald'],['liso','solid color']],
- numbers:[['primeiro','first'],['segundo','second'],['terceiro','third'],['a metade','half'],['o dobro','double'],['a centena','about a hundred']],
+ numbers:[['primeiro','first'],['segundo','second'],['terceiro','third'],['a metade','half'],['o dobro','double'],['cerca de cem','about a hundred']],
  verbs:[['alcançar','to reach'],['lembrar','to remember'],['esquecer','to forget'],['escolher','to choose'],['oferecer','to offer'],['manter','to keep / maintain']],
  family:[['o sogro','father-in-law'],['a sogra','mother-in-law'],['o padrasto','stepfather'],['a madrasta','stepmother'],['o bisneto','great-grandchild'],['o parentesco','kinship']],
  travel:[['o roteiro','itinerary'],['a balsa','ferry'],['a escala','layover'],['o reembolso','refund'],['a fronteira','border'],['o cruzeiro','cruise']],
@@ -60,7 +60,7 @@ P.ADV={
  weather:[['o inverno','winter'],['a seca','drought'],['a enchente','flood'],['o clima','climate'],['a geada','frost'],['a previsão','forecast']],
  clothes:[['o tamanho','size'],['o terno','suit'],['o tecido','fabric'],['o botão','button'],['o zíper','zipper'],['o bolso','pocket']],
  time:[['nunca','never'],['frequentemente','often'],['às vezes','sometimes'],['o século','century'],['daqui a pouco','shortly'],['o fim de semana','weekend']],
- home:[['o aluguel','rent'],['o vizinho','neighbor'],['o condomínio','apartment building'],['a mobília','furniture'],['o aquecimento','heating'],['a mudança','move (house)']],
+ home:[['o aluguel','rent'],['o vizinho','neighbor'],['o prédio','apartment building'],['a mobília','furniture'],['o aquecimento','heating'],['a mudança','move (house)']],
  work:[['a promoção','promotion'],['a tarefa','assignment'],['o faturamento','revenue'],['a negociação','negotiation'],['o funcionário','employee'],['o objetivo','goal']],
  health:[['o diagnóstico','diagnosis'],['a recuperação','recovery'],['o pronto-socorro','emergency room'],['a cirurgia','surgery'],['o tratamento','treatment'],['a dosagem','dosage']],
  emotions:[['a melancolia','melancholy'],['o desânimo','dismay'],['o entusiasmo','enthusiasm'],['a saudade','longing / nostalgia'],['a vergonha','shame'],['a ansiedade','anxiety']]
@@ -146,7 +146,7 @@ P.STORY=[
   build:[{t:['Queria','um','quarto','duplo'],en:'I would like a double room.'},{t:['A','que','horas','é','o','café','da','manhã?'],en:'What time is breakfast?'}],
   boss:{s:'Nós ___ uma reserva para duas noites.',a:'temos',d:['têm','tem','ter'],en:'We have a reservation for two nights.'}},
  {name:'Restaurant',goal:'Order a meal and pay.',
-  intro:[['Waiter','Boa noite. O que vão querer?','Good evening. What will you have?'],['You','Queria o macarrão e uma água, por favor.','I would like the pasta and a water, please.'],['Waiter','Já trago o cardápio.','I will bring the menu right away.']],
+  intro:[['Waiter','Boa noite. O que vão querer?','Good evening. What will you have?'],['You','Queria o macarrão e uma água, por favor.','I would like the pasta and a water, please.'],['Waiter','Já trago o seu pedido.','I will bring your order right away.']],
   words:[['o cardápio','menu'],['a mesa','table'],['o garçom','waiter'],['a conta','bill'],['o garfo','fork'],['a faca','knife'],['o copo','glass'],['o prato','plate'],['o vinho','wine'],['a sobremesa','dessert']],
   phr:[['Uma mesa para dois','A table for two'],['O cardápio, por favor','The menu, please'],['Queria o macarrão','I would like the pasta'],['A conta, por favor','The check, please'],['Estava tudo delicioso','Everything was delicious']],
   build:[{t:['Uma','mesa','para','duas','pessoas'],en:'A table for two people.'},{t:['Queria','uma','taça','de','vinho'],en:'I would like a glass of wine.'}],
@@ -168,7 +168,7 @@ P.STORY=[
   words:[['a farmácia','pharmacy'],['o remédio','medicine'],['a febre','fever'],['a dor','pain'],['a tosse','cough'],['o médico','doctor'],['o hospital','hospital'],['doente','sick'],['o comprimido','pill'],['a garganta','throat']],
   phr:[['Estou com dor de cabeça','I have a headache'],['Estou com febre','I have a fever'],['Não estou me sentindo bem','I am not feeling well'],['Preciso de um médico','I need a doctor'],['Onde fica a farmácia?','Where is the pharmacy?']],
   build:[{t:['Minha','garganta','está','doendo'],en:'My throat hurts.'},{t:['Eu','preciso','de','um','médico'],en:'I need a doctor.'}],
-  boss:{s:'Eu ___ febre desde ontem.',a:'tenho',d:['tem','temos','ter'],en:'I have had a fever since yesterday.'}},
+  boss:{s:'Eu ___ com febre desde ontem.',a:'estou',d:['está','estamos','estar'],en:'I have had a fever since yesterday.'}},
  {name:'Meeting people',goal:'Introduce yourself and make small talk.',
   intro:[['Ana','Oi! Meu nome é Ana. E o seu?','Hi! My name is Ana. And yours?'],['You','Prazer, eu sou o Marcos. Sou de Curitiba.','Nice to meet you, I am Marcos. I am from Curitiba.'],['Ana','Que legal! Eu moro em Salvador.','How nice! I live in Salvador.']],
   words:[['o nome','name'],['o amigo','friend'],['a cidade','city'],['o país','country'],['o trabalho','job'],['a língua','language'],['prazer','nice to meet you'],['juntos','together'],['o mundo','world'],['o tempo livre','free time']],
@@ -202,7 +202,7 @@ P.STORY=[
  {name:'Supermarket',goal:'Buy groceries and ask where things are.',
   intro:[['You','Com licença, onde ficam os ovos?','Excuse me, where are the eggs?'],['Clerk','No segundo corredor, perto do leite.','In the second aisle, next to the milk.'],['You','Obrigado. Vou levar também um pão.','Thanks. I will also take some bread.']],
   words:[['o carrinho','cart'],['o corredor','aisle'],['os ovos','eggs'],['o pão','bread'],['o leite','milk'],['a fruta','fruit'],['o caixa','checkout'],['a sacola','bag'],['o recibo','receipt'],['o queijo','cheese']],
-  phr:[['Onde ficam os ovos?','Where are the eggs?'],['Vou levar também um pão','I will also take some bread'],['Quanto custa o quilo?','How much is a kilo?'],['No caixa, por favor','To the checkout, please'],['Preciso de uma sacola','I need a bag']],
+  phr:[['Onde ficam os ovos?','Where are the eggs?'],['Vou levar também um pão','I will also take some bread'],['Quanto custa o quilo?','How much is a kilo?'],['No caixa, por favor','At the checkout, please'],['Preciso de uma sacola','I need a bag']],
   build:[{t:['Onde','posso','encontrar','o','leite?'],en:'Where can I find the milk?'},{t:['Eu','compro','frutas','e','verduras'],en:'I buy fruit and vegetables.'}],
   boss:{s:'Nós ___ o pão e o leite.',a:'compramos',d:['compro','compram','comprar'],en:'We buy the bread and the milk.'}},
  {name:'Phone and tech',goal:'Fix a phone problem and ask for the Wi-Fi.',
@@ -241,7 +241,7 @@ P.CONVO=[
  ['yesno','Você fala inglês?','Do you speak English?','Sim, um pouco','Yes, a little'],
  ['time','Que horas são?','What time is it?','São três horas','It is three o\'clock'],
  ['price','Quanto custa?','How much is it?','Custa dez reais','It costs ten reais'],
- ['bath','Com licença, onde fica o banheiro?','Excuse me, where is the bathroom?','Fica no fim, à direita','It is at the end, on the right'],
+ ['bath','Com licença, onde fica o banheiro?','Excuse me, where is the bathroom?','Fica lá no fundo, à direita','It is at the back, on the right'],
  ['food','O que você quer comer?','What do you want to eat?','Queria uma pizza','I would like a pizza'],
  ['thanks','Muito obrigado!','Thank you so much!','De nada, imagina','You are welcome, no problem'],
  ['station','Onde fica a estação?','Where is the station?','Siga em frente','Go straight'],
@@ -284,7 +284,7 @@ P.PHRASES=[
  {es:'Perdi a minha chave',en:'I lost my key'},{es:'Preciso de ajuda',en:'I need help'},
  {es:'Chame um médico',en:'Call a doctor'},{es:'Você fala inglês?',en:'Do you speak English?'},
  {es:'Sou americano',en:'I am American'},{es:'Muito prazer em conhecê-lo',en:'Nice to meet you (formal)'},
- {es:'Muito gentil',en:'Very kind of you'},{es:'Sem problema',en:'No problem'},
+ {es:'Muito gentil da sua parte',en:'Very kind of you'},{es:'Sem problema',en:'No problem'},
  {es:'Boa viagem',en:'Have a good trip'},{es:'Quanto tempo!',en:'Long time no see!'}
 ];
 
@@ -315,7 +315,7 @@ P.SENTS=[
  {s:'Quando eu era criança, ___ em Recife.',a:'morava',d:['moro','morarei','morar'],en:'When I was a child, I lived in Recife.'},
  {s:'Quando criança, eu ___ sempre sorvete.',a:'comia',d:['como','comerei','comer'],en:'As a child I always ate ice cream.'},
  {s:'No ano que vem eu ___ à Itália.',a:'irei',d:['ia','vamos','ir'],en:'Next year I will go to Italy.'},
- {s:'Se eu tivesse tempo, ___ mais.',a:'leria',d:['leio','lia','ler'],en:'If I had time, I would read more.'},
+ {s:'Se eu tivesse tempo, ___ mais.',a:'leria',d:['leio','li','ler'],en:'If I had time, I would read more.'},
  {s:'Acho que ele ___ razão.',a:'tem',d:['tenho','temos','ter'],en:'I think he is right.'},
  {s:'É importante que você ___ português.',a:'fale',d:['falo','fala','falar'],en:'It is important that you speak Portuguese.'},
  {s:'___ casa é grande.',a:'A',d:['O','Os','Um'],en:'The house is big.'},

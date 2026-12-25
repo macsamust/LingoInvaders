@@ -11,7 +11,7 @@ P.elide=true;
 P.bossNames={fill:"LE CAPITAINE",trans:"LA TRADUCTRICE",listen:"L'ESPION",verb:"LE CAMÉLÉON"};
 P.regions={names:["France","Canada"],loc2:"fr-CA"};
 /* Canadian wording: shown instead of the French word when Canada is selected */
-P.ESP={"le petit-déjeuner":"le déjeuner","le déjeuner":"le dîner","le dîner":"le souper","le week-end":"la fin de semaine","les baskets":"les espadrilles","le pull":"le chandail","le maillot de bain":"le costume de bain","l'e-mail":"le courriel","le bus":"l'autobus","le canapé":"le divan","le comprimé":"la pilule","le pansement":"le bandage","le parking":"le stationnement","le portable":"le cellulaire","la voiture":"l'auto","le pare-chocs":"le pare-chocs"};
+P.ESP={"le petit-déjeuner":"le déjeuner","le déjeuner":"le dîner","le dîner":"le souper","le week-end":"la fin de semaine","les baskets":"les espadrilles","le pull":"le chandail","le maillot de bain":"le costume de bain","l'e-mail":"le courriel","le bus":"l'autobus","le canapé":"le divan","le pansement":"le diachylon","le parking":"le stationnement","le portable":"le cellulaire","la voiture":"l'auto"};
 
 P.RAW=[
  {key:"basics",name:"Basics",w:[["salut","hello"],["au revoir","goodbye"],["merci","thank you"],["s'il vous plaît","please"],["oui","yes"],["non","no"],["bonjour","good morning / hello"],["bonne nuit","good night"],["de rien","you're welcome"],["excusez-moi","excuse me"],["bonsoir","good evening"],["ça va ?","how are you?"]]},
@@ -29,7 +29,7 @@ P.RAW=[
  {key:"home",name:"Home",w:[["la maison","house"],["la porte","door"],["la fenêtre","window"],["la cuisine","kitchen"],["la salle de bain","bathroom"],["la chambre","bedroom"],["la table","table"],["la chaise","chair"],["le lit","bed"],["le canapé","sofa"],["le jardin","garden"],["le toit","roof"]]},
  {key:"work",name:"Work",w:[["le travail","job / work"],["le bureau","office"],["le patron","boss"],["le collègue","colleague"],["l'ordinateur","computer"],["la réunion","meeting"],["le salaire","salary"],["l'entreprise","company"],["l'e-mail","email"],["le client","client"],["le médecin","doctor"],["le professeur","teacher"]]},
  {key:"health",name:"Health",w:[["la santé","health"],["l'hôpital","hospital"],["le médicament","medicine"],["la douleur","pain"],["la fièvre","fever"],["le mal de tête","headache"],["la toux","cough"],["le rhume","cold (illness)"],["la pharmacie","pharmacy"],["l'ambulance","ambulance"],["malade","sick"],["en bonne santé","healthy"]]},
- {key:"emotions",name:"Emotions",w:[["heureux","happy"],["triste","sad"],["en colère","angry"],["fatigué","tired"],["effrayé","scared"],["lassé","bored"],["surpris","surprised"],["nerveux","nervous"],["fier","proud"],["calme","calm"],["jaloux","jealous"],["amoureux","in love"]]}
+ {key:"emotions",name:"Emotions",w:[["heureux","happy"],["triste","sad"],["en colère","angry"],["fatigué","tired"],["effrayé","scared"],["ennuyé","bored"],["surpris","surprised"],["nerveux","nervous"],["fier","proud"],["calme","calm"],["jaloux","jealous"],["amoureux","in love"]]}
 ];
 P.INT={
  basics:[["bienvenue","welcome"],["pareillement","likewise"],["santé","cheers"],["bien sûr","of course"],["peut-être","maybe"],["j'espère","I hope so"],["d'accord","okay / agreed"],["voici","here is"],["enchanté","pleased to meet you"],["à bientôt","see you soon"],["bon voyage","have a good trip"],["félicitations","congratulations"]],
@@ -45,9 +45,9 @@ P.INT={
  clothes:[["la ceinture","belt"],["la cravate","tie"],["les lunettes","glasses"],["le sac","bag"],["le portefeuille","wallet"],["le pyjama","pajamas"],["les bottes","boots"],["le maillot de bain","swimsuit"],["la montre","watch"],["le pull","sweater"],["les baskets","sneakers"],["l'imperméable","raincoat"]],
  time:[["lundi","Monday"],["mardi","Tuesday"],["mercredi","Wednesday"],["jeudi","Thursday"],["vendredi","Friday"],["samedi","Saturday"],["dimanche","Sunday"],["maintenant","now"],["tôt","early"],["tard","late"],["toujours","always"],["la nuit","night"]],
  home:[["le salon","living room"],["le garage","garage"],["l'escalier","stairs"],["le mur","wall"],["le sol","floor"],["le plafond","ceiling"],["la lampe","lamp"],["le miroir","mirror"],["la clé","key"],["le réfrigérateur","refrigerator"],["le four","oven"],["la machine à laver","washing machine"]],
- work:[["l'entretien","job interview"],["le CV","résumé"],["l'horaire","schedule"],["le contrat","contract"],["les congés","vacation (time off)"],["l'embauche","hiring"],["le licenciement","firing"],["le stage","internship"],["l'imprimante","printer"],["le projet","project"],["l'échéance","deadline"],["l'ouvrier","worker"]],
+ work:[["l'entretien","job interview"],["le CV","résumé"],["l'horaire","schedule"],["le contrat","contract"],["les congés","vacation (time off)"],["l'embauche","hiring"],["le licenciement","firing"],["le stage","internship"],["l'imprimante","printer"],["le projet","project"],["l'échéance","deadline"],["le travailleur","worker"]],
  health:[["l'ordonnance","prescription"],["l'allergie","allergy"],["la blessure","wound"],["l'infirmier","nurse"],["le sang","blood"],["la consultation","medical visit"],["le rendez-vous","appointment"],["le comprimé","pill"],["le pansement","bandage"],["le vaccin","vaccine"],["le symptôme","symptom"],["le régime","diet"]],
- emotions:[["content","glad"],["déçu","disappointed"],["gêné","embarrassed"],["inquiet","worried"],["enthousiaste","excited"],["seul","lonely / alone"],["plein d'espoir","hopeful"],["stressé","stressed"],["soulagé","relieved"],["confus","confused"],["curieux","curious"],["reconnaissant","grateful"]]
+ emotions:[["content","glad"],["déçu","disappointed"],["gêné","embarrassed"],["inquiet","worried"],["enthousiaste","excited"],["seul","lonely / alone"],["plein d'espoir","hopeful"],["stressé","stressed"],["soulagé","relieved"],["embrouillé","confused"],["curieux","curious"],["reconnaissant","grateful"]]
 };
 P.ADV={
  basics:[["cependant","however"],["pendant ce temps","meanwhile"],["au lieu de","instead of"],["bien que","although"],["sans aucun doute","without a doubt"],["donc","therefore"]],
@@ -59,13 +59,13 @@ P.ADV={
  family:[["le beau-père","father-in-law / stepfather"],["la belle-mère","mother-in-law / stepmother"],["le filleul","godson"],["la marraine","godmother"],["l'arrière-petit-enfant","great-grandchild"],["la parenté","kinship"]],
  travel:[["l'itinéraire","itinerary"],["le ferry","ferry"],["l'escale","layover"],["le remboursement","refund"],["la frontière","border"],["la croisière","cruise"]],
  body:[["la cheville","ankle"],["le foie","liver"],["le poumon","lung"],["le sourcil","eyebrow"],["la mâchoire","jaw"],["l'articulation","joint"]],
- weather:[["l'hiver","winter"],["la sécheresse","drought"],["l'inondation","flood"],["le climat","climate"],["le gel","frost"],["la prévision","forecast"]],
+ weather:[["l'hiver","winter"],["la sécheresse","drought"],["l'inondation","flood"],["le climat","climate"],["le gel","frost"],["les prévisions","forecast"]],
  clothes:[["la taille","size"],["le costume","suit"],["le tissu","fabric"],["le bouton","button"],["la fermeture éclair","zipper"],["la poche","pocket"]],
  time:[["jamais","never"],["souvent","often"],["parfois","sometimes"],["le siècle","century"],["bientôt","soon"],["le week-end","weekend"]],
  home:[["le loyer","rent"],["le voisin","neighbor"],["l'immeuble","apartment building"],["les meubles","furniture"],["le chauffage","heating"],["le déménagement","move (house)"]],
  work:[["la promotion","promotion"],["la mission","assignment"],["le chiffre d'affaires","revenue"],["la négociation","negotiation"],["l'employé","employee"],["l'objectif","goal"]],
  health:[["le diagnostic","diagnosis"],["la guérison","recovery"],["les urgences","emergency room"],["la chirurgie","surgery"],["le traitement","treatment"],["la posologie","dosage"]],
- emotions:[["la mélancolie","melancholy"],["le découragement","dismay"],["l'enthousiasme","enthusiasm"],["la nostalgie","nostalgia"],["la honte","shame"],["l'anxiété","anxiety"]]
+ emotions:[["la mélancolie","melancholy"],["la consternation","dismay"],["l'enthousiasme","enthusiasm"],["la nostalgie","nostalgia"],["la honte","shame"],["l'anxiété","anxiety"]]
 };
 
 /* ---------- Verbs and tenses (six persons: je, tu, il/elle, nous, ils/elles, vous) ---------- */
@@ -90,7 +90,7 @@ P.TENSES=["pres","past","fut","imp","sub","cond","cmd"];
    ["être","to be",["suis","es","est","sommes","sont","êtes"],"été","ser","ét",["sois","sois","soit","soyons","soient","soyez"],["sois","soyons","soyez"]],
    ["avoir","to have",["ai","as","a","avons","ont","avez"],"eu","aur","av",["aie","aies","ait","ayons","aient","ayez"],["aie","ayons","ayez"]],
    ["aller","to go",["vais","vas","va","allons","vont","allez"],["allé","allés"],"ir","all",["aille","ailles","aille","allions","aillent","alliez"],["va","allons","allez"]],
-   ["vouloir","to want",["veux","veux","veut","voulons","veulent","voulez"],"voulu","voudr","voul",["veuille","veuilles","veuille","voulions","veuillent","vouliez"],["veuille","voulons","veuillez"]],
+   ["vouloir","to want",["veux","veux","veut","voulons","veulent","voulez"],"voulu","voudr","voul",["veuille","veuilles","veuille","voulions","veuillent","vouliez"],["veuille","veuillons","veuillez"]],
    ["dormir","to sleep",["dors","dors","dort","dormons","dorment","dormez"],"dormi","dormir","dorm",["dorme","dormes","dorme","dormions","dorment","dormiez"],["dors","dormons","dormez"]],
    ["faire","to do / make",["fais","fais","fait","faisons","font","faites"],"fait","fer","fais",["fasse","fasses","fasse","fassions","fassent","fassiez"],["fais","faisons","faites"]],
    ["prendre","to take",["prends","prends","prend","prenons","prennent","prenez"],"pris","prendr","pren",["prenne","prennes","prenne","prenions","prennent","preniez"],["prends","prenons","prenez"]]
@@ -132,7 +132,7 @@ P.BUILD=[
 
 P.STORY=[
  {name:"Airport",goal:"Check in and find your gate.",
-  intro:[["Agent","Bonjour. Votre passeport, s'il vous plaît.","Good morning. Your passport, please."],["You","Voici. J'ai une valise.","Here it is. I have one suitcase."],["Agent","C'est la porte numéro cinq.","Your gate is number five."]],
+  intro:[["Agent","Bonjour. Votre passeport, s'il vous plaît.","Good morning. Your passport, please."],["You","Voilà. J'ai une valise.","Here it is. I have one suitcase."],["Agent","C'est la porte numéro cinq.","Your gate is number five."]],
   words:[["le passeport","passport"],["la valise","suitcase"],["le billet","ticket"],["l'avion","plane"],["la porte","gate"],["le vol","flight"],["les bagages","luggage"],["la sortie","exit"],["l'arrivée","arrival"],["l'aéroport","airport"]],
   phr:[["Votre billet, s'il vous plaît","Your ticket, please"],["J'ai une valise","I have one suitcase"],["Mon vol part à huit heures","My flight leaves at eight"],["Où est la porte cinq ?","Where is gate five?"],["J'ai besoin de mon passeport","I need my passport"]],
   build:[{t:["J'ai","besoin","de","mon","passeport"],en:"I need my passport."},{t:["Où","est","la","porte","?"],en:"Where is the gate?"}],
@@ -144,7 +144,7 @@ P.STORY=[
   build:[{t:["Je","voudrais","une","chambre","double"],en:"I would like a double room."},{t:["À","quelle","heure","est","le","petit-déjeuner","?"],en:"What time is breakfast?"}],
   boss:{s:"Nous ___ une réservation pour deux nuits.",a:"avons",d:["avez","ont","avoir"],en:"We have a reservation for two nights."}},
  {name:"Restaurant",goal:"Order a meal and pay.",
-  intro:[["Waiter","Bonsoir. Qu'est-ce que vous désirez ?","Good evening. What would you like?"],["You","Je voudrais les pâtes et de l'eau, s'il vous plaît.","I would like the pasta and some water, please."],["Waiter","Très bien. Je vous apporte le menu.","Very good. I will bring you the menu."]],
+  intro:[["Waiter","Bonsoir. Qu'est-ce que vous désirez ?","Good evening. What would you like?"],["You","Je voudrais les pâtes et de l'eau, s'il vous plaît.","I would like the pasta and some water, please."],["Waiter","Très bien. Je vous apporte ça tout de suite.","Very good. I will bring that right away."]],
   words:[["le menu","menu"],["la table","table"],["le serveur","waiter"],["l'addition","bill"],["la fourchette","fork"],["le couteau","knife"],["le verre","glass"],["l'assiette","plate"],["le vin","wine"],["le dessert","dessert"]],
   phr:[["Une table pour deux","A table for two"],["Le menu, s'il vous plaît","The menu, please"],["Je voudrais les pâtes","I would like the pasta"],["L'addition, s'il vous plaît","The check, please"],["C'était délicieux","It was delicious"]],
   build:[{t:["Une","table","pour","deux","personnes"],en:"A table for two people."},{t:["Je","voudrais","un","verre","de","vin"],en:"I would like a glass of wine."}],
@@ -189,7 +189,7 @@ P.STORY=[
   intro:[["Agent","Bonjour. Vous cherchez un appartement ?","Good morning. Are you looking for an apartment?"],["You","Oui, avec deux chambres. Quel est le loyer ?","Yes, with two bedrooms. What is the rent?"],["Agent","Sept cents euros par mois.","Seven hundred euros a month."]],
   words:[["l'appartement","apartment"],["le loyer","rent"],["la chambre","bedroom"],["la cuisine","kitchen"],["la salle de bain","bathroom"],["le balcon","balcony"],["le voisin","neighbor"],["le contrat","contract"],["le mois","month"],["l'étage","floor"]],
   phr:[["Je cherche un appartement","I am looking for an apartment"],["Quel est le loyer ?","What is the rent?"],["Il y a un balcon ?","Is there a balcony?"],["Je peux le visiter demain ?","Can I visit it tomorrow?"],["C'est au troisième étage","It is on the third floor"]],
-  build:[{t:["Je","cherche","un","appartement","au","centre"],en:"I am looking for an apartment downtown."},{t:["Le","loyer","est","de","sept","cents","euros"],en:"The rent is seven hundred euros."}],
+  build:[{t:["Je","cherche","un","appartement","en","centre-ville"],en:"I am looking for an apartment downtown."},{t:["Le","loyer","est","de","sept","cents","euros"],en:"The rent is seven hundred euros."}],
   boss:{s:"Je ___ un appartement avec deux chambres.",a:"cherche",d:["cherches","cherchent","chercher"],en:"I am looking for an apartment with two bedrooms."}},
  {name:"Café",goal:"Order a coffee and a pastry.",
   intro:[["Barista","Bonjour ! Qu'est-ce que je vous sers ?","Hello! What can I get you?"],["You","Un café crème et un croissant, s'il vous plaît.","A coffee with milk and a croissant, please."],["Barista","Ça fait quatre euros cinquante.","That is four euros fifty."]],
@@ -200,7 +200,7 @@ P.STORY=[
  {name:"Supermarket",goal:"Buy groceries and ask where things are.",
   intro:[["You","Excusez-moi, où sont les œufs ?","Excuse me, where are the eggs?"],["Clerk","Dans le deuxième rayon, près du lait.","In the second aisle, next to the milk."],["You","Merci. Je prends aussi du pain.","Thanks. I will also take some bread."]],
   words:[["le chariot","cart"],["le rayon","aisle"],["les œufs","eggs"],["le pain","bread"],["le lait","milk"],["les fruits","fruit"],["la caisse","checkout"],["le sac","bag"],["le ticket","receipt"],["le fromage","cheese"]],
-  phr:[["Où sont les œufs ?","Where are the eggs?"],["Je prends aussi du pain","I will also take some bread"],["Combien coûte le kilo ?","How much is a kilo?"],["À la caisse, s'il vous plaît","To the checkout, please"],["J'ai besoin d'un sac","I need a bag"]],
+  phr:[["Où sont les œufs ?","Where are the eggs?"],["Je prends aussi du pain","I will also take some bread"],["Combien coûte le kilo ?","How much is a kilo?"],["Où est la caisse, s'il vous plaît ?","Where is the checkout, please?"],["J'ai besoin d'un sac","I need a bag"]],
   build:[{t:["Où","puis-je","trouver","le","lait","?"],en:"Where can I find the milk?"},{t:["J'achète","des","fruits","et","des","légumes"],en:"I buy fruit and vegetables."}],
   boss:{s:"Nous ___ le pain et le lait.",a:"achetons",d:["achetez","achètent","acheter"],en:"We buy the bread and the milk."}},
  {name:"Phone and tech",goal:"Fix a phone problem and ask for the Wi-Fi.",
@@ -219,7 +219,7 @@ P.STORY=[
   intro:[["Host","Bienvenue ! Quel plaisir de te voir !","Welcome! What a pleasure to see you!"],["You","Joyeux anniversaire ! J'ai un cadeau pour toi.","Happy birthday! I have a gift for you."],["Host","Merci beaucoup ! Prends quelque chose à boire.","Thank you so much! Have something to drink."]],
   words:[["la fête","party"],["le cadeau","gift"],["l'anniversaire","birthday"],["le gâteau","cake"],["la musique","music"],["danser","to dance"],["les amis","friends"],["la boisson","drink"],["le toast","toast"],["l'invité","guest"]],
   phr:[["Joyeux anniversaire !","Happy birthday!"],["J'ai un cadeau pour toi","I have a gift for you"],["Tu veux danser ?","Do you want to dance?"],["À ta santé !","To your health!"],["Quelle belle fête !","What a nice party!"]],
-  build:[{t:["Joyeux","anniversaire","à","toi"],en:"Happy birthday to you."},{t:["Le","gâteau","est","très","bon"],en:"The cake is very good."}],
+  build:[{t:["Joyeux","anniversaire","Marie"],en:"Happy birthday, Marie."},{t:["Le","gâteau","est","très","bon"],en:"The cake is very good."}],
   boss:{s:"Nous ___ à la fête d'Anne.",a:"allons",d:["allez","vont","aller"],en:"We are going to Anne's party."}},
  {name:"Road trip",goal:"Rent a car and ask about the road.",
   intro:[["Agent","Bonjour. Quelle voiture désirez-vous ?","Good morning. What car would you like?"],["You","Une petite, pour trois jours.","A small one, for three days."],["Agent","Voici les clés. Le réservoir est plein.","Here are the keys. The tank is full."]],
@@ -234,7 +234,7 @@ P.CONVO=[
  ["greet","Bonne nuit","Good night","À demain","See you tomorrow"],
  ["name","Comment tu t'appelles ?","What is your name?","Je m'appelle Anne","My name is Anne"],
  ["place","Tu viens d'où ?","Where are you from?","Je viens de Paris","I am from Paris"],
- ["place","Où est-ce que tu habites ?","Where do you live?","J'habite dans une ville","I live in a city"],
+ ["place","Où est-ce que tu habites ?","Where do you live?","J'habite en ville","I live in the city"],
  ["age","Quel âge as-tu ?","How old are you?","J'ai vingt ans","I am twenty years old"],
  ["yesno","Tu parles anglais ?","Do you speak English?","Oui, un peu","Yes, a little"],
  ["time","Quelle heure est-il ?","What time is it?","Il est trois heures","It is three o'clock"],
@@ -248,7 +248,7 @@ P.CONVO=[
  ["health","Comment tu te sens ?","How do you feel?","J'ai un peu de fièvre","I have a bit of a fever"],
  ["hotel","Vous avez une réservation ?","Do you have a reservation?","Oui, au nom de Martin","Yes, under Martin"],
  ["size","Quelle taille faites-vous ?","What size do you wear?","Je fais du quarante-quatre","I wear a forty-four"],
- ["color","De quelle couleur est-ce ?","What color is it?","C'est bleu","It is blue"],
+ ["color","C'est de quelle couleur ?","What color is it?","C'est bleu","It is blue"],
  ["date","Quel jour sommes-nous ?","What day is it today?","Nous sommes lundi","Today is Monday"],
  ["cafe","Qu'est-ce que je vous sers ?","What can I get you?","Un café, s'il vous plaît","A coffee, please"],
  ["pay","Vous payez comment ?","How will you pay?","Par carte","By card"],
@@ -322,9 +322,9 @@ P.SENTS=[
  {s:"Je vais ___ l'école tous les jours.",a:"à",d:["en","de","sur"],en:"I go to school every day."},
  {s:"J'habite ___ France.",a:"en",d:["à","de","sur"],en:"I live in France."},
  {s:"Le café est ___ la table.",a:"sur",d:["dans","sous","chez"],en:"The coffee is on the table."},
- {s:"Je viens ___ Paris.",a:"de",d:["à","en","sur"],en:"I come from Paris."},
- {s:"Ce cadeau est ___ toi.",a:"pour",d:["de","sur","par"],en:"This gift is for you."},
- {s:"Ma sœur est ___ gentille.",a:"très",d:["beaucoup","peu","trop de"],en:"My sister is very nice."},
+ {s:"Je viens ___ Paris.",a:"de",d:["avec","en","sur"],en:"I come from Paris."},
+ {s:"Ce cadeau est ___ toi.",a:"pour",d:["dans","sur","par"],en:"This gift is for you."},
+ {s:"Ma sœur est ___ gentille.",a:"très",d:["beaucoup de","tellement de","trop de"],en:"My sister is very nice."},
  {s:"Je n'___ rien compris.",a:"ai",d:["as","suis","a"],en:"I did not understand anything."},
  {s:"Quelle heure ___-il ?",a:"est",d:["sont","suis","es"],en:"What time is it?"}
 ];

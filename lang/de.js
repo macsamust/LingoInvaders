@@ -1369,7 +1369,7 @@ window.PACKS.de={
     "ice"
    ],
    [
-    "die Feuchtigkeit",
+    "die Luftfeuchtigkeit",
     "humidity"
    ],
    [
@@ -1565,7 +1565,7 @@ window.PACKS.de={
     "hiring"
    ],
    [
-    "die Kündigung",
+    "die Entlassung",
     "firing"
    ],
    [
@@ -1591,7 +1591,7 @@ window.PACKS.de={
   ],
   "health": [
    [
-    "die Verschreibung",
+    "das Rezept",
     "prescription"
    ],
    [
@@ -1611,7 +1611,7 @@ window.PACKS.de={
     "blood"
    ],
    [
-    "die Sprechstunde",
+    "der Arztbesuch",
     "medical visit"
    ],
    [
@@ -1627,7 +1627,7 @@ window.PACKS.de={
     "bandage"
    ],
    [
-    "die Impfung",
+    "der Impfstoff",
     "vaccine"
    ],
    [
@@ -1723,7 +1723,7 @@ window.PACKS.de={
     "seasoning"
    ],
    [
-    "das Rezept",
+    "das Kochrezept",
     "recipe"
    ],
    [
@@ -1865,7 +1865,7 @@ window.PACKS.de={
     "stepmother"
    ],
    [
-    "der Urenkel",
+    "das Urenkelkind",
     "great-grandchild"
    ],
    [
@@ -1875,7 +1875,7 @@ window.PACKS.de={
   ],
   "travel": [
    [
-    "die Route",
+    "der Reiseplan",
     "itinerary"
    ],
    [
@@ -3247,7 +3247,8 @@ window.PACKS.de={
     "eine",
     "Reservierung",
     "für",
-    "zwei"
+    "zwei",
+    "Personen"
    ],
    "en": "We have a reservation for two."
   }
@@ -3269,7 +3270,7 @@ window.PACKS.de={
     ],
     [
      "Agent",
-     "Ihr Gate ist die Nummer fünf.",
+     "Ihr Gate ist Nummer fünf.",
      "Your gate is number five."
     ]
    ],
@@ -3501,8 +3502,8 @@ window.PACKS.de={
     ],
     [
      "Waiter",
-     "Gerne. Hier ist die Speisekarte.",
-     "Gladly. Here is the menu."
+     "Gerne. Kommt sofort.",
+     "Gladly. Coming right up."
     ]
    ],
    "words": [
@@ -3592,14 +3593,14 @@ window.PACKS.de={
     }
    ],
    "boss": {
-    "s": "Ich ___ die Nudeln, danke.",
+    "s": "Ich ___ die Nudeln, bitte.",
     "a": "nehme",
     "d": [
      "nimmst",
      "nimmt",
      "nehmen"
     ],
-    "en": "I will have the pasta, thanks."
+    "en": "I will have the pasta, please."
    }
   },
   {
@@ -4119,7 +4120,7 @@ window.PACKS.de={
     ],
     [
      "die Verabredung",
-     "appointment"
+     "date / get-together"
     ],
     [
      "der Ort",
@@ -4148,8 +4149,8 @@ window.PACKS.de={
      "That works for me"
     ],
     [
-     "Leider bin ich beschäftigt",
-     "Unfortunately I am busy"
+     "Leider habe ich keine Zeit",
+     "Unfortunately I do not have time"
     ]
    ],
    "build": [
@@ -4381,7 +4382,7 @@ window.PACKS.de={
      "Is there a balcony?"
     ],
     [
-     "Kann ich sie morgen ansehen?",
+     "Kann ich sie morgen besichtigen?",
      "Can I see it tomorrow?"
     ],
     [
@@ -4617,7 +4618,7 @@ window.PACKS.de={
      "How much is a kilo?"
     ],
     [
-     "An der Kasse, bitte",
+     "Zur Kasse, bitte",
      "To the checkout, please"
     ],
     [
@@ -4947,7 +4948,7 @@ window.PACKS.de={
      "drink"
     ],
     [
-     "der Toast",
+     "der Trinkspruch",
      "toast"
     ],
     [
@@ -5486,15 +5487,15 @@ window.PACKS.de={
    "en": "Do you speak English?"
   },
   {
-   "es": "Ich bin Amerikaner",
-   "en": "I am American"
+   "es": "Ich komme aus den USA",
+   "en": "I come from the USA"
   },
   {
    "es": "Freut mich, Sie kennenzulernen",
    "en": "Nice to meet you (formal)"
   },
   {
-   "es": "Das ist sehr nett",
+   "es": "Das ist sehr nett von Ihnen",
    "en": "Very kind of you"
   },
   {
@@ -5875,7 +5876,7 @@ window.PACKS.de={
    "s": "Ich komme ___ Berlin.",
    "a": "aus",
    "d": [
-    "nach",
+    "bei",
     "zu",
     "in"
    ],

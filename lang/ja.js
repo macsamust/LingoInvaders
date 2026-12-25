@@ -289,7 +289,7 @@ window.PACKS.ja={
      "one hundred"
     ],
     [
-     "ぜろ (zero)",
+     "ゼロ (zero)",
      "zero"
     ]
    ]
@@ -497,7 +497,7 @@ window.PACKS.ja={
      "ear"
     ],
     [
-     "こころ (kokoro)",
+     "しんぞう (shinzou)",
      "heart"
     ],
     [
@@ -694,7 +694,7 @@ window.PACKS.ja={
     ],
     [
      "おふろ (ofuro)",
-     "bathroom"
+     "bath / bathing room"
     ],
     [
      "ベッドルーム (beddoruumu)",
@@ -813,8 +813,8 @@ window.PACKS.ja={
      "cough"
     ],
     [
-     "かぜひき (kazehiki)",
-     "catching a cold"
+     "かぜ を ひく (kaze o hiku)",
+     "to catch a cold"
     ],
     [
      "やっきょく (yakkyoku)",
@@ -1217,11 +1217,11 @@ window.PACKS.ja={
    ],
    [
     "ぎりのあに (girinoani)",
-    "brother-in-law"
+    "older brother-in-law"
    ],
    [
     "ぎりのあね (girinoane)",
-    "sister-in-law"
+    "older sister-in-law"
    ],
    [
     "りょうしん (ryoushin)",
@@ -1312,7 +1312,7 @@ window.PACKS.ja={
     "belly"
    ],
    [
-    "は (wa)",
+    "は (ha)",
     "tooth"
    ],
    [
@@ -1570,7 +1570,7 @@ window.PACKS.ja={
     "firing"
    ],
    [
-    "インターン (intaan)",
+    "インターンシップ (intaanshippu)",
     "internship"
    ],
    [
@@ -1601,7 +1601,7 @@ window.PACKS.ja={
    ],
    [
     "けが (kega)",
-    "wound"
+    "injury"
    ],
    [
     "かんごし (kangoshi)",
@@ -1617,7 +1617,7 @@ window.PACKS.ja={
    ],
    [
     "よやくび (yoyakubi)",
-    "appointment"
+    "appointment date"
    ],
    [
     "じょうざい (jouzai)",
@@ -1637,7 +1637,7 @@ window.PACKS.ja={
    ],
    [
     "ダイエット (daietto)",
-    "diet"
+    "diet (weight loss)"
    ]
   ],
   "emotions": [
@@ -1682,8 +1682,8 @@ window.PACKS.ja={
     "confused"
    ],
    [
-    "きょうみ (kyoumi)",
-    "curious"
+    "こうきしん (koukishin)",
+    "curiosity"
    ],
    [
     "かんしゃ (kansha)",
@@ -1776,12 +1776,12 @@ window.PACKS.ja={
     "scarlet"
    ],
    [
-    "おうど (oudo)",
+    "おうどいろ (oudoiro)",
     "ochre"
    ],
    [
     "ラベンダー (rabendaa)",
-    "lilac"
+    "lavender"
    ],
    [
     "アイボリー (aiborii)",
@@ -1845,7 +1845,7 @@ window.PACKS.ja={
    ],
    [
     "たもつ (tamotsu)",
-    "to keep"
+    "to maintain"
    ]
   ],
   "family": [
@@ -1885,7 +1885,7 @@ window.PACKS.ja={
    ],
    [
     "のりつぎ (noritsugi)",
-    "layover"
+    "transfer / connection"
    ],
    [
     "はらいもどし (haraimodoshi)",
@@ -1981,7 +1981,7 @@ window.PACKS.ja={
   "time": [
    [
     "けっして (kesshite)",
-    "never"
+    "never (with a negative)"
    ],
    [
     "よく (yoku)",
@@ -2036,7 +2036,7 @@ window.PACKS.ja={
     "promotion"
    ],
    [
-    "にんむ (ninmu)",
+    "かだい (kadai)",
     "assignment"
    ],
    [
@@ -2066,7 +2066,7 @@ window.PACKS.ja={
     "recovery"
    ],
    [
-    "きゅうきゅう (kyuukyuu)",
+    "きゅうきゅうしつ (kyuukyuushitsu)",
     "emergency room"
    ],
    [
@@ -2093,7 +2093,7 @@ window.PACKS.ja={
    ],
    [
     "ねっしん (nesshin)",
-    "enthusiasm"
+    "enthusiastic"
    ],
    [
     "なつかしい (natsukashii)",
@@ -2796,12 +2796,12 @@ window.PACKS.ja={
    "intro": [
     [
      "Agent",
-     "おはよう ございます。パスポート を おねがいします。 (ohayou gozaimasu.pasupooto o onegaishimasu.)",
+     "おはよう ございます。パスポート を おねがいします。 (ohayou gozaimasu. pasupooto o onegaishimasu.)",
      "Good morning. Your passport, please."
     ],
     [
      "You",
-     "はい、どうぞ。スーツケース が ひとつ です。 (hai,douzo.suutsukeesu ga hitotsu desu.)",
+     "はい、どうぞ。スーツケース が ひとつ です。 (hai, douzo. suutsukeesu ga hitotsu desu.)",
      "Here you are. I have one suitcase."
     ],
     [
@@ -2828,7 +2828,7 @@ window.PACKS.ja={
      "gate"
     ],
     [
-     "びん (bin)",
+     "フライト (furaito)",
      "flight"
     ],
     [
@@ -2911,12 +2911,12 @@ window.PACKS.ja={
    "intro": [
     [
      "Clerk",
-     "いらっしゃいませ。よやく は ございますか。 (irasshaimase.yoyaku wa gozaimasuka.)",
+     "いらっしゃいませ。よやく は ございますか。 (irasshaimase. yoyaku wa gozaimasuka.)",
      "Welcome. Do you have a reservation?"
     ],
     [
      "You",
-     "はい、たなか です。ふたばん おねがいします。 (hai,tanaka desu.futaban onegaishimasu.)",
+     "はい、たなか です。にはく おねがいします。 (hai, tanaka desu. nihaku onegaishimasu.)",
      "Yes, under Tanaka. Two nights, please."
     ],
     [
@@ -2939,7 +2939,7 @@ window.PACKS.ja={
      "reservation"
     ],
     [
-     "ひとばん (hitoban)",
+     "いっぱく (ippaku)",
      "one night"
     ],
     [
@@ -2955,7 +2955,7 @@ window.PACKS.ja={
      "breakfast"
     ],
     [
-     "せいきゅうしょ (seikyuusho)",
+     "おかいけい (okaikei)",
      "bill"
     ],
     [
@@ -2985,7 +2985,7 @@ window.PACKS.ja={
      "The key, please"
     ],
     [
-     "おかんじょう を おねがいします (okanjou o onegaishimasu)",
+     "おかいけい を おねがいします (okaikei o onegaishimasu)",
      "The bill, please"
     ]
    ],
@@ -3025,7 +3025,7 @@ window.PACKS.ja={
    "intro": [
     [
      "Waiter",
-     "ごちゅうもん は。 (gochuumon ha.)",
+     "ごちゅうもん は。 (gochuumon wa.)",
      "Your order?"
     ],
     [
@@ -3035,7 +3035,7 @@ window.PACKS.ja={
     ],
     [
      "Waiter",
-     "かしこまりました。メニュー を どうぞ。 (kashikomarimashita.menyuu o douzo.)",
+     "かしこまりました。メニュー を どうぞ。 (kashikomarimashita. menyuu o douzo.)",
      "Certainly. Here is the menu."
     ]
    ],
@@ -3141,17 +3141,17 @@ window.PACKS.ja={
    "intro": [
     [
      "Clerk",
-     "いらっしゃいませ。なに を おさがし ですか。 (irasshaimase.nani o osagashi desuka.)",
+     "いらっしゃいませ。なに を おさがし ですか。 (irasshaimase. nani o osagashi desuka.)",
      "Welcome. What are you looking for?"
     ],
     [
      "You",
-     "くろい ジャケット を さがしています。サイズ は なん ですか。 (kuroi jaketto o sagashiteimasu.saizu wa nan desuka.)",
+     "くろい ジャケット を さがしています。サイズ は なん ですか。 (kuroi jaketto o sagashiteimasu. saizu wa nan desuka.)",
      "I am looking for a black jacket. What size is it?"
     ],
     [
      "Clerk",
-     "エムサイズ です。ごせんえん です。 (emusaizu desu.gosen'en desu.)",
+     "エムサイズ です。ごせんえん です。 (emusaizu desu. gosen'en desu.)",
      "It is a medium. It is five thousand yen."
     ]
    ],
@@ -3256,12 +3256,12 @@ window.PACKS.ja={
    "intro": [
     [
      "You",
-     "すみません、えき は どこ ですか。 (sumimasen,eki wa doko desuka.)",
+     "すみません、えき は どこ ですか。 (sumimasen, eki wa doko desuka.)",
      "Excuse me, where is the station?"
     ],
     [
      "Local",
-     "まっすぐ いって、みぎ に まがって ください。 (massugu itte,migi ni magatte kudasai.)",
+     "まっすぐ いって、みぎ に まがって ください。 (massugu itte, migi ni magatte kudasai.)",
      "Go straight, then turn right."
     ],
     [
@@ -3378,12 +3378,12 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "あたま が いたい です。ねつ も すこし あります。 (atama ga itai desu.netsu mo sukoshi arimasu.)",
+     "あたま が いたい です。ねつ も すこし あります。 (atama ga itai desu. netsu mo sukoshi arimasu.)",
      "I have a headache. I also have a little fever."
     ],
     [
      "Pharmacist",
-     "この くすり を いちにち ふたかい のんで ください。 (kono kusuri o ichinichi futakai nonde kudasai.)",
+     "この くすり を いちにち にかい のんで ください。 (kono kusuri o ichinichi nikai nonde kudasai.)",
      "Please take this medicine twice a day."
     ]
    ],
@@ -3488,17 +3488,17 @@ window.PACKS.ja={
    "intro": [
     [
      "Yuki",
-     "こんにちは。わたし は ゆき です。 (konnichiha.watashi wa yuki desu.)",
+     "こんにちは。わたし は ゆき です。 (konnichiwa. watashi wa yuki desu.)",
      "Hello. I am Yuki."
     ],
     [
      "You",
-     "はじめまして。マルコ です。ミラノ から きました。 (hajimemashite.maruko desu.mirano kara kimashita.)",
+     "はじめまして。マルコ です。ミラノ から きました。 (hajimemashite. maruko desu. mirano kara kimashita.)",
      "Nice to meet you. I am Marco. I came from Milan."
     ],
     [
      "Yuki",
-     "そう ですか。わたし は とうきょう に すんでいます。 (sou desuka.watashi wa toukyou ni sundeimasu.)",
+     "そう ですか。わたし は とうきょう に すんでいます。 (sou desuka. watashi wa toukyou ni sundeimasu.)",
      "I see. I live in Tokyo."
     ]
    ],
@@ -3607,12 +3607,12 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "はい。なに を しますか。 (hai.nani o shimasuka.)",
+     "はい。なに を しますか。 (hai. nani o shimasuka.)",
      "Yes. What shall we do?"
     ],
     [
      "Luka",
-     "えいが を みて、それから ばんごはん を たべましょう。はちじ は どう ですか。 (eiga o mite,sorekara bangohan o tabemashou.hachiji wa dou desuka.)",
+     "えいが を みて、それから ばんごはん を たべましょう。はちじ は どう ですか。 (eiga o mite, sorekara bangohan o tabemashou. hachiji wa dou desuka.)",
      "Let's see a movie, then eat dinner. How about eight?"
     ]
    ],
@@ -3720,7 +3720,7 @@ window.PACKS.ja={
    "intro": [
     [
      "Boss",
-     "おはよう ございます。かいぎ は じゅうじ です。 (ohayou gozaimasu.kaigi wa juuji desu.)",
+     "おはよう ございます。かいぎ は じゅうじ です。 (ohayou gozaimasu. kaigi wa juuji desu.)",
      "Good morning. The meeting is at ten."
     ],
     [
@@ -3730,7 +3730,7 @@ window.PACKS.ja={
     ],
     [
      "Boss",
-     "かんぺき です。おきゃくさん が もうすぐ きます。 (kanpeki desu.okyakusan ga mousugu kimasu.)",
+     "かんぺき です。おきゃくさん が もうすぐ きます。 (kanpeki desu. okyakusan ga mousugu kimasu.)",
      "Perfect. The client will be here soon."
     ]
    ],
@@ -3841,7 +3841,7 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "はい、にへや の アパート です。やちん は いくら ですか。 (hai,niheya no apaato desu.yachin wa ikura desuka.)",
+     "はい、ふたへや の アパート です。やちん は いくら ですか。 (hai, futaheya no apaato desu. yachin wa ikura desuka.)",
      "Yes, a two-room apartment. How much is the rent?"
     ],
     [
@@ -3869,7 +3869,7 @@ window.PACKS.ja={
     ],
     [
      "おふろ (ofuro)",
-     "bathroom"
+     "bath / bathing room"
     ],
     [
      "ベランダ (beranda)",
@@ -3938,7 +3938,7 @@ window.PACKS.ja={
     }
    ],
    "boss": {
-    "s": "にへや の アパート を ___",
+    "s": "ふたへや の アパート を ___",
     "a": "さがしています",
     "d": [
      "さがしません",
@@ -3954,7 +3954,7 @@ window.PACKS.ja={
    "intro": [
     [
      "Barista",
-     "いらっしゃいませ。ごちゅうもん は。 (irasshaimase.gochuumon ha.)",
+     "いらっしゃいませ。ごちゅうもん は。 (irasshaimase. gochuumon wa.)",
      "Welcome. Your order?"
     ],
     [
@@ -4072,7 +4072,7 @@ window.PACKS.ja={
    "intro": [
     [
      "You",
-     "すみません、たまご は どこ ですか。 (sumimasen,tamago wa doko desuka.)",
+     "すみません、たまご は どこ ですか。 (sumimasen, tamago wa doko desuka.)",
      "Excuse me, where are the eggs?"
     ],
     [
@@ -4082,8 +4082,8 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "ありがとう。パン も ください。 (arigatou.pan mo kudasai.)",
-     "Thank you. I will take some bread too."
+     "ありがとう ございます。パン も かいます。 (arigatou gozaimasu. pan mo kaimasu.)",
+     "Thank you. I will buy some bread too."
     ]
    ],
    "words": [
@@ -4189,7 +4189,7 @@ window.PACKS.ja={
    "intro": [
     [
      "You",
-     "すみません、けいたい が じゅうでん できません。 (sumimasen,keitai ga juuden dekimasen.)",
+     "すみません、けいたい が じゅうでん できません。 (sumimasen, keitai ga juuden dekimasen.)",
      "Excuse me, my phone will not charge."
     ],
     [
@@ -4199,7 +4199,7 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "はい、でも がめん が われています。 (hai,demo gamen ga wareteimasu.)",
+     "はい、でも がめん が われています。 (hai, demo gamen ga wareteimasu.)",
      "Yes, but the screen is cracked."
     ]
    ],
@@ -4287,7 +4287,7 @@ window.PACKS.ja={
     }
    ],
    "boss": {
-    "s": "ははおや に メッセージ を ___",
+    "s": "はは に メッセージ を ___",
     "a": "おくります",
     "d": [
      "おくりません",
@@ -4303,17 +4303,17 @@ window.PACKS.ja={
    "intro": [
     [
      "Teacher",
-     "みなさん、おはよう ございます。ほん を ひらいて ください。 (minasan,ohayou gozaimasu.hon o hiraite kudasai.)",
+     "みなさん、おはよう ございます。ほん を ひらいて ください。 (minasan, ohayou gozaimasu. hon o hiraite kudasai.)",
      "Good morning, everyone. Please open your books."
     ],
     [
      "You",
-     "せんせい、しつもん が わかりませんでした。 (sensei,shitsumon ga wakarimasendeshita.)",
+     "せんせい、しつもん が わかりませんでした。 (sensei, shitsumon ga wakarimasendeshita.)",
      "Teacher, I did not understand the question."
     ],
     [
      "Teacher",
-     "だいじょうぶ です。もういちど いいます。 (daijoubu desu.mouichido iimasu.)",
+     "だいじょうぶ です。もういちど いいます。 (daijoubu desu. mouichido iimasu.)",
      "That is fine. I will say it once more."
     ]
    ],
@@ -4420,17 +4420,17 @@ window.PACKS.ja={
    "intro": [
     [
      "Host",
-     "ようこそ。あえて うれしい です。 (youkoso.aete ureshii desu.)",
+     "ようこそ。あえて うれしい です。 (youkoso. aete ureshii desu.)",
      "Welcome. I am glad to see you."
     ],
     [
      "You",
-     "おたんじょうび おめでとう。プレゼント が あります。 (otanjoubi omedetou.purezento ga arimasu.)",
+     "おたんじょうび おめでとう。プレゼント が あります。 (otanjoubi omedetou. purezento ga arimasu.)",
      "Happy birthday. I have a present."
     ],
     [
      "Host",
-     "ありがとう。なにか のみもの を どうぞ。 (arigatou.nanika nomimono o douzo.)",
+     "ありがとう。なにか のみもの を どうぞ。 (arigatou. nanika nomimono o douzo.)",
      "Thank you. Please have something to drink."
     ]
    ],
@@ -4539,12 +4539,12 @@ window.PACKS.ja={
     ],
     [
      "You",
-     "ちいさい くるま を みっか おねがいします。 (chiisai kuruma o mikka onegaishimasu.)",
+     "ちいさい くるま を みっかかん おねがいします。 (chiisai kuruma o mikkakan onegaishimasu.)",
      "A small car for three days, please."
     ],
     [
      "Agent",
-     "かぎ です。ガソリン は まんたん です。 (kagi desu.gasorin wa mantan desu.)",
+     "かぎ です。ガソリン は まんたん です。 (kagi desu. gasorin wa mantan desu.)",
      "Here is the key. The tank is full."
     ]
    ],
@@ -4634,7 +4634,7 @@ window.PACKS.ja={
     }
    ],
    "boss": {
-    "s": "くるま を みっか ___",
+    "s": "くるま を みっかかん ___",
     "a": "かります",
     "d": [
      "かりません",
@@ -4650,7 +4650,7 @@ window.PACKS.ja={
    "greet",
    "おげんき ですか (ogenki desuka)",
    "How are you?",
-   "はい、げんき です。ありがとう (hai,genki desu.arigatou)",
+   "はい、げんき です。ありがとう (hai, genki desu. arigatou)",
    "I am fine, thank you"
   ],
   [
@@ -4685,14 +4685,14 @@ window.PACKS.ja={
    "age",
    "なんさい ですか (nansai desuka)",
    "How old are you?",
-   "にじゅっさい です (nijussai desu)",
+   "はたち です (hatachi desu)",
    "I am twenty years old"
   ],
   [
    "yesno",
    "えいご を はなせますか (eigo o hanasemasuka)",
    "Do you speak English?",
-   "はい、すこし (hai,sukoshi)",
+   "はい、すこし (hai, sukoshi)",
    "Yes, a little"
   ],
   [
@@ -4711,7 +4711,7 @@ window.PACKS.ja={
   ],
   [
    "bath",
-   "すみません、トイレ は どこ ですか (sumimasen,toire wa doko desuka)",
+   "すみません、トイレ は どこ ですか (sumimasen, toire wa doko desuka)",
    "Excuse me, where is the bathroom?",
    "あそこ の みぎ です (asoko no migi desu)",
    "On the right over there"
@@ -4762,7 +4762,7 @@ window.PACKS.ja={
    "hotel",
    "よやく は ありますか (yoyaku wa arimasuka)",
    "Do you have a reservation?",
-   "はい、たなか です (hai,tanaka desu)",
+   "はい、たなか です (hai, tanaka desu)",
    "Yes, under Tanaka"
   ],
   [
@@ -4804,7 +4804,7 @@ window.PACKS.ja={
    "phone",
    "ばんごう を おしえて くれますか (bangou o oshiete kuremasuka)",
    "Can you give me your number?",
-   "はい、どうぞ (hai,douzo)",
+   "はい、いいですよ (hai, iidesuyo)",
    "Sure, here you are"
   ],
   [
@@ -4818,7 +4818,7 @@ window.PACKS.ja={
    "party",
    "パーティー に きますか (paatii ni kimasuka)",
    "Are you coming to the party?",
-   "はい、よろこんで (hai,yorokonde)",
+   "はい、よろこんで (hai, yorokonde)",
    "Yes, gladly"
   ],
   [
@@ -4837,16 +4837,16 @@ window.PACKS.ja={
   ],
   [
    "wait",
-   "ちょっと まてますか (chotto matemasuka)",
+   "ちょっと まって くれますか (chotto matte kuremasuka)",
    "Can you wait a moment?",
-   "はい、もちろん (hai,mochiron)",
+   "はい、もちろん (hai, mochiron)",
    "Yes, of course"
   ],
   [
    "help",
    "おてつだい しましょうか (otetsudai shimashouka)",
    "May I help you?",
-   "はい、おねがいします (hai,onegaishimasu)",
+   "はい、おねがいします (hai, onegaishimasu)",
    "Yes, please"
   ],
   [
@@ -5223,7 +5223,7 @@ window.PACKS.ja={
    "a": "つかれています",
    "d": [
     "つかれません",
-    "つかれました",
+    "つかれます",
     "つかれて"
    ],
    "en": "We are very tired."
@@ -5410,11 +5410,11 @@ window.PACKS.ja={
   },
   {
    "s": "ビール を ___ ください",
-   "a": "ふたつ",
+   "a": "にはい",
    "d": [
     "ふたり",
-    "ふたまい",
-    "ふたさつ"
+    "にまい",
+    "にさつ"
    ],
    "en": "Two beers, please."
   },
