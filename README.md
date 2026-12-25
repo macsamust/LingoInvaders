@@ -7,7 +7,7 @@ An old-school arcade game that teaches Spanish, from beginner to advanced. A wor
 ![Gameplay](docs/game.png)
 
 ## Features
-- Four languages today: Español, Italiano, Português and Français, picked on a cartridge screen; each keeps its own progress. Spanish, Portuguese and French have a region switch (Latin America/Spain, Brazil/Portugal, France/Canada)
+- Five languages today: Español, Italiano, Português, Français and 日本語 (kana with romaji), picked on a cartridge screen; each keeps its own progress. Spanish, Portuguese and French have a region switch (Latin America/Spain, Brazil/Portugal, France/Canada)
 - 16 vocabulary themes with beginner, intermediate and advanced words
 - Verb drill across eleven tenses and moods: present, past, future, imperfect, subjunctive, conditional, perfect, past perfect, future perfect, commands and negative commands
 - Save codes to move progress between devices (Settings, Data)
@@ -17,7 +17,7 @@ An old-school arcade game that teaches Spanish, from beginner to advanced. A wor
 - Installable as an app, with offline play
 
 ## Adding a language
-Spanish is built into `index.html`. Other languages are content packs in `lang/`, for example `lang/it.js`. A pack sets `window.PACKS.<code>` with its words (`RAW`, `INT`, `ADV`), verbs with full conjugation tables (`VERBS` with `F`), `BUILD`, `STORY`, `CONVO`, `PHRASES`, `SENTS`, tense names and a `meta` block (name, voice locale, accent colour). Optional: `regions` (`names`, second voice locale `loc2`, and `alt` pronoun swaps), `ESP` (word swaps for the second region), per-verb `G` (alt-region forms) and `elide` (French j'). Add the script tag before the main script in `index.html`, add the file to `CORE` in `sw.js`, add a card to `LCARDS`, and bump the version.
+Spanish is built into `index.html`. Other languages are content packs in `lang/`, for example `lang/it.js`. A pack sets `window.PACKS.<code>` with its words (`RAW`, `INT`, `ADV`), verbs with full conjugation tables (`VERBS` with `F`), `BUILD`, `STORY`, `CONVO`, `PHRASES`, `SENTS`, tense names and a `meta` block (name, voice locale, accent colour). Optional: `regions` (`names`, second voice locale `loc2`, and `alt` pronoun swaps), `ESP` (word swaps for the second region), per-verb `G` (alt-region forms) `elide` (French j') and `rom` (shows romaji in brackets after the kana; the brackets are not spoken). Japanese verbs reuse the six person slots as verb forms. Add the script tag before the main script in `index.html`, add the file to `CORE` in `sw.js`, add a card to `LCARDS`, and bump the version.
 
 ## Run it
 It is a single static page. Open `index.html` in a browser, or serve the folder:
