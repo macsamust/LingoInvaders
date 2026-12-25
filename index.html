@@ -409,6 +409,7 @@
   </div>
 </div>
 <script src="lang/it.js"></script>
+<script src="lang/pt.js"></script>
 <script>
 let DEMO=false;
 (function(){
@@ -748,7 +749,7 @@ function pperfForms(v){return ['había','habías','había','habíamos','habían'
 function fperfForms(v){return ['habré','habrás','habrá','habremos','habrán','habréis'].map(a=>a+' '+PART[v.inf])}
 function ncmdForms(v){const sj=subjForms(v);return [null,'no '+sj[1],'no '+sj[2],'no '+sj[3],'no '+sj[4],'no '+sj[5]]}
 function cmdForms(v){const sj=subjForms(v);return [null,CMD_TU[v.inf]||v.f[2],sj[2],v.inf==='ir'?'vamos':sj[3],sj[4],v.inf.slice(0,-1)+'d']}
-function plab(tn,i,vosOK){return ISCMD(tn)?(i===4&&!vosOK?'ustedes':CMDLBL[i]):((i===4&&!vosOK)?'ellos / ustedes':PRON[i])}
+function plab(tn,i,vosOK){return ISCMD(tn)?(i===4&&!vosOK&&!PK?'ustedes':CMDLBL[i]):((i===4&&!vosOK&&!PK)?'ellos / ustedes':PRON[i])}
 const IMPF_IRR={ser:['era','eras','era','éramos','eran','erais'],ir:['iba','ibas','iba','íbamos','iban','ibais']};
 const SUBJ_IRR={ser:['sea','seas','sea','seamos','sean','seáis'],estar:['esté','estés','esté','estemos','estén','estéis'],ir:['vaya','vayas','vaya','vayamos','vayan','vayáis'],dormir:['duerma','duermas','duerma','durmamos','duerman','durmáis'],querer:['quiera','quieras','quiera','queramos','quieran','queráis']};
 const SUBJ_STEM={tener:'teng',hacer:'hag'};
@@ -1304,7 +1305,7 @@ const LCARDS=[
   {code:'es',native:'Español',col:'#ffe84a',words:486},
   {code:'it',native:'Italiano',col:'#ff4a5e'},
   {code:'fr',native:'Français',col:'#35f3ff',soon:1},
-  {code:'pt',native:'Português',col:'#4dff7a',soon:1}
+  {code:'pt',native:'Português',col:'#4dff7a'}
 ];
 function packWords(pk){let n=0;pk.RAW.forEach(c=>{n+=c.w.length+((c.i||(pk.INT||{})[c.key]||[]).length)+(((pk.ADV||{})[c.key]||[]).length)});return n}
 function hasSave(code){try{return localStorage.getItem(code==='es'?'esinv_v2':'esinv_v2_'+code)!==null}catch(e){return false}}
@@ -1388,7 +1389,7 @@ function startBossWave(){
     const F=v.F,form=F[tn][i];
     let pl=F[tn].slice(0,vosOK?6:5).filter((x,k)=>x&&k!==i);Object.keys(F).forEach(k=>{if(k!==tn&&F[k][i])pl.push(F[k][i])});
     pl=shuffle([...new Set(pl)].filter(x=>x!==form)).slice(0,3);
-    s={s:(ISCMD(tn)?plab(tn,i,vosOK):((i===4&&!vosOK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
+    s={s:(ISCMD(tn)?plab(tn,i,vosOK):((i===4&&!vosOK&&!PK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
   }else s=pickS();
   const opts=shuffle([s.a].concat(s.d.slice(0,nOpt-1)));
   G.aliens=makeAliens(opts.map(o=>({label:o,correct:o===s.a})),100);
@@ -2287,7 +2288,7 @@ function applyLang(){
   }catch(e){}
 }
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.6.1';
+const APP_VERSION='1.7.0';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
