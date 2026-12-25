@@ -25,7 +25,7 @@
   .overlay.show{display:flex}
   #stage.menuMode{aspect-ratio:auto;width:min(100%,720px)}
   #stage.menuMode canvas{display:none}
-  #stage.menuMode #menu,#stage.menuMode #progress,#stage.menuMode #story,#stage.menuMode #scene,#stage.menuMode #lists,#stage.menuMode #editor,#stage.menuMode #hof,#stage.menuMode #credits{position:relative;inset:auto;overflow:visible;padding:20px 14px;gap:12px;background:radial-gradient(circle at 20% 30%,rgba(53,243,255,.10),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,63,208,.10),transparent 40%),#05051a}
+  #stage.menuMode #menu,#stage.menuMode #progress,#stage.menuMode #story,#stage.menuMode #scene,#stage.menuMode #lists,#stage.menuMode #editor,#stage.menuMode #hof,#stage.menuMode #credits,#stage.menuMode #langsel{position:relative;inset:auto;overflow:visible;padding:20px 14px;gap:12px;background:radial-gradient(circle at 20% 30%,rgba(53,243,255,.10),transparent 40%),radial-gradient(circle at 80% 70%,rgba(255,63,208,.10),transparent 40%),#05051a}
   #stage.menuMode ~ #ctl,#stage.menuMode ~ .hint{display:none}
   h1{margin:0;font-size:clamp(16px,4.6vw,32px);line-height:1.25;color:var(--yl);text-shadow:3px 3px 0 var(--mg),0 0 18px rgba(255,232,74,.6)}
   h2{margin:0;font-size:clamp(14px,3.8vw,26px);color:var(--rd);text-shadow:3px 3px 0 #500}
@@ -111,6 +111,15 @@
   #ctl #bh,#ctl #bs,#ctl #be{order:4;flex-basis:28%;padding:10px 8px;font-size:10px}
   @media (pointer:coarse){#ctl button{padding:26px 8px;font-size:16px}#ctl #bh,#ctl #bs,#ctl #be{padding:14px 8px;font-size:11px}}
   body.playing{overflow:hidden;overscroll-behavior:none}
+  #langsel .lcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;width:100%;max-width:600px}
+  #langsel .lcard{border:3px solid var(--c,#fff);background:#0b0b3a;color:#fff;padding:12px 6px 10px;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px}
+  #langsel .lcard:focus-visible,#langsel .lcard:hover{box-shadow:0 0 0 3px var(--c,#fff)}
+  #langsel .lcard .ln{font-size:clamp(10px,2.4vw,13px);color:var(--c,#fff);line-height:1.4}
+  #langsel .lcard .li{font-size:8px;color:#fff}
+  #langsel .lcard .ls{font-size:7px;color:#9db0d6;line-height:1.5}
+  #langsel .lcard.off{opacity:.45;cursor:default}
+  #langsel .lcard .pl{font-size:7px;color:#05051a;background:var(--c,#fff);padding:2px 5px}
+  #langchip{font-size:8px;padding:6px 9px;min-height:32px}
   #credits .crbox{border:2px solid var(--cy);background:#0b0b3a;padding:18px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:90%}
   #credits .crl{font-size:clamp(8px,1.8vw,10px);color:var(--mg);line-height:1.6}
   #credits .crn{font-size:clamp(18px,4.4vw,28px);color:var(--yl);text-shadow:3px 3px 0 var(--mg);line-height:1.3}
@@ -194,6 +203,7 @@
       <div class="tb"><div class="lbl">SPANISH FROM</div><div class="row sm"><button id="rg-lat" class="on">Latin America</button><button id="rg-esp">Spain</button></div></div>
       <div class="tb r"><div class="lbl">MODE</div><div class="row sm"><button id="m1" class="on">EN → ES</button><button id="m2">ES → EN</button></div></div>
     </div>
+    <div class="row sm" style="justify-content:center"><button id="langchip">◀ LANGUAGE</button></div>
     <h1>ESPAÑOL<br>INVADERS</h1>
     <p>A word drops in from the top. Shoot the alien carrying its match!</p>
 
@@ -237,7 +247,7 @@
     <p>← → move &nbsp; SPACE fire &nbsp; P pause</p>
     <p id="hi"></p>
     <p id="cpy">© 2026 CJ OWENS · ALL RIGHTS RESERVED</p>
-    <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span> · <a id="credit" href="#">Credits</a> · <a id="howto" href="#">How to play</a> · <a id="manual" href="manual.html" target="_blank" rel="noopener">Player manual</a></p>
+    <p id="fbrow"><a id="fb" href="https://github.com/macsamust/LingoInvaders/issues/new" target="_blank" rel="noopener">Send feedback</a> <span id="ver"></span> · <a id="langlink" href="#">Language</a> · <a id="credit" href="#">Credits</a> · <a id="howto" href="#">How to play</a> · <a id="manual" href="manual.html" target="_blank" rel="noopener">Player manual</a></p>
   </div>
 
   <div id="progress" class="overlay">
@@ -257,6 +267,12 @@
     <p id="hof-note">Your best 10 runs on this device. Practice runs don't count.</p>
     <div id="hofbox"></div>
     <button id="hofback" class="big">Back</button>
+  </div>
+  <div id="langsel" class="overlay" role="dialog" aria-label="Choose a language">
+    <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">PICK YOUR CARTRIDGE</h2>
+    <p>Choose a language. Each one keeps its own progress.</p>
+    <div class="lcards" id="lcards"></div>
+    <button id="lsback" class="big">Back</button>
   </div>
   <div id="credits" class="overlay" role="dialog" aria-label="Credits">
     <h2 style="color:var(--yl);text-shadow:3px 3px 0 var(--mg)">CREDITS</h2>
@@ -392,6 +408,7 @@
     <div class="ft"><span>Shown on your first visit. Find it again under How to play on the menu.<br>© 2026 CJ Owens</span><a href="manual.html" target="_blank" rel="noopener">More instructions: player manual ▸</a></div>
   </div>
 </div>
+<script src="lang/it.js"></script>
 <script>
 let DEMO=false;
 (function(){
@@ -399,9 +416,18 @@ let DEMO=false;
 const W=640,H=480,FONT='"Press Start 2P", monospace';
 const $=s=>document.querySelector(s);
 const cv=$('#cv'),ctx=cv.getContext('2d');
+/* ---------- Language packs ----------
+   Spanish is built in. Other languages are packs (lang/*.js) that fill window.PACKS[code].
+   Word objects keep the field names es / en: es means "the language being learned". */
+const LG=(function(){try{return localStorage.getItem('esinv_lang')||''}catch(e){return ''}})();
+const PK=(LG&&LG!=='es'&&window.PACKS&&window.PACKS[LG])||null;
+const SIX=!!(PK&&PK.six);
+const LN=PK?PK.meta:{code:'es',name:'Spanish',native:'Español',t1:'ESPAÑOL',t2:'INVADERS',loc:'es-MX',vre:'^es',col:'#ffe84a',test:'El perro corre rápido por la carretera. Rosa quiere arroz.'};
+const NEEDSEL=(function(){try{return localStorage.getItem('esinv_lang')===null&&localStorage.getItem('esinv_v2')===null}catch(e){return false}})();
+const SAVEKEY=PK?'esinv_v2_'+LN.code:'esinv_v2';
 
 /* ---------- Vocabulary ---------- */
-const RAW=[
+let RAW=[
  {key:'basics',name:'Basics',w:[['hola','hello'],['adiós','goodbye'],['gracias','thank you'],['por favor','please'],['sí','yes'],['buenos días','good morning'],['buenas noches','good night'],['de nada',"you're welcome"],['lo siento',"I'm sorry"],['perdón','excuse me'],['mucho gusto','nice to meet you'],['¿cómo estás?','how are you?']]},
  {key:'food',name:'Food',w:[['el pan','bread'],['el agua','water'],['la leche','milk'],['la manzana','apple'],['el queso','cheese'],['el pollo','chicken'],['el arroz','rice'],['la sopa','soup'],['el huevo','egg'],['el pescado','fish'],['la naranja','orange'],['el café','coffee']]},
  {key:'animals',name:'Animals',w:[['el perro','dog'],['el gato','cat'],['el caballo','horse'],['la vaca','cow'],['el pájaro','bird'],['el pato','duck'],['el conejo','rabbit'],['el oso','bear'],['el ratón','mouse'],['el cerdo','pig'],['la oveja','sheep'],['el león','lion']]},
@@ -423,7 +449,7 @@ const RAW=[
  {key:'emotions',name:'Emotions',w:[['feliz','happy'],['triste','sad'],['enojado','angry'],['cansado','tired'],['nervioso','nervous'],['asustado','scared'],['aburrido','bored'],['sorprendido','surprised'],['orgulloso','proud'],['tranquilo','calm'],['emocionado','excited'],['preocupado','worried']],
   i:[['la alegría','joy'],['la tristeza','sadness'],['el miedo','fear'],['la vergüenza','embarrassment'],['los celos','jealousy'],['la esperanza','hope'],['el orgullo','pride'],['el enojo','anger'],['la soledad','loneliness'],['la confianza','trust'],['avergonzado','ashamed'],['agradecido','grateful']]}
 ];
-const INT={
+let INT={
  basics:[['bienvenido','welcome'],['igualmente','likewise'],['salud','cheers'],['claro','of course'],['quizás','maybe'],['ojalá','hopefully'],['de acuerdo','agreed'],['por supuesto','certainly'],['a propósito','by the way'],['hasta pronto','see you soon'],['felicidades','congratulations'],['buen viaje','have a good trip']],
  food:[['la verdura','vegetable'],['la fruta','fruit'],['el jugo','juice'],['la carne','meat'],['el azúcar','sugar'],['la sal','salt'],['el postre','dessert'],['la ensalada','salad'],['el desayuno','breakfast'],['la cena','dinner'],['el almuerzo','lunch'],['el helado','ice cream'],['la papa','potato'],['el durazno','peach'],['el frijol','bean']],
  animals:[['la tortuga','turtle'],['el mono','monkey'],['la serpiente','snake'],['el lobo','wolf'],['el zorro','fox'],['el elefante','elephant'],['el tiburón','shark'],['la ballena','whale'],['la mariposa','butterfly'],['la hormiga','ant'],['el águila','eagle'],['el delfín','dolphin']],
@@ -437,7 +463,7 @@ const INT={
  clothes:[['la bufanda','scarf'],['la corbata','tie'],['el traje','suit'],['los lentes','glasses'],['el paraguas','umbrella'],['la bolsa','bag'],['las botas','boots'],['las sandalias','sandals'],['el pijama','pajamas'],['el bolsillo','pocket'],['el botón','button'],['la ropa','clothes']],
  time:[['la mañana','morning'],['la tarde','afternoon'],['la noche','night'],['el mes','month'],['el siglo','century'],['temprano','early'],['siempre','always'],['nunca','never'],['a veces','sometimes'],['todavía','still'],['el fin de semana','weekend'],['el cumpleaños','birthday']]
 };
-const ADV={
+let ADV={
  basics:[['sin embargo','however'],['mientras tanto','meanwhile'],['en cambio','on the other hand'],['aunque','although'],['sin duda','without a doubt'],['por lo tanto','therefore']],
  food:[['el ingrediente','ingredient'],['el aperitivo','appetizer'],['asar','to roast'],['hervir','to boil'],['el aderezo','dressing'],['la guarnición','side dish']],
  animals:[['el murciélago','bat'],['el venado','deer'],['la ardilla','squirrel'],['el búho','owl'],['el cangrejo','crab'],['el pulpo','octopus']],
@@ -455,12 +481,14 @@ const ADV={
  health:[['el diagnóstico','diagnosis'],['el contagio','infection'],['la dosis','dose'],['el tratamiento','treatment'],['la recuperación','recovery'],['la rehabilitación','rehabilitation']],
  emotions:[['la ansiedad','anxiety'],['el alivio','relief'],['la culpa','guilt'],['la decepción','disappointment'],['el asombro','amazement'],['el rencor','resentment']]
 };
+if(PK){RAW=PK.RAW;INT=PK.INT||{};ADV=PK.ADV||{}}
 const CATS=RAW.map(c=>({key:c.key,name:c.name,words:c.w.map(([es,en])=>({es,en,t:'b'})).concat((c.i||INT[c.key]||[]).map(([es,en])=>({es,en,t:'i'}))).concat((ADV[c.key]||[]).map(([es,en])=>({es,en,t:'a'})))}));
 function tierWords(ws){return P.tier==='all'?ws:ws.filter(w=>w.t===({beg:'b',int:'i',adv:'a'}[P.tier]))}
 const ALL=[].concat(...CATS.map(c=>c.words));
-const PRON=['yo','tú','él / ella','nosotros','ellos','vosotros'];
-const SPK=['yo','tú','él','nosotros','ellos','vosotros'];
-const VERBS=[
+let PRON=['yo','tú','él / ella','nosotros','ellos','vosotros'];
+let SPK=['yo','tú','él','nosotros','ellos','vosotros'];
+if(PK){PRON=PK.PRON;SPK=PK.SPK}
+let VERBS=[
  {inf:'hablar',en:'to speak',f:['hablo','hablas','habla','hablamos','hablan']},
  {inf:'comer',en:'to eat',f:['como','comes','come','comemos','comen']},
  {inf:'vivir',en:'to live',f:['vivo','vives','vive','vivimos','viven']},
@@ -476,7 +504,7 @@ const VERBS=[
  {inf:'dormir',en:'to sleep',f:['duermo','duermes','duerme','dormimos','duermen']},
  {inf:'hacer',en:'to do / make',f:['hago','haces','hace','hacemos','hacen']}
 ];
-const BUILD=[
+let BUILD=[
  {t:['Yo','bebo','agua'],en:'I drink water.'},
  {t:['Ella','come','una','manzana'],en:'She eats an apple.'},
  {t:['El','perro','es','negro'],en:'The dog is black.'},
@@ -506,7 +534,7 @@ const BUILD=[
  {t:['Quiero','un','vaso','de','agua'],en:'I want a glass of water.'},{t:['Mi','casa','está','cerca'],en:'My house is nearby.'},{t:['Comemos','a','las','dos'],en:'We eat at two.'},{t:['El','banco','está','cerrado'],en:'The bank is closed.'},
  {t:['Hoy','llueve','mucho'],en:'It rains a lot today.'},{t:['Mi','padre','trabaja','mucho'],en:'My father works a lot.'},{t:['¿Qué','hora','es?'],en:'What time is it?'},{t:['Necesito','ayuda','ahora'],en:'I need help now.'}
 ];
-const STORY=[
+let STORY=[
  {name:'Airport',goal:'Check in and find your gate.',
   intro:[['Agent','Buenos días. Su pasaporte, por favor.','Good morning. Your passport, please.'],['You','Aquí está. Tengo una maleta.','Here it is. I have one suitcase.'],['Agent','Su puerta es la número cinco.','Your gate is number five.']],
   words:[['el pasaporte','passport'],['la maleta','suitcase'],['el boleto','ticket'],['el avión','plane'],['la puerta','gate'],['el vuelo','flight'],['el equipaje','luggage'],['la salida','exit'],['la llegada','arrival'],['el aeropuerto','airport']],
@@ -604,8 +632,9 @@ const STORY=[
   build:[{t:['Necesito','gasolina','para','el','auto'],en:'I need gas for the car.'},{t:['El','tanque','está','vacío'],en:'The tank is empty.'}],
   boss:{s:'Yo ___ con cuidado.',a:'manejo',d:['manejas','maneja','manejan'],en:'I drive carefully.'}}
 ];
+if(PK){VERBS=PK.VERBS;BUILD=PK.BUILD;STORY=PK.STORY}
 STORY.forEach(st=>{st.W=st.words.map(([es,en])=>({es,en,t:'b'}));st.PH=st.phr.map(([es,en])=>({es,en}))});
-const CONVO=[
+let CONVO=[
  ['greet','¿Cómo estás?','How are you?','Estoy bien, gracias','I am fine, thank you'],
  ['greet','Buenas noches','Good night','Hasta mañana','See you tomorrow'],
  ['name','¿Cómo te llamas?','What is your name?','Me llamo Ana','My name is Ana'],
@@ -669,8 +698,9 @@ const CONVO=[
 ['work','¿A qué hora sales del trabajo?','What time do you leave work?','Salgo a las cinco','I leave at five'],
 ['work','¿Dónde trabajas?','Where do you work?','Trabajo en una oficina','I work in an office']
 ].map(([g,q,qe,es,en])=>({g,q,qe,es,en,t:'b'}));
+if(PK)CONVO=PK.CONVO.map(([g,q,qe,es,en])=>({g,q,qe,es,en,t:'b'}));
 const SSCHED=['word','word','phrase','word','build','word','phrase','boss'];
-const PHRASES=[
+let PHRASES=[
  {es:'Me llamo Ana',en:'My name is Ana'},{es:'¿Cómo te llamas?',en:"What's your name?"},
  {es:'¿Cuánto cuesta?',en:'How much is it?'},{es:'La cuenta, por favor',en:'The check, please'},
  {es:'¿Dónde está el baño?',en:"Where's the toilet?"},{es:'Tengo hambre',en:'I am hungry'},
@@ -696,6 +726,7 @@ const PHRASES=[
  {es:'¿Puede ayudarme?',en:'Can you help me?'},{es:'Estoy perdido',en:'I am lost'},{es:'¿Qué significa esto?',en:'What does this mean?'},{es:'Me encanta la música',en:'I love music'},
  {es:'Tengo una pregunta',en:'I have a question'},{es:'Hasta pronto',en:'See you soon'}
 ];
+if(PK)PHRASES=PK.PHRASES;
 const SCHED=['word','word','conj','word','build','word','conj','build','word','boss'];
 function pad2(n){return(n<10?'0':'')+n}
 function dateStr(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
@@ -704,10 +735,10 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 const PRET={hablar:['hablé','hablaste','habló','hablamos','hablaron'],comer:['comí','comiste','comió','comimos','comieron'],vivir:['viví','viviste','vivió','vivimos','vivieron'],beber:['bebí','bebiste','bebió','bebimos','bebieron'],escribir:['escribí','escribiste','escribió','escribimos','escribieron'],correr:['corrí','corriste','corrió','corrimos','corrieron'],leer:['leí','leíste','leyó','leímos','leyeron'],ser:['fui','fuiste','fue','fuimos','fueron'],estar:['estuve','estuviste','estuvo','estuvimos','estuvieron'],ir:['fui','fuiste','fue','fuimos','fueron'],tener:['tuve','tuviste','tuvo','tuvimos','tuvieron'],querer:['quise','quisiste','quiso','quisimos','quisieron'],dormir:['dormí','dormiste','durmió','dormimos','durmieron'],hacer:['hice','hiciste','hizo','hicimos','hicieron']};
 const FUTSTEM={tener:'tendr',querer:'querr',hacer:'har'};
 const FUTEND=['é','ás','á','emos','án'];
-const TAGS={pres:'PRES',past:'PAST',fut:'FUT',imp:'IMPERFECT',sub:'SUBJUNCTIVE',cond:'CONDITIONAL',perf:'PERFECT',cmd:'COMMAND',pperf:'PAST PERFECT',fperf:'FUTURE PERFECT',ncmd:'NO COMMAND'};
-const TENSES=['pres','past','fut','imp','sub','cond','perf','cmd','pperf','fperf','ncmd'];
+let TAGS={pres:'PRES',past:'PAST',fut:'FUT',imp:'IMPERFECT',sub:'SUBJUNCTIVE',cond:'CONDITIONAL',perf:'PERFECT',cmd:'COMMAND',pperf:'PAST PERFECT',fperf:'FUTURE PERFECT',ncmd:'NO COMMAND'};
+let TENSES=['pres','past','fut','imp','sub','cond','perf','cmd','pperf','fperf','ncmd'];
 function ISCMD(t){return t==='cmd'||t==='ncmd'}
-const CMDLBL=['','tú','usted','nosotros','ustedes','vosotros'];
+let CMDLBL=['','tú','usted','nosotros','ustedes','vosotros'];
 const PART={hablar:'hablado',comer:'comido',vivir:'vivido',beber:'bebido',escribir:'escrito',correr:'corrido',leer:'leído',ser:'sido',estar:'estado',ir:'ido',tener:'tenido',querer:'querido',dormir:'dormido',hacer:'hecho'};
 const AUX=['he','has','ha','hemos','han','habéis'];
 const CMD_TU={ser:'sé',ir:'ve',tener:'ten',hacer:'haz'};
@@ -725,16 +756,18 @@ function impfForms(v){if(IMPF_IRR[v.inf])return IMPF_IRR[v.inf];const ar=v.inf.e
 function subjForms(v){if(SUBJ_IRR[v.inf])return SUBJ_IRR[v.inf];const ar=v.inf.endsWith('ar'),st=SUBJ_STEM[v.inf]||v.inf.slice(0,-2),e=ar?['e','es','e','emos','en','éis']:['a','as','a','amos','an','áis'];return e.map(x=>st+x)}
 const VOS_PRES={hablar:'habláis',comer:'coméis',vivir:'vivís',beber:'bebéis',escribir:'escribís',correr:'corréis',leer:'leéis',ser:'sois',estar:'estáis',ir:'vais',tener:'tenéis',querer:'queréis',dormir:'dormís',hacer:'hacéis'};
 const VOS_PAST={hablar:'hablasteis',comer:'comisteis',vivir:'vivisteis',beber:'bebisteis',escribir:'escribisteis',correr:'corristeis',leer:'leísteis',ser:'fuisteis',estar:'estuvisteis',ir:'fuisteis',tener:'tuvisteis',querer:'quisisteis',dormir:'dormisteis',hacer:'hicisteis'};
-VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v),pperf:pperfForms(v),fperf:fperfForms(v),ncmd:ncmdForms(v)}});
+if(PK){TAGS=PK.TAGS;TENSES=PK.TENSES;CMDLBL=PK.CMDLBL}
+if(!PK)VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v),pperf:pperfForms(v),fperf:fperfForms(v),ncmd:ncmdForms(v)}});
 const CONJ_ALL=[];
-TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(ISCMD(tn)?'¡'+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(ISCMD(tn)?'':SPK[i]+' ')+form})})));
+TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(ISCMD(tn)?(PK?'':'¡')+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(ISCMD(tn)?'':SPK[i]+' ')+form})})));
 const BYES={};ALL.forEach(w=>{BYES[w.es]=w});PHRASES.forEach(p=>{BYES[p.es]=p});
-const ESP={'el jugo':'el zumo','la computadora':'el ordenador','el refrigerador':'la nevera','el boleto':'el billete','el carro':'el coche','el celular':'el móvil','la papa':'la patata','el durazno':'el melocotón','el frijol':'la judía','manejar':'conducir','la chamarra':'la chaqueta','los lentes':'las gafas','el clóset':'el armario','el cuarto':'el dormitorio','la sala':'el salón','el piso':'el suelo','enojado':'enfadado','el enojo':'el enfado','el esposo':'el marido','el mesero':'el camarero','derecho':'recto','la renta':'el alquiler','el cierre':'la cremallera','el venado':'el ciervo','la visa':'el visado'};
+let ESP={'el jugo':'el zumo','la computadora':'el ordenador','el refrigerador':'la nevera','el boleto':'el billete','el carro':'el coche','el celular':'el móvil','la papa':'la patata','el durazno':'el melocotón','el frijol':'la judía','manejar':'conducir','la chamarra':'la chaqueta','los lentes':'las gafas','el clóset':'el armario','el cuarto':'el dormitorio','la sala':'el salón','el piso':'el suelo','enojado':'enfadado','el enojo':'el enfado','el esposo':'el marido','el mesero':'el camarero','derecho':'recto','la renta':'el alquiler','el cierre':'la cremallera','el venado':'el ciervo','la visa':'el visado'};
 function disp(w){return (P.region==='esp'&&ESP[w.es])||w.es}
-function langCode(){return P.region==='esp'?'es-ES':'es-MX'}
+if(PK)ESP={};
+function langCode(){return PK?LN.loc:(P.region==='esp'?'es-ES':'es-MX')}
 
 /* Boss sentences: s = sentence with ___, a = answer, d = distractors, en = translation */
-const SENTS=[
+let SENTS=[
  {s:'Yo ___ agua.',a:'bebo',d:['bebes','bebe','beber'],en:'I drink water.'},
  {s:'Tú ___ español.',a:'hablas',d:['hablo','habla','hablar'],en:'You speak Spanish.'},
  {s:'Ella ___ una manzana.',a:'come',d:['como','comes','comer'],en:'She eats an apple.'},
@@ -801,12 +834,13 @@ const SENTS=[
  {s:'Ellas ___ en la escuela.',a:'estudian',d:['estudio','estudias','estudia'],en:'They study at school.'},
  {s:'Tú ___ a casa tarde.',a:'llegas',d:['llego','llega','llegan'],en:'You get home late.'}
 ];
+if(PK)SENTS=PK.SENTS;
 
 /* ---------- Saved progress ---------- */
 function REDUCED(){try{return !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){return false}}
 let P={best:0,stats:{},mode:'en2es',voice:true,sound:true,music:true,daily:{last:'',streak:0,score:0},sessions:0,tc:0,tw:0,hist:[],practice:false,tense:'pres',tier:'beg',adv:false,ts:1,lens:false,players:1,region:'lat',speed:'normal',hc:false,calm:false,story:STORY.map(()=>0),menuTab:'modes',lists:[],board:[],ini:'',ghosts:true,vname:''};
 try{
-  const raw=localStorage.getItem('esinv_v2');
+  const raw=localStorage.getItem(SAVEKEY);
   if(raw){
     const o=JSON.parse(raw);
     if(o&&typeof o==='object'){
@@ -845,7 +879,7 @@ try{
     if(REDUCED())P.calm=true;
   }
 }catch(e){}
-function save(){if(DEMO)return;try{localStorage.setItem('esinv_v2',JSON.stringify(P))}catch(e){}}
+function save(){if(DEMO||NEEDSEL)return;try{localStorage.setItem(SAVEKEY,JSON.stringify(P))}catch(e){}}
 function ps(w){return P.stats[w.es]||(P.stats[w.es]={g:0,m:0})}
 function learned(w){const s=P.stats[w.es];return !!s&&s.g>=3&&s.m<1}
 let mode=P.mode,voiceOn=P.voice,soundOn=P.sound,musicOn=P.music,mStep=0;
@@ -907,11 +941,11 @@ const sfx={
 const canSpeak=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
 /* Spanish voice choice: use a native Spanish voice (rolled r's, proper vowels) instead of letting the device guess. */
 let VOICES=[];
-function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^es/i.test(String(v.lang||'').replace('_','-')))}catch(e){}}
+function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>new RegExp(LN.vre,'i').test(String(v.lang||'').replace('_','-')))}catch(e){}}
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();try{vcLabel()}catch(e){}})}catch(e){}
 function voiceScore(v){
   const l=String(v.lang||'').replace('_','-'),esp=P.region==='esp',nm=v.name||'';let sc=0;
-  if(esp)sc+=/^es-ES$/i.test(l)?100:10;
+  if(PK)sc+=(l.toLowerCase()===LN.loc.toLowerCase()?100:60);else if(esp)sc+=/^es-ES$/i.test(l)?100:10;
   else sc+=/^es-MX$/i.test(l)?100:/^es-(US|419)$/i.test(l)?80:/^es-ES$/i.test(l)?20:60;
   if(/premium|enhanced|natural|neural|online/i.test(nm))sc+=40;
   if(/google/i.test(nm))sc+=25;
@@ -967,8 +1001,9 @@ const BOSSES={
   B:["#..#####..#",".###...###.","##.#####.##","###.###.###","###########",".#.#####.#.",".#.#...#.#.","#..##.##..#"]}
 };
 const BOSS_ORDER=['fill','trans','listen','verb'];
+if(PK&&PK.bossNames)Object.keys(PK.bossNames).forEach(k=>{BOSSES[k].name=PK.bossNames[k]});
 function pickBossKind(){if(G.cat==='story'||G.cat==='daily')return 'fill';let k=BOSS_ORDER[(G.bosses||0)%4];if(k==='listen'&&!canSpeak)k='trans';return k}
-const TAGN={pres:'present',past:'past',fut:'future',imp:'imperfect',sub:'subjunctive',cond:'conditional',perf:'present perfect',cmd:'command',pperf:'past perfect',fperf:'future perfect',ncmd:'negative command'};
+let TAGN={pres:'present',past:'past',fut:'future',imp:'imperfect',sub:'subjunctive',cond:'conditional',perf:'present perfect',cmd:'command',pperf:'past perfect',fperf:'future perfect',ncmd:'negative command'};
 const SPEAKER=['...#....','..##..#.','###..#.#','###..#.#','..##..#.','...#....'];
 const UFO=['...#####...','.#########.','###.###.###','###########','..##...##..'];
 const HEART=[".##.##.","#######","#######",".#####.","..###..","...#..."];
@@ -1025,7 +1060,7 @@ function newGame(catKey,si){
   if(catKey==='story')G.level=1+Math.min(si,4);
   if(P.players===2&&!['daily','story','review'].includes(catKey)){G.two={cur:0,started:false,pl:[0,1].map(()=>({score:0,lives:3,combo:0,correct:0,wrong:0}))}}
   if(catKey==='review')G.rev={q:shuffle(REV.slice()),cur:null,ok:false,total:REV.length};
-  hide('#menu');hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');
+  hide('#menu');hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');hide('#langsel');
   $('#stage').classList.remove('menuMode');
   const ls=(catKey==='listen'||catKey==='phrases'||catKey==='convo')?'':'none';
   $('#bh').style.display=ls;$('#bs').style.display=ls;
@@ -1172,7 +1207,7 @@ function startStoryPhrase(){
 }
 function startConjWave(){
   const tn=G.cat==='daily'?'pres':P.tense;
-  const vosOK=G.cat!=='daily'&&P.region==='esp';
+  const vosOK=SIX||(G.cat!=='daily'&&P.region==='esp');
   const cands=CONJ_ALL.filter(c=>(tn==='all'||c.tense===tn)&&(c.i<5||vosOK)&&!G.recent.includes(c.es));
   let tot=0;
   const ws=cands.map(c=>{const s=P.stats[c.es];const v=G.cat==='daily'?1:Math.max(.3,1+(s?s.m*3-s.g*.3:0));tot+=v;return v});
@@ -1265,6 +1300,41 @@ function openHof(){
 $('#hf').addEventListener('click',openHof);
 $('#hofback').addEventListener('click',openMenu);
 $('#crback').addEventListener('click',openMenu);
+const LCARDS=[
+  {code:'es',native:'Español',col:'#ffe84a',words:486},
+  {code:'it',native:'Italiano',col:'#ff4a5e'},
+  {code:'fr',native:'Français',col:'#35f3ff',soon:1},
+  {code:'pt',native:'Português',col:'#4dff7a',soon:1},
+  {code:'la',native:'Latina',col:'#ff3fd0',soon:1}
+];
+function packWords(pk){let n=0;pk.RAW.forEach(c=>{n+=c.w.length+((c.i||(pk.INT||{})[c.key]||[]).length)+(((pk.ADV||{})[c.key]||[]).length)});return n}
+function hasSave(code){try{return localStorage.getItem(code==='es'?'esinv_v2':'esinv_v2_'+code)!==null}catch(e){return false}}
+function openLangSel(){
+  storyChrome();
+  const box=$('#lcards');box.innerHTML='';
+  LCARDS.forEach(c=>{
+    const pk=c.code==='es'?null:(window.PACKS&&window.PACKS[c.code]);
+    const ok=c.code==='es'||!!pk,b=document.createElement('button');
+    b.className='lcard'+(ok?'':' off');b.style.setProperty('--c',c.col);b.disabled=!ok;
+    const n=c.code==='es'?c.words:(pk?packWords(pk):0);
+    b.innerHTML='<span class="ln"></span><span class="li">INVADERS</span><span class="ls"></span>'+(ok&&hasSave(c.code)?'<span class="pl">PLAYING</span>':'');
+    b.querySelector('.ln').textContent=c.native.toUpperCase();
+    b.querySelector('.ls').textContent=ok?(n+' WORDS'+(c.code===LN.code&&!NEEDSEL?' · NOW':'')):'COMING SOON';
+    if(ok)b.addEventListener('click',()=>pickLang(c.code));
+    box.appendChild(b);
+  });
+  $('#lsback').style.display=NEEDSEL?'none':'';
+  show('#langsel');
+  const f=box.querySelector('.lcard:not(.off)');if(f)try{f.focus({preventScroll:true})}catch(e){}
+}
+function pickLang(code){
+  if(code===LN.code&&!NEEDSEL){openMenu();return}
+  try{localStorage.setItem('esinv_lang',code)}catch(e){}
+  location.reload();
+}
+$('#lsback').addEventListener('click',()=>openMenu());
+$('#langchip').addEventListener('click',()=>openLangSel());
+$('#langlink').addEventListener('click',e=>{e.preventDefault();openLangSel()});
 $('#credit').addEventListener('click',e=>{e.preventDefault();storyChrome();$('#cr-ver').textContent='v'+APP_VERSION;show('#credits');$('#crback').focus()});
 $('#ini').addEventListener('input',e=>{
   const v=e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);e.target.value=v;
@@ -1284,7 +1354,7 @@ function dr(ok){if(G&&G.dailyRes)G.dailyRes.push(ok)}
 function shareText(){
   const tot=G.correct+G.wrong,acc=tot?Math.round(G.correct/tot*100):0,n=SCHED.length;
   const r=(G.dailyRes||[]).slice(0,n),strip=r.map(x=>x?'\uD83D\uDFE9':'\uD83D\uDFE5').join('')+'\u2B1B'.repeat(Math.max(0,n-r.length));
-  const lines=['Español Invaders \u00B7 Daily '+dateStr(new Date()),strip,'Score '+G.score+' \u00B7 '+acc+'% accuracy'+(G.dailyDone?' \u00B7 cleared all '+n+' waves':' \u00B7 reached wave '+Math.min(r.length+1,n))];
+  const lines=[LN.native+' Invaders \u00B7 Daily '+dateStr(new Date()),strip,'Score '+G.score+' \u00B7 '+acc+'% accuracy'+(G.dailyDone?' \u00B7 cleared all '+n+' waves':' \u00B7 reached wave '+Math.min(r.length+1,n))];
   if(G.dailyDone&&P.daily.streak>0)lines.push('\uD83D\uDD25 '+P.daily.streak+'-day streak');
   return lines.join('\n');
 }
@@ -1315,7 +1385,7 @@ function startBossWave(){
     s={s:filled(b),a:b.en,d:ds,en:b.en};nOpt=3;hear=kind==='listen';
   }else if(kind==='verb'){
     const tn=P.tense==='all'?TENSES[Math.floor(R()*TENSES.length)]:P.tense;
-    const vosOK=P.region==='esp',v=VERBS[Math.floor(R()*VERBS.length)];let i;do{i=Math.floor(R()*(vosOK?6:5))}while(!v.F[tn][i]);
+    const vosOK=SIX||P.region==='esp',v=VERBS[Math.floor(R()*VERBS.length)];let i;do{i=Math.floor(R()*(vosOK?6:5))}while(!v.F[tn][i]);
     const F=v.F,form=F[tn][i];
     let pl=F[tn].slice(0,vosOK?6:5).filter((x,k)=>x&&k!==i);Object.keys(F).forEach(k=>{if(k!==tn&&F[k][i])pl.push(F[k][i])});
     pl=shuffle([...new Set(pl)].filter(x=>x!==form)).slice(0,3);
@@ -1539,25 +1609,25 @@ function sheetMeta(){
 function sheetHTML(){
   const d=sheetData(),m=sheetMeta();
   const rows=(list,miss)=>list.map(r=>'<tr><td>'+escH(r.es)+'</td><td>'+escH(r.en)+'</td>'+(miss?'<td class="n">'+r.miss+'</td>':'')+'</tr>').join('');
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Español Invaders Study Sheet</title><style>'+
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+LN.native+' Invaders Study Sheet</title><style>'+
    'body{font-family:Georgia,serif;max-width:760px;margin:32px auto;padding:0 20px;color:#111}h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:28px 0 8px}'+
    '.sub{color:#555;font-size:14px;margin:0 0 6px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 10px;text-align:left;font-size:15px}'+
    'th{background:#eee}.n{text-align:center;width:70px}.miss th{background:#fde2e2}.ok th{background:#e3f4e3}button{margin-top:18px;padding:8px 14px;font-size:14px}'+
    '@media print{body{margin:0}.noprint{display:none}}</style></head><body>'+
-   '<h1>Español Invaders: Study Sheet</h1>'+
+   '<h1>'+LN.native+' Invaders: Study Sheet</h1>'+
    '<p class="sub">'+escH(m.mission)+' · '+escH(m.date)+' · Score '+m.score+' · Accuracy '+m.acc+'%</p>'+
-   (d.missed.length?'<h2>Review these ('+d.missed.length+')</h2><table class="miss"><tr><th>Spanish</th><th>English</th><th>Missed</th></tr>'+rows(d.missed,true)+'</table>':'<h2>Review these</h2><p>Nothing missed. ¡Excelente!</p>')+
-   (d.right.length?'<h2>You got these right ('+d.right.length+')</h2><table class="ok"><tr><th>Spanish</th><th>English</th></tr>'+rows(d.right,false)+'</table>':'')+
+   (d.missed.length?'<h2>Review these ('+d.missed.length+')</h2><table class="miss"><tr><th>'+LN.name+'</th><th>English</th><th>Missed</th></tr>'+rows(d.missed,true)+'</table>':'<h2>Review these</h2><p>Nothing missed. ¡Excelente!</p>')+
+   (d.right.length?'<h2>You got these right ('+d.right.length+')</h2><table class="ok"><tr><th>'+LN.name+'</th><th>English</th></tr>'+rows(d.right,false)+'</table>':'')+
    '<button class="noprint" onclick="window.print()">Print this sheet</button></body></html>';
 }
 function csvCell(t){t=String(t);return /[",\n]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t}
 function sheetCSV(){
   const d=sheetData();
-  return '\ufeffSpanish,English,Result\n'+d.missed.map(r=>[r.es,r.en,'missed'].map(csvCell).join(',')).concat(d.right.map(r=>[r.es,r.en,'correct'].map(csvCell).join(','))).join('\n')+'\n';
+  return '\ufeff'+LN.name+',English,Result\n'+d.missed.map(r=>[r.es,r.en,'missed'].map(csvCell).join(',')).concat(d.right.map(r=>[r.es,r.en,'correct'].map(csvCell).join(','))).join('\n')+'\n';
 }
 function sheetText(){
   const d=sheetData(),m=sheetMeta();
-  let t='ESPAÑOL INVADERS: STUDY SHEET\n'+m.mission+' · '+m.date+' · Score '+m.score+' · Accuracy '+m.acc+'%\n\n';
+  let t=LN.t1+' INVADERS: STUDY SHEET\n'+m.mission+' · '+m.date+' · Score '+m.score+' · Accuracy '+m.acc+'%\n\n';
   t+='REVIEW THESE\n'+(d.missed.length?d.missed.map(r=>'- '+r.es+' = '+r.en+(r.miss>1?' (missed x'+r.miss+')':'')).join('\n'):'- Nothing missed!')+'\n\n';
   if(d.right.length)t+='YOU GOT THESE RIGHT\n'+d.right.map(r=>'- '+r.es+' = '+r.en).join('\n')+'\n';
   return t;
@@ -1679,7 +1749,7 @@ function draw(dt){
       else{text(w.prompt,W/2,56,fitFont(w.prompt,bw0-20,14,7),'#fff','center');
         text(w.sub,W/2,72,fitFont(w.sub,bw0-20,7,5),DIM(),'center')}
     }else{
-      text(w.listen?(mode==='en2es'?(G.cat==='phrases'?'SHOOT THE PHRASE YOU HEAR:':'SHOOT THE WORD YOU HEAR:'):'SHOOT THE MEANING:'):w.convo?'REPLY TO:':w.target.conj?'CONJUGATE THE VERB:':(mode==='en2es'?'SHOOT THE SPANISH FOR:':'SHOOT THE ENGLISH FOR:'),W/2,43,7,'#ff3fd0','center');
+      text(w.listen?(mode==='en2es'?(G.cat==='phrases'?'SHOOT THE PHRASE YOU HEAR:':'SHOOT THE WORD YOU HEAR:'):'SHOOT THE MEANING:'):w.convo?'REPLY TO:':w.target.conj?'CONJUGATE THE VERB:':(mode==='en2es'?'SHOOT THE '+LN.name.toUpperCase()+' FOR:':'SHOOT THE ENGLISH FOR:'),W/2,43,7,'#ff3fd0','center');
       if(w.listen){
         spr(SPEAKER,W/2-66,53,2,'#ffe84a');
         text('LISTEN!',W/2-40,62,13,'#fff','left');
@@ -1862,7 +1932,7 @@ function demoFrame(dt){
 $('#l-play').addEventListener('click',()=>{closeLand();audio();newGame('mix')});
 $('#l-skip').addEventListener('click',closeLand);
 $('#howto').addEventListener('click',e=>{e.preventDefault();openLand()});
-function openMenu(){G=null;hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');show('#menu');$('#stage').classList.add('menuMode');$('#bh').style.display='none';$('#be').style.display='none';$('#bs').style.display='none';$('body').classList.remove('playing');hide('#progress');refreshMenu()}
+function openMenu(){G=null;hide('#over');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');hide('#langsel');show('#menu');$('#stage').classList.add('menuMode');$('#bh').style.display='none';$('#be').style.display='none';$('#bs').style.display='none';$('body').classList.remove('playing');hide('#progress');refreshMenu()}
 
 const catBox=$('#cats');
 [{key:'daily',name:'▶ Daily challenge'},{key:'story',name:'Story'},{key:'mylist',name:'My Words'}].concat(CATS,[{key:'conj',name:'Verb drill'},{key:'build',name:'Sentences'},{key:'listen',name:'Listen'},{key:'phrases',name:'Phrases'},{key:'convo',name:'Converse'},{key:'weak',name:'Weak words'},{key:'mix',name:'Mix all'}]).forEach(c=>{
@@ -1961,18 +2031,18 @@ function setGhosts(v){P.ghosts=v;save();sumLine();$('#ag').textContent='Ghosts: 
 $('#ag').addEventListener('click',()=>setGhosts(!P.ghosts));
 function vcLabel(){
   const b=$('#vc');if(!b)return;
-  if(!canSpeak){b.textContent='Spanish voice: not available';return}
+  if(!canSpeak){b.textContent=LN.name+' voice: not available';return}
   if(!VOICES.length)loadVoices();
   const v=pickVoice();
-  b.textContent='Spanish voice: '+(P.vname?'':'auto · ')+(v?v.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s+-\s+.*$/,'').slice(0,20)+' ('+v.lang.replace('_','-')+')':'none found');
+  b.textContent=LN.name+' voice: '+(P.vname?'':'auto · ')+(v?v.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s+-\s+.*$/,'').slice(0,20)+' ('+v.lang.replace('_','-')+')':'none found');
   b.classList.toggle('on',!!P.vname);
 }
 function cycleVoice(){
   if(!canSpeak)return;audio();loadVoices();
-  if(!VOICES.length){$('#vc').textContent='Spanish voice: none found. See the tip below';return}
+  if(!VOICES.length){$('#vc').textContent=LN.name+' voice: none found. See the tip below';return}
   const names=[''].concat(VOICES.map(v=>v.name).filter((n,i,a)=>a.indexOf(n)===i));
   const i=names.indexOf(P.vname);P.vname=names[(i+1)%names.length];save();vcLabel();
-  sayNow('El perro corre rápido por la carretera. Rosa quiere arroz.',.8);
+  sayNow(LN.test,.8);
 }
 $('#vc').addEventListener('click',cycleVoice);
 function setRegion(r){P.region=r;save();$('#rg-lat').classList.toggle('on',r==='lat');$('#rg-esp').classList.toggle('on',r==='esp');refreshMenu()}
@@ -2023,7 +2093,7 @@ $('#reset').addEventListener('click',e=>{
 });
 $('#revbtn').addEventListener('click',()=>{audio();if(REV.length)newGame('review')});
 $('#again').addEventListener('click',()=>{audio();newGame(G.cat,G.arg)});
-function storyChrome(){G=null;hide('#over');hide('#menu');hide('#progress');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');$('#stage').classList.add('menuMode');['#bh','#be','#bs'].forEach(x=>{$(x).style.display='none'});$('body').classList.remove('playing')}
+function storyChrome(){G=null;hide('#over');hide('#menu');hide('#progress');hide('#story');hide('#scene');hide('#lists');hide('#editor');hide('#hof');hide('#credits');hide('#langsel');$('#stage').classList.add('menuMode');['#bh','#be','#bs'].forEach(x=>{$(x).style.display='none'});$('body').classList.remove('playing')}
 function openStory(){
   storyChrome();show('#story');
   const box=$('#stages');box.textContent='';
@@ -2078,7 +2148,7 @@ function openEditor(i){
 }
 function updateEd(){
   const r=parseWords($('#ed-words').value);let t=r.words.length+(r.words.length===1?' word':' words');
-  if(r.skipped)t+=' \u00B7 '+r.skipped+' skipped (use: spanish = english)';
+  if(r.skipped)t+=' \u00B7 '+r.skipped+' skipped (use: '+LN.name.toLowerCase()+' = english)';
   if(r.dup)t+=' \u00B7 '+r.dup+' repeats ignored';
   if(r.words.length<6)t+=' \u00B7 add at least 6 to play';
   $('#ed-info').textContent=t;$('#ed-save').disabled=r.words.length<6;$('#ed-copy').disabled=r.words.length===0;$('#ed-csv').disabled=r.words.length===0;
@@ -2196,12 +2266,29 @@ $('#bh').addEventListener('click',()=>replay());
 $('#bs').addEventListener('click',()=>replay(true));
 hold('#bl','left');hold('#br','right');hold('#bf','fire');
 
-setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);if(!P.seenLand&&!(P.sessions>0))setTimeout(openLand,60);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
+applyLang();
+setTab(P.menuTab);setMode(mode);setVoice(voiceOn);setSound(soundOn);setMusic(musicOn);setPractice(!!P.practice);setTense(P.tense);setTier(P.tier);setRegion(P.region);setGhosts(P.ghosts);setAdv(P.adv);setTS(P.ts);vcLabel();setLens(!!P.lens);if(NEEDSEL)setTimeout(openLangSel,30);else if(!P.seenLand&&!(P.sessions>0))setTimeout(openLand,60);setPlayers(P.players);setSpeed(P.speed);setHC(P.hc);setCalm(P.calm);
 refreshMenu();
 requestAnimationFrame(loop);
 
+/* ---------- Language wording (the screens are written for Spanish; swap names for a pack) ---------- */
+function applyLang(){
+  try{
+    document.querySelectorAll('h1').forEach(h=>{h.style.color=LN.col});
+    $('#langchip').textContent='◀ LANGUAGE · '+LN.native.toUpperCase();
+    if(!PK)return;
+    document.title=LN.native+' Invaders';
+    if(LN.example)$('#ed-words').placeholder=LN.example;
+    const map=[[/ESPAÑOL/g,LN.t1],[/Español/g,LN.native],[/SPANISH/g,LN.name.toUpperCase()],[/Spanish/g,LN.name],[/EN → ES/g,'EN → '+LN.code.toUpperCase()],[/ES → EN/g,LN.code.toUpperCase()+' → EN']];
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const list=[];
+    while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;list.push(n)}
+    list.forEach(t=>{let v=t.nodeValue;map.forEach(([a,b])=>{v=v.replace(a,b)});if(v!==t.nodeValue)t.nodeValue=v});
+    if(!PK.regions){const r=$('#rg-lat');if(r&&r.closest('.tb'))r.closest('.tb').style.visibility='hidden'}
+    ['pres','past','fut','imp','sub','cond','perf','cmd','pperf','fperf','ncmd'].forEach(k=>{if(!TENSES.includes(k)){const b=$('#tn-'+k);if(b)b.style.display='none'}});
+  }catch(e){}
+}
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.6.0';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -2216,7 +2303,7 @@ const APP_VERSION='1.5.1';
     const t=window.prompt('Paste your save code:');if(!t)return;
     let o;try{o=dec(t)}catch(e){window.alert('That save code is not valid. Copy it again from the other device.');return}
     if(!window.confirm('Replace the progress on this device with the saved code?'))return;
-    try{localStorage.setItem('esinv_v2',JSON.stringify(o))}catch(e){window.alert('Could not save on this device.');return}
+    try{localStorage.setItem(SAVEKEY,JSON.stringify(o))}catch(e){window.alert('Could not save on this device.');return}
     location.reload();
   });
 })();
