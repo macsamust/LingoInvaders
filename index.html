@@ -410,6 +410,7 @@
 </div>
 <script src="lang/it.js"></script>
 <script src="lang/pt.js"></script>
+<script src="lang/fr.js"></script>
 <script>
 let DEMO=false;
 (function(){
@@ -760,12 +761,15 @@ const VOS_PAST={hablar:'hablasteis',comer:'comisteis',vivir:'vivisteis',beber:'b
 if(PK){TAGS=PK.TAGS;TENSES=PK.TENSES;CMDLBL=PK.CMDLBL}
 if(!PK)VERBS.forEach(v=>{v.F={pres:v.f.concat([VOS_PRES[v.inf]]),past:PRET[v.inf].concat([VOS_PAST[v.inf]]),fut:FUTEND.concat(['éis']).map(e=>(FUTSTEM[v.inf]||v.inf)+e),imp:impfForms(v),sub:subjForms(v),cond:condForms(v),perf:perfForms(v),cmd:cmdForms(v),pperf:pperfForms(v),fperf:fperfForms(v),ncmd:ncmdForms(v)}});
 const CONJ_ALL=[];
-TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(ISCMD(tn)?(PK?'':'¡')+form+'! ('+CMDLBL[i]+')':PRON[i]+' '+form+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:(ISCMD(tn)?'':SPK[i]+' ')+form})})));
+const VOW=/^[aeiouhéèêàâîôû]/i;
+function pj(pr,i,form){return (PK&&PK.elide&&i===0&&VOW.test(form))?"j'"+form:pr+' '+form}
+function buildConj(){CONJ_ALL.length=0;TENSES.forEach(tn=>VERBS.forEach(v=>v.F[tn].forEach((form,i)=>{if(!form)return;CONJ_ALL.push({es:(ISCMD(tn)?(PK?'':'¡')+form+'! ('+CMDLBL[i]+')':pj(PRON[i],i,form)+(tn==='pres'?'':' ('+TAGS[tn].toLowerCase()+')')),form,i,v,tense:tn,en:v.en+' ('+v.inf+')',conj:true,speak:ISCMD(tn)?form:pj(SPK[i],i,form)})})))}
+buildConj();
 const BYES={};ALL.forEach(w=>{BYES[w.es]=w});PHRASES.forEach(p=>{BYES[p.es]=p});
 let ESP={'el jugo':'el zumo','la computadora':'el ordenador','el refrigerador':'la nevera','el boleto':'el billete','el carro':'el coche','el celular':'el móvil','la papa':'la patata','el durazno':'el melocotón','el frijol':'la judía','manejar':'conducir','la chamarra':'la chaqueta','los lentes':'las gafas','el clóset':'el armario','el cuarto':'el dormitorio','la sala':'el salón','el piso':'el suelo','enojado':'enfadado','el enojo':'el enfado','el esposo':'el marido','el mesero':'el camarero','derecho':'recto','la renta':'el alquiler','el cierre':'la cremallera','el venado':'el ciervo','la visa':'el visado'};
 function disp(w){return (P.region==='esp'&&ESP[w.es])||w.es}
-if(PK)ESP={};
-function langCode(){return PK?LN.loc:(P.region==='esp'?'es-ES':'es-MX')}
+if(PK)ESP=PK.ESP||{};
+function langCode(){return PK?(PK.regions&&P.region==='esp'?PK.regions.loc2:LN.loc):(P.region==='esp'?'es-ES':'es-MX')}
 
 /* Boss sentences: s = sentence with ___, a = answer, d = distractors, en = translation */
 let SENTS=[
@@ -946,7 +950,7 @@ function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>new RegEx
 try{loadVoices();speechSynthesis.addEventListener('voiceschanged',()=>{loadVoices();try{vcLabel()}catch(e){}})}catch(e){}
 function voiceScore(v){
   const l=String(v.lang||'').replace('_','-'),esp=P.region==='esp',nm=v.name||'';let sc=0;
-  if(PK)sc+=(l.toLowerCase()===LN.loc.toLowerCase()?100:60);else if(esp)sc+=/^es-ES$/i.test(l)?100:10;
+  if(PK)sc+=(l.toLowerCase()===langCode().toLowerCase()?100:60);else if(esp)sc+=/^es-ES$/i.test(l)?100:10;
   else sc+=/^es-MX$/i.test(l)?100:/^es-(US|419)$/i.test(l)?80:/^es-ES$/i.test(l)?20:60;
   if(/premium|enhanced|natural|neural|online/i.test(nm))sc+=40;
   if(/google/i.test(nm))sc+=25;
@@ -1208,7 +1212,7 @@ function startStoryPhrase(){
 }
 function startConjWave(){
   const tn=G.cat==='daily'?'pres':P.tense;
-  const vosOK=SIX||(G.cat!=='daily'&&P.region==='esp');
+  const vosOK=SIX||(G.cat!=='daily'&&!PK&&P.region==='esp');
   const cands=CONJ_ALL.filter(c=>(tn==='all'||c.tense===tn)&&(c.i<5||vosOK)&&!G.recent.includes(c.es));
   let tot=0;
   const ws=cands.map(c=>{const s=P.stats[c.es];const v=G.cat==='daily'?1:Math.max(.3,1+(s?s.m*3-s.g*.3:0));tot+=v;return v});
@@ -1304,8 +1308,8 @@ $('#crback').addEventListener('click',openMenu);
 const LCARDS=[
   {code:'es',native:'Español',col:'#ffe84a',words:486},
   {code:'it',native:'Italiano',col:'#ff4a5e'},
-  {code:'fr',native:'Français',col:'#35f3ff',soon:1},
-  {code:'pt',native:'Português',col:'#4dff7a'}
+  {code:'pt',native:'Português',col:'#4dff7a'},
+  {code:'fr',native:'Français',col:'#35f3ff'}
 ];
 function packWords(pk){let n=0;pk.RAW.forEach(c=>{n+=c.w.length+((c.i||(pk.INT||{})[c.key]||[]).length)+(((pk.ADV||{})[c.key]||[]).length)});return n}
 function hasSave(code){try{return localStorage.getItem(code==='es'?'esinv_v2':'esinv_v2_'+code)!==null}catch(e){return false}}
@@ -1385,11 +1389,11 @@ function startBossWave(){
     s={s:filled(b),a:b.en,d:ds,en:b.en};nOpt=3;hear=kind==='listen';
   }else if(kind==='verb'){
     const tn=P.tense==='all'?TENSES[Math.floor(R()*TENSES.length)]:P.tense;
-    const vosOK=SIX||P.region==='esp',v=VERBS[Math.floor(R()*VERBS.length)];let i;do{i=Math.floor(R()*(vosOK?6:5))}while(!v.F[tn][i]);
+    const vosOK=SIX||(!PK&&P.region==='esp'),v=VERBS[Math.floor(R()*VERBS.length)];let i;do{i=Math.floor(R()*(vosOK?6:5))}while(!v.F[tn][i]);
     const F=v.F,form=F[tn][i];
     let pl=F[tn].slice(0,vosOK?6:5).filter((x,k)=>x&&k!==i);Object.keys(F).forEach(k=>{if(k!==tn&&F[k][i])pl.push(F[k][i])});
     pl=shuffle([...new Set(pl)].filter(x=>x!==form)).slice(0,3);
-    s={s:(ISCMD(tn)?plab(tn,i,vosOK):((i===4&&!vosOK&&!PK)?'ellos':PRON[i]))+' ___ ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
+    s={s:(ISCMD(tn)?plab(tn,i,vosOK)+' ___':((PK&&PK.elide&&i===0&&VOW.test(form))?"j'___":((i===4&&!vosOK&&!PK)?'ellos':PRON[i])+' ___'))+' ('+v.inf+', '+TAGN[tn]+')',a:form,d:pl,en:v.en};
   }else s=pickS();
   const opts=shuffle([s.a].concat(s.d.slice(0,nOpt-1)));
   G.aliens=makeAliens(opts.map(o=>({label:o,correct:o===s.a})),100);
@@ -1877,7 +1881,7 @@ function refreshMenu(){
   const streak=(dd.last===tdy||dd.last===dateStr(yy))?(dd.streak||0):0;
   $('#hi').textContent='HIGH SCORE '+P.best+' · WORDS LEARNED '+n+'/'+ALL.length+' · DAILY STREAK '+streak;
   catBtns.forEach(o=>{
-    if(o.key==='conj'){o.sub.textContent=CONJ_ALL.filter(c=>(P.tense==='all'||c.tense===P.tense)&&(c.i<5||P.region==='esp')).length+' drills';return}
+    if(o.key==='conj'){o.sub.textContent=CONJ_ALL.filter(c=>(P.tense==='all'||c.tense===P.tense)&&(c.i<5||SIX||(!PK&&P.region==='esp'))).length+' drills';return}
     if(o.key==='weak'){o.sub.textContent=weakList().length+' weak words';return}
     if(o.key==='phrases'){o.sub.textContent=canSpeak?PHRASES.length+' phrases':'no voice found';return}
     if(o.key==='listen'){o.sub.textContent=canSpeak?'hear & shoot':'no voice found';return}
@@ -2045,7 +2049,16 @@ function cycleVoice(){
   sayNow(LN.test,.8);
 }
 $('#vc').addEventListener('click',cycleVoice);
-function setRegion(r){P.region=r;save();$('#rg-lat').classList.toggle('on',r==='lat');$('#rg-esp').classList.toggle('on',r==='esp');refreshMenu()}
+let BASEP=null;
+function applyRegionForms(){
+  if(!PK||!PK.regions||!PK.regions.alt)return;
+  const esp=P.region==='esp',A=PK.regions.alt;
+  if(!BASEP){BASEP={PRON:PRON.slice(),SPK:SPK.slice(),CMDLBL:CMDLBL.slice()};VERBS.forEach(v=>{v.B={};TENSES.forEach(t=>{v.B[t]=v.F[t][1]})})}
+  [['PRON',PRON],['SPK',SPK],['CMDLBL',CMDLBL]].forEach(([k,arr])=>{arr[1]=esp?A[k][1]:BASEP[k][1]});
+  VERBS.forEach(v=>{if(!v.G)return;TENSES.forEach(t=>{v.F[t][1]=esp?v.G[t]:v.B[t]})});
+  buildConj();
+}
+function setRegion(r){P.region=r;applyRegionForms();save();$('#rg-lat').classList.toggle('on',r==='lat');$('#rg-esp').classList.toggle('on',r==='esp');refreshMenu()}
 $('#rg-lat').addEventListener('click',()=>setRegion('lat'));
 $('#rg-esp').addEventListener('click',()=>setRegion('esp'));
 function setPractice(v){P.practice=v;save();sumLine();const t=$('#tp');t.classList.toggle('on',v);t.textContent='Practice: '+(v?'on':'off')}
@@ -2283,12 +2296,12 @@ function applyLang(){
     const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;const list=[];
     while((n=w.nextNode())){if(n.parentNode&&/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;list.push(n)}
     list.forEach(t=>{let v=t.nodeValue;map.forEach(([a,b])=>{v=v.replace(a,b)});if(v!==t.nodeValue)t.nodeValue=v});
-    if(!PK.regions){const r=$('#rg-lat');if(r&&r.closest('.tb'))r.closest('.tb').style.visibility='hidden'}
+    if(!PK.regions){const r=$('#rg-lat');if(r&&r.closest('.tb'))r.closest('.tb').style.visibility='hidden'}else{$('#rg-lat').textContent=PK.regions.names[0];$('#rg-esp').textContent=PK.regions.names[1]}
     ['pres','past','fut','imp','sub','cond','perf','cmd','pperf','fperf','ncmd'].forEach(k=>{if(!TENSES.includes(k)){const b=$('#tn-'+k);if(b)b.style.display='none'}});
   }catch(e){}
 }
 /* ---------- Install as an app (PWA) ---------- */
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.8.0';
 /* ---------- Save codes (move progress between devices) ---------- */
 (function(){
   const enc=o=>'ESI1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');

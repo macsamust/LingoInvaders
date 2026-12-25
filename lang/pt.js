@@ -7,6 +7,9 @@ window.PACKS=window.PACKS||{};
 const P={};
 P.meta={code:'pt',name:'Portuguese',native:'Português',t1:'PORTUGUÊS',t2:'INVADERS',loc:'pt-BR',vre:'^pt',col:'#4dff7a',test:'O cachorro corre rápido pela estrada. Rosa quer arroz.',example:'o cachorro = dog\na casa = house\no livro = book'};
 P.bossNames={fill:'O CAPITÃO',trans:'A TRADUTORA',listen:'O ESPIÃO',verb:'O CAMALEÃO'};
+P.regions={names:['Brazil','Portugal'],loc2:'pt-PT',alt:{PRON:{1:'tu'},SPK:{1:'tu'},CMDLBL:{1:'tu'}}};
+/* Portugal wording: shown instead of the Brazilian word when Portugal is selected */
+P.ESP={'o ônibus':'o autocarro','o trem':'o comboio','o café da manhã':'o pequeno-almoço','o suco':'o sumo','o celular':'o telemóvel','o banheiro':'a casa de banho','a geladeira':'o frigorífico','o cachorro':'o cão','o tênis':'o ténis','a sacola':'o saco','o suéter':'a camisola','o maiô':'o fato de banho','o ponto de ônibus':'a paragem de autocarro','o aluguel':'o aluguer','a passagem':'o bilhete','o garçom':'o empregado','o cardápio':'a ementa','a xícara':'a chávena','a rodovia':'a autoestrada','o pedágio':'a portagem','a carteira de motorista':'a carta de condução','o estacionamento':'o parque de estacionamento','a tela':'o ecrã','a senha':'a palavra-passe','a ligação':'a chamada','a lição de casa':'o trabalho de casa','o provador':'o gabinete de provas','o caixa':'a caixa','o e-mail':'o email'};
 
 P.RAW=[
  {key:'basics',name:'Basics',w:[['oi','hello'],['tchau','goodbye'],['obrigado','thank you'],['por favor','please'],['sim','yes'],['não','no'],['bom dia','good morning'],['boa noite','good night'],['de nada',"you're welcome"],['desculpe','excuse me / sorry'],['boa tarde','good afternoon'],['tudo bem?','how are you?']]},
@@ -89,12 +92,16 @@ P.TENSES=['pres','past','fut','imp','sub','cond','cmd'];
    ['dormir','to sleep',['durmo','dorme','dorme','dormimos','dormem'],['dormi','dormiu','dormiu','dormimos','dormiram'],['durma','durma','durma','durmamos','durmam']],
    ['fazer','to do / make',['faço','faz','faz','fazemos','fazem'],['fiz','fez','fez','fizemos','fizeram'],['faça','faça','faça','façamos','façam'],'far']
   ];
+  // second person singular "tu" (used in Portugal): present, past, subjunctive, command
+  const TU={falar:['falas','falaste','fales','fala'],comer:['comes','comeste','comas','come'],viver:['vives','viveste','vivas','vive'],beber:['bebes','bebeste','bebas','bebe'],escrever:['escreves','escreveste','escrevas','escreve'],correr:['corres','correste','corras','corre'],ler:['lês','leste','leias','lê'],ser:['és','foste','sejas','sê'],estar:['estás','estiveste','estejas','está'],ir:['vais','foste','vás','vai'],ter:['tens','tiveste','tenhas','tem'],querer:['queres','quiseste','queiras','quer'],dormir:['dormes','dormiste','durmas','dorme'],fazer:['fazes','fizeste','faças','faz']};
   const IA=['ava','ava','ava','ávamos','avam'],IE=['ia','ia','ia','íamos','iam'];
   P.VERBS=V.map(([inf,en,pres,past,sub,fs,imp0])=>{
     const stem=inf.slice(0,-2),ar=inf.endsWith('ar');
     const imp=imp0||(ar?IA:IE).map(e=>stem+e);
     const fst=fs||inf;
-    return {inf,en,f:pres.slice(),F:{pres:pres.slice(),past,fut:FE.map(e=>fst+e),imp,sub,cond:CE.map(e=>fst+e),cmd:[null,sub[1],null,sub[3],sub[4]]}};
+    const tu=TU[inf];
+    const G={pres:tu[0],past:tu[1],fut:fst+'ás',imp:imp[1]+'s',sub:tu[2],cond:fst+'ias',cmd:tu[3]};
+    return {inf,en,f:pres.slice(),G,F:{pres:pres.slice(),past,fut:FE.map(e=>fst+e),imp,sub,cond:CE.map(e=>fst+e),cmd:[null,sub[1],null,sub[3],sub[4]]}};
   });
 })();
 

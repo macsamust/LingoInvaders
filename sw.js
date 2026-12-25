@@ -1,6 +1,6 @@
 /* Español Invaders service worker: offline play. Bump VERSION on each release. */
-const VERSION='esinv-v16';
-const CORE=['./','./index.html','./manual.html','./docs/buttons.png','./docs/game.png','./docs/landing.png','./docs/huge.png','./docs/lens.png','./docs/menu.png','./docs/settings_panel.png','./docs/themes.png','./docs/languages.png','./docs/italiano.png','./lang/it.js','./lang/pt.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
+const VERSION='esinv-v17';
+const CORE=['./','./index.html','./manual.html','./docs/buttons.png','./docs/game.png','./docs/landing.png','./docs/huge.png','./docs/lens.png','./docs/menu.png','./docs/settings_panel.png','./docs/themes.png','./docs/languages.png','./docs/italiano.png','./lang/it.js','./lang/pt.js','./lang/fr.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(VERSION).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()));
 });
