@@ -7,7 +7,7 @@ An old-school arcade game that teaches Spanish, from beginner to advanced. A wor
 ![Gameplay](docs/game.png)
 
 ## Features
-- Seven languages today: Español, Italiano, Português, Français, 日本語 (kana with romaji), Deutsch and 한국어 (hangul with romanization), picked on a cartridge screen; each keeps its own progress. Spanish, Portuguese and French have a region switch (Latin America/Spain, Brazil/Portugal, France/Canada)
+- Eight languages today: Español, Italiano, Português, Français, 日本語 (kana with romaji), Deutsch, 한국어 (hangul with romanization) and العربية (Arabic with romanization, right to left), picked on a cartridge screen; each keeps its own progress. Spanish, Portuguese and French have a region switch (Latin America/Spain, Brazil/Portugal, France/Canada)
 - 16 vocabulary themes with beginner, intermediate and advanced words
 - Verb drill across eleven tenses and moods: present, past, future, imperfect, subjunctive, conditional, perfect, past perfect, future perfect, commands and negative commands
 - Save codes to move progress between devices (Settings, Data)
